@@ -109,7 +109,7 @@ Le widget Apple TV
 
 - De la hauteur de **deux widgets HomePod** l'un sur l'autre, pour s'aligner avec eux sur le Dashboard.
 - **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film, une série, Spotify…).
-- Sous la pochette : une **jauge d'avancement**, puis artiste, titre et album (défilement si trop long), puis le genre, le type de média et la **position**, qui avance pendant la lecture (au survol : pourcentage et temps restant).
+- Sous la pochette : une **jauge d'avancement** qui avance pendant la lecture (au survol ou au toucher : position, durée et temps restant), puis artiste, titre et album (défilement si trop long), le genre et le type de média.
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
 - En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.

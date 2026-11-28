@@ -25,10 +25,10 @@ Nouveau démon en Python, utilisé par défaut (relancez les dépendances après
 Widgets Apple TV, mêmes améliorations que le widget HomePod, et plus :
 - Titre, artiste et album défilent en CSS quand ils sont trop longs (fonctionne aussi sous Safari)
 - Animation de chargement après précédent / suivant ou quand l'appareil charge, et indication quand le démon est arrêté
-- La position avance en direct pendant la lecture (au survol : pourcentage et temps restant)
+- La position avance en direct pendant la lecture
 - Aléatoire / répétition grisés quand la source ne les accepte pas (2 nouvelles infos Aléatoire disponible / Répétition disponible aussi sur les Apple TV 4 et plus)
 - Textes traduits, widget utilisable au clavier et avec un lecteur d'écran
-- Widget de la hauteur de deux widgets HomePod ; l'album s'affiche sous le titre ; jauge d'avancement sous la pochette
+- Widget de la hauteur de deux widgets HomePod ; l'album s'affiche sous le titre ; jauge d'avancement sous la pochette (position et temps restant au survol ou au toucher, plus dans la ligne qui défile)
 - Panneau Info supprimé (il ne montrait rien de plus que le widget) : le bouton « i » devient l'icône Apple « Ouvrir dans Apple Music », affichée quand le morceau vient d'Apple Music (nouvelle info Identifiant iTunes sur les Apple TV 4 et plus)
 - Panneau Apps refait : il descend du haut jusqu'au-dessus des boutons Menu / Accueil (tous les boutons restent visibles), opaque, avec l'application en cours, une liste de lancement lisible et un bouton « Actualiser la liste »
 - Icônes en SVG, nettes sur écran Retina
