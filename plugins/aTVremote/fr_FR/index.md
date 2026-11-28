@@ -107,15 +107,14 @@ Le widget HomePod
 Le widget Apple TV
 ==================
 
-- **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre).
-- Sous la pochette : artiste et titre (défilement si trop long), puis le genre, le type de média et la **position**, qui avance pendant la lecture (au survol : pourcentage et temps restant).
+- De la hauteur de **deux widgets HomePod** l'un sur l'autre, pour s'aligner avec eux sur le Dashboard.
+- **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film, une série, Spotify…).
+- Sous la pochette : artiste, titre et album (défilement si trop long), puis le genre, le type de média et la **position**, qui avance pendant la lecture (au survol : pourcentage et temps restant).
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
-- En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau se ferme après le lancement.
-- **Panneau Info** (bouton *i*) : pochette, titre, artiste et album (défilement si trop long), et un lien **Ouvrir dans Apple Music** quand c'est un morceau d'Apple Music. Se ferme d'un clic ou avec Échap.
-- Les panneaux Info et Apps descendent sur la partie haute du widget : les boutons de lecture et de télécommande restent utilisables.
-- Utilisable **au clavier** (Échap ferme les panneaux) et avec un lecteur d'écran ; textes traduits.
-- Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
+- En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.
+- Utilisable **au clavier** et avec un lecteur d'écran ; textes traduits.
+- Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps, de lien Apple Music ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
 
 Aléatoire et répétition
 =======================

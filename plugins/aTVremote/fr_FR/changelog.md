@@ -22,15 +22,18 @@ Nouveau démon en Python, utilisé par défaut (relancez les dépendances après
 - Apple TV : les clés d'appairage sont toujours chargées à la connexion (avant, une Apple TV pas encore détectée ou une Apple TV HD pouvait se connecter sans, d'où « app_list non prise en charge » et la veille inconnue), et la liste des apps est envoyée à chaque connexion
 - **Debian 12 minimum**
 
-Widgets Apple TV, mêmes améliorations que le widget HomePod (le visuel ne change pas) :
+Widgets Apple TV, mêmes améliorations que le widget HomePod, et plus :
 - Titre, artiste et album défilent en CSS quand ils sont trop longs (fonctionne aussi sous Safari)
 - Animation de chargement après précédent / suivant ou quand l'appareil charge, et indication quand le démon est arrêté
 - La position avance en direct pendant la lecture (au survol : pourcentage et temps restant)
 - Aléatoire / répétition grisés quand la source ne les accepte pas (2 nouvelles infos Aléatoire disponible / Répétition disponible aussi sur les Apple TV 4 et plus)
 - Textes traduits, widget utilisable au clavier et avec un lecteur d'écran
-- Panneaux Info et Apps refaits : ils descendent du haut sur la partie haute du widget (les boutons restent utilisables), opaques, avec la pochette floutée en fond
-- Panneau Apps : application en cours, liste de lancement lisible et bouton « Actualiser la liste »
-- Panneau Info : lien « Ouvrir dans Apple Music » quand le morceau vient d'Apple Music (nouvelle info Identifiant iTunes sur les Apple TV 4 et plus)
+- Widget de la hauteur de deux widgets HomePod ; l'album s'affiche sous le titre
+- Panneau Info supprimé (il ne montrait rien de plus que le widget) : le bouton « i » devient l'icône Apple « Ouvrir dans Apple Music », affichée quand le morceau vient d'Apple Music (nouvelle info Identifiant iTunes sur les Apple TV 4 et plus)
+- Panneau Apps refait : il descend du haut jusqu'au-dessus des boutons Menu / Accueil (tous les boutons restent visibles), opaque, avec l'application en cours, une liste de lancement lisible et un bouton « Actualiser la liste »
+- Icônes en SVG, nettes sur écran Retina
+
+Infobulles des widgets HomePod et Apple TV moins envahissantes : plus d'infobulle sur les boutons évidents ; celles qui restent (modèle, aléatoire / répétition indisponibles, état de lecture, position, Apple Music) sont celles, discrètes, du navigateur.
 - Documentation mise à jour
 
 ## 27-11-2026 - beta
