@@ -111,8 +111,9 @@ Le widget Apple TV
 - Sous la pochette : artiste et titre (défilement si trop long), puis le genre, le type de média et la **position**, qui avance pendant la lecture (au survol : pourcentage et temps restant).
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
-- En haut : allumer / mettre en veille, l'application en cours, et le panneau **Apps** pour lancer une application.
-- **Panneau Info** (bouton *i*) : pochette, artiste, titre et album.
+- En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau se ferme après le lancement.
+- **Panneau Info** (bouton *i*) : pochette, titre, artiste et album (défilement si trop long), et un lien **Ouvrir dans Apple Music** quand c'est un morceau d'Apple Music. Se ferme d'un clic ou avec Échap.
+- Les panneaux Info et Apps descendent sur la partie haute du widget : les boutons de lecture et de télécommande restent utilisables.
 - Utilisable **au clavier** (Échap ferme les panneaux) et avec un lecteur d'écran ; textes traduits.
 - Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
 
@@ -147,7 +148,7 @@ Infos
 - **Hash** (masquée) : identifiant du morceau.
 - Masquées, utilisées par le widget et utilisables en scénario :
   - **Aléatoire disponible**, **Répétition disponible** (HomePod, Apple TV 4 et plus) : 1 si la source en cours les accepte ;
-  - **Identifiant iTunes** (HomePod) : identifiant Apple Music / iTunes Store du morceau (`-` pour les autres sources).
+  - **Identifiant iTunes** (HomePod, Apple TV 4 et plus) : identifiant iTunes Store du morceau (`-` pour les autres sources).
 
 Actions
 -------

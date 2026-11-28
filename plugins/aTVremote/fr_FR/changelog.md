@@ -19,6 +19,7 @@ Nouveau démon en Python, utilisé par défaut (relancez les dépendances après
 - Appairage des Apple TV depuis Jeedom avec un assistant pas à pas (aussi sur mobile), plus besoin de SSH ; un seul bouton et un état global « Appairée / À appairer »
 - Détection des Apple TV trop récentes pour pyatv, dont la nouvelle Apple TV 4K (gen 4) de 2026 (OS inconnu et aucune commande créée avant)
 - Notification quand on clique sur un bouton alors que le démon est arrêté
+- Apple TV : les clés d'appairage sont toujours chargées à la connexion (avant, une Apple TV pas encore détectée ou une Apple TV HD pouvait se connecter sans, d'où « app_list non prise en charge » et la veille inconnue), et la liste des apps est envoyée à chaque connexion
 - **Debian 12 minimum**
 
 Widgets Apple TV, mêmes améliorations que le widget HomePod (le visuel ne change pas) :
@@ -27,6 +28,9 @@ Widgets Apple TV, mêmes améliorations que le widget HomePod (le visuel ne chan
 - La position avance en direct pendant la lecture (au survol : pourcentage et temps restant)
 - Aléatoire / répétition grisés quand la source ne les accepte pas (2 nouvelles infos Aléatoire disponible / Répétition disponible aussi sur les Apple TV 4 et plus)
 - Textes traduits, widget utilisable au clavier et avec un lecteur d'écran
+- Panneaux Info et Apps refaits : ils descendent du haut sur la partie haute du widget (les boutons restent utilisables), opaques, avec la pochette floutée en fond
+- Panneau Apps : application en cours, liste de lancement lisible et bouton « Actualiser la liste »
+- Panneau Info : lien « Ouvrir dans Apple Music » quand le morceau vient d'Apple Music (nouvelle info Identifiant iTunes sur les Apple TV 4 et plus)
 - Documentation mise à jour
 
 ## 27-11-2026 - beta
