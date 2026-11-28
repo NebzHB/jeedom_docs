@@ -59,7 +59,7 @@ Personnalisation du widget
 Ajout des équipements
 =====================
 
-Lancez une **détection** depuis la page du plugin (Plugins > Multimédia > aTV Remote). Chaque appareil trouvé est ajouté **désactivé et invisible** : ouvrez-le, activez-le, rendez-le visible, placez-le dans une pièce et sauvegardez. Une nouvelle détection met à jour les équipements existants (IP, modèle, version de l'OS).
+Lancez une **détection** depuis la page du plugin (Plugins > Multimédia > aTV Remote). Chaque appareil trouvé est ajouté **désactivé et invisible** : ouvrez-le, activez-le, rendez-le visible, placez-le dans une pièce et sauvegardez. Une Apple TV est activée et rendue visible automatiquement une fois son appairage terminé (voir ci-dessous). Une nouvelle détection met à jour les équipements existants (IP, modèle, version de l'OS).
 
 Les HomePod sont nommés « … (Airplay) ».
 
@@ -88,7 +88,7 @@ La ligne **Appairage** de l'équipement indique l'état global : **Appairée** s
 1. Allumez la télé et l'Apple TV (pas en veille) et restez devant l'écran.
 2. Cliquez sur **Appairer** : l'assistant explique les étapes et liste les protocoles à appairer.
 3. Pour chaque protocole, l'Apple TV affiche un **code à 4 chiffres** : saisissez-le dans Jeedom (sur téléphone, le clavier numérique s'ouvre et le code est validé au 4e chiffre).
-4. Les clés sont enregistrées et la connexion est relancée automatiquement, sans redémarrer le démon.
+4. Les clés sont enregistrées et la connexion est relancée automatiquement, sans redémarrer le démon. Si l'Apple TV était encore désactivée (juste après la détection), elle est activée et rendue visible.
 
 Si le code ne s'affiche pas : vérifiez que la télé affiche bien l'Apple TV, et les réglages AirPlay de l'Apple TV (voir la partie « Prérequis »). Le code reste valable environ 3 minutes ; le bouton **Nouveau code** en redemande un. Quand tout est appairé, le bouton devient **Refaire l'appairage**.
 
@@ -109,7 +109,7 @@ Le widget Apple TV
 
 - De la hauteur de **deux widgets HomePod** l'un sur l'autre, pour s'aligner avec eux sur le Dashboard.
 - **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film, une série, Spotify…).
-- Sous la pochette : artiste, titre et album (défilement si trop long), puis le genre, le type de média et la **position**, qui avance pendant la lecture (au survol : pourcentage et temps restant).
+- Sous la pochette : une **jauge d'avancement**, puis artiste, titre et album (défilement si trop long), puis le genre, le type de média et la **position**, qui avance pendant la lecture (au survol : pourcentage et temps restant).
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
 - En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.

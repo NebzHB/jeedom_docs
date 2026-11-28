@@ -16,7 +16,7 @@ Nouveau démon en Python, utilisé par défaut (relancez les dépendances après
 - Volume des HomePod réglable même hors lecture
 - Vraies erreurs des commandes : notification si une fonction n'est pas disponible avec la source en cours (ex. aléatoire avec Apple Music sur HomePod), erreur si l'appareil refuse
 - Détection des appareils par le démon
-- Appairage des Apple TV depuis Jeedom avec un assistant pas à pas (aussi sur mobile), plus besoin de SSH ; un seul bouton et un état global « Appairée / À appairer »
+- Appairage des Apple TV depuis Jeedom avec un assistant pas à pas (aussi sur mobile, clavier numérique ouvert d'office), plus besoin de SSH ; un seul bouton et un état global « Appairée / À appairer » ; l'Apple TV est activée et rendue visible une fois appairée
 - Détection des Apple TV trop récentes pour pyatv, dont la nouvelle Apple TV 4K (gen 4) de 2026 (OS inconnu et aucune commande créée avant)
 - Notification quand on clique sur un bouton alors que le démon est arrêté
 - Apple TV : les clés d'appairage sont toujours chargées à la connexion (avant, une Apple TV pas encore détectée ou une Apple TV HD pouvait se connecter sans, d'où « app_list non prise en charge » et la veille inconnue), et la liste des apps est envoyée à chaque connexion
@@ -28,7 +28,7 @@ Widgets Apple TV, mêmes améliorations que le widget HomePod, et plus :
 - La position avance en direct pendant la lecture (au survol : pourcentage et temps restant)
 - Aléatoire / répétition grisés quand la source ne les accepte pas (2 nouvelles infos Aléatoire disponible / Répétition disponible aussi sur les Apple TV 4 et plus)
 - Textes traduits, widget utilisable au clavier et avec un lecteur d'écran
-- Widget de la hauteur de deux widgets HomePod ; l'album s'affiche sous le titre
+- Widget de la hauteur de deux widgets HomePod ; l'album s'affiche sous le titre ; jauge d'avancement sous la pochette
 - Panneau Info supprimé (il ne montrait rien de plus que le widget) : le bouton « i » devient l'icône Apple « Ouvrir dans Apple Music », affichée quand le morceau vient d'Apple Music (nouvelle info Identifiant iTunes sur les Apple TV 4 et plus)
 - Panneau Apps refait : il descend du haut jusqu'au-dessus des boutons Menu / Accueil (tous les boutons restent visibles), opaque, avec l'application en cours, une liste de lancement lisible et un bouton « Actualiser la liste »
 - Icônes en SVG, nettes sur écran Retina
