@@ -56,6 +56,7 @@ Multiroom :
 - Volume au démarrage du démon : plus de 50 affiché par erreur sur une Apple TV, ni de 0 sur les HomePod d'un Home Cinéma
 - Panneau **Sorties** dans les widgets Apple TV et HomePod : choisir les HomePod qui diffusent le son (case à cocher) et régler le volume de chacun ; commandes **Ajouter une sortie**, **Retirer une sortie**, **Définir les sorties** et **Volume d'une sortie** pour les scénarios
 - Un HomePod qui reçoit le son d'un autre appareil règle la sortie de cet appareil depuis son panneau Sorties ; le HomePod lui-même et le Home Cinéma restent toujours dans la sortie ; les HomePod d'un Home Cinéma sont réservés à leur Apple TV
+- Réglage Home Cinéma : enregistré seulement avec ses 4 HomePod cochés (ou aucun) ; leurs widgets sont masqués et leur case Visible verrouillée tant qu'ils en font partie
 
 Widgets :
 - Jauge de progression du HomePod : position au survol mise à jour en temps réel
