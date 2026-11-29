@@ -171,7 +171,7 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
 - un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
 
-Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir ci-dessous).
+Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
 
 Actions
 -------
@@ -190,6 +190,30 @@ Actions
   - **Définir les sorties** : noms des équipements séparés par des virgules (par exemple `Salon TV, Cuisine (Airplay)`), le nom de l'appareil lui-même compris s'il doit continuer à jouer ;
   - **Volume d'une sortie** : `équipement:volume` (par exemple `Cuisine (Airplay):30`).
 - **Commande Personnalisée** (masquée) : envoie une ou plusieurs commandes pyatv brutes, séparées par `|` (par exemple `features`, ou `set_volume=30|volume`).
+
+Multiroom dans les scénarios
+----------------------------
+
+Les commandes de sorties sont masquées sur le widget mais disponibles dans les scénarios, comme toutes les commandes masquées. Elles se lancent sur l'appareil qui envoie le son (l'Apple TV, ou le HomePod qui joue) ; lancées sur un HomePod qui reçoit le son d'un autre appareil (« Lecture via … »), elles agissent sur la sortie de cet appareil, comme son panneau Sorties.
+
+Une enceinte se désigne par le **nom de son équipement** dans Jeedom (sans l'objet : `Cuisine (Airplay)`, pas `[Cuisine][Cuisine (Airplay)]`, majuscules indifférentes) ou par son identifiant d'équipement. Le nom de l'appareil lui-même désigne sa propre sortie : la télévision (HDMI) pour une Apple TV, son Home Cinéma s'il en a un.
+
+Exemples, avec une Apple TV `Salon TV` et des HomePod `Cuisine (Airplay)`, `Chambre (Airplay)`, `Bureau (Airplay)` :
+
+- **Envoyer aussi la musique dans la cuisine** : action `#[Salon][Salon TV][Ajouter une sortie]#`, choisir `Cuisine (Airplay)` dans la liste.
+- **L'enlever** : action `#[Salon][Salon TV][Retirer une sortie]#`, choisir `Cuisine (Airplay)`.
+- **Fixer tout le groupe d'un coup** : action `#[Salon][Salon TV][Définir les sorties]#` avec le message `Salon TV, Cuisine (Airplay), Chambre (Airplay)` (la télé et deux HomePod). Sans `Salon TV`, la télé ne joue plus et seuls les HomePod indiqués jouent : `Cuisine (Airplay), Chambre (Airplay)`. Les enceintes absentes de la liste sont retirées, sauf celles qui restent toujours dans la sortie (le HomePod qui joue, le Home Cinéma d'une Apple TV).
+- **Régler le volume d'une seule enceinte du groupe** : action `#[Salon][Salon TV][Volume d'une sortie]#` avec le message `Cuisine (Airplay):25`. Le **Variateur Volume** de l'Apple TV, lui, met toutes ses enceintes au même niveau, et **Volume + / -** les monte ou les baisse toutes du même pas.
+- **Grouper deux HomePod sans Apple TV** : la musique part du HomePod qui joue ; action `#[Bureau][Bureau (Airplay)][Ajouter une sortie]#`, choisir `Chambre (Airplay)`. Le HomePod qui joue reste toujours dans sa propre sortie.
+
+Pour savoir où part le son, dans une condition :
+
+- `#[Salon][Salon TV][Sorties audio]# matches "/Cuisine/"` : la cuisine fait partie de la sortie de l'Apple TV ;
+- `#[Cuisine][Cuisine (Airplay)][Lecture via]# == "Salon TV"` : le HomePod de la cuisine joue le son de l'Apple TV (vide quand il joue son propre son).
+
+Ces deux infos sont aussi des déclencheurs : un scénario lancé sur **Sorties audio** réagit aux changements faits depuis Jeedom, l'iPhone ou la télécommande.
+
+En cas de problème, la commande s'arrête avec un message dans le scénario : enceinte inconnue (nom mal écrit, ou HomePod jamais connecté par le démon), HomePod du Home Cinéma d'une Apple TV (il ne joue qu'avec elle), ou sortie qui ne peut pas être retirée (le HomePod lui-même, le Home Cinéma).
 
 FAQ
 ===
