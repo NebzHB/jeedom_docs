@@ -21,6 +21,7 @@ Nouveau démon en Python, utilisé par défaut (relancez les dépendances après
 - Notification quand on clique sur un bouton alors que le démon est arrêté
 - Apple TV : erreur affichée quand une app ne peut pas être lancée (app déchargée ou pas installée) au lieu de ne rien faire
 - Les clés d'appairage sont supprimées avec l'équipement
+- Sur l'Apple TV, les appairages s'appellent « Jeedom AirPlay » et « Jeedom Companion » (au lieu de deux « Jeedom »)
 - Apple TV : les clés d'appairage sont toujours chargées à la connexion (avant, une Apple TV pas encore détectée ou une Apple TV HD pouvait se connecter sans, d'où « app_list non prise en charge » et la veille inconnue), et la liste des apps est envoyée à chaque connexion
 - **Debian 12 minimum**
 
