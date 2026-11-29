@@ -47,7 +47,7 @@ Le plugin utilise un démon Python, qui garde une connexion avec chaque appareil
 - l'état (lecture, volume, veille, fonctions disponibles) est reçu **en temps réel**, sans que Jeedom ait besoin d'interroger les appareils ;
 - la **pochette** est récupérée dès le changement de morceau ;
 - chaque commande renvoie son **vrai résultat** (voir la partie « Notifications ») ;
-- peu de mémoire : environ 72 Mo pour un appareil, quelques Mo de plus par appareil.
+- peu de ressources : un seul processus, environ 72 Mo pour un appareil et quelques Mo de plus par appareil (environ 100 Mo pour 13 appareils), et moins d'un demi pour cent de processeur.
 
 Son log est **aTVremote_deamon**. Au démarrage, il indique la date de son fichier et la version de pyatv, puis « Connecté avec succès ! » pour chaque appareil.
 
