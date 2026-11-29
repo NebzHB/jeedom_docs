@@ -117,7 +117,7 @@ Le widget Apple TV
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
 - Quand l'Apple TV envoie son son à des **HomePod** (sortie audio par défaut, ou AirPlay depuis le Centre de contrôle ou l'app Musique), son volume est celui de ces HomePod : + / - montent ou baissent chaque HomePod du même pas, le **Variateur Volume** les met tous au même niveau, et le volume affiché est leur moyenne. En **Home Cinéma** (Apple TV 4K 4e génération, réglé dans l'app Maison), le volume de l'Apple TV est celui de ses HomePod ; si un autre HomePod est ajouté, le Home Cinéma compte comme une enceinte de plus dans la moyenne. Voir aussi le réglage **Home Cinéma** de l'Apple TV.
-- Sous la pochette, au centre : bouton du panneau **Sorties**, voir « Sorties audio (multiroom) » ci-dessous.
+- En haut à droite : bouton du panneau **Sorties**, voir « Sorties audio (multiroom) » ci-dessous.
 - En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.
 - Utilisable **au clavier** et avec un lecteur d'écran ; textes traduits.
 - Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps, de lien Apple Music ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
@@ -156,7 +156,7 @@ Infos
   - **Identifiant iTunes** (HomePod, Apple TV 4 et plus) : identifiant iTunes Store du morceau (`-` pour les autres sources) ;
   - **Sorties audio** (HomePod, Apple TV 4 et plus) : appareils qui diffusent le son de cet appareil, séparés par des virgules, avec leur nom dans Jeedom (par exemple `Salon TV, Salon (Airplay), Salon (2) (Airplay)`) ;
   - **Lecture via** (HomePod) : nom de l'Apple TV ou du HomePod qui envoie son son à ce HomePod, vide sinon ;
-  - **Sorties audio (détail)** (HomePod, Apple TV 4 et plus) : les mêmes sorties en JSON, avec leur volume (utilisée par le panneau Sorties).
+  - **Sorties audio (détail)** (HomePod, Apple TV 4 et plus) : état du panneau Sorties en JSON (appareil piloté, sorties possibles, sorties actuelles avec leur volume).
 
 Ces deux infos sont créées à la sauvegarde de l'équipement (la mise à jour du plugin le fait pour tous). Le lien entre une sortie audio et un équipement Jeedom se fait par l'identifiant de sortie de l'appareil, enregistré à sa connexion : un appareil pas encore connecté apparaît sous le nom donné par l'Apple TV.
 
@@ -165,10 +165,11 @@ Sorties audio (multiroom)
 
 Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les HomePod qui diffusent le son de l'appareil, comme le sélecteur AirPlay de l'iPhone :
 
-- une ligne pour l'appareil lui-même (**Télé** pour une Apple TV, **Home Cinéma** pour une Apple TV 4K 4e génération avec un Home Cinéma réglé, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
+- une ligne pour l'appareil lui-même (**Télévision (HDMI)** pour une Apple TV, **Home Cinéma** pour une Apple TV 4K 4e génération avec un Home Cinéma réglé, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
 - la case ajoute ou retire l'enceinte de la sortie, le curseur règle son volume quand elle en fait partie ;
 - un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
-- le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario).
+- le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
+- un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
 
 Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir ci-dessous).
 
