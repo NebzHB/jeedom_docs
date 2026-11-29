@@ -40,7 +40,7 @@ commandes.
 
 -   **Objet parent** : indique l’objet parent auquel appartient l’équipement
 
--   **Hauteur du widget** (En Beta) : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
+-   **Hauteur du widget** : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
 
 **Pour AdGuard uniquement**
 
@@ -68,12 +68,12 @@ Si vous **retirez un client** par la suite, il sera désactivé **automatiquemen
 - **Online** : Binaire indiquant si AdGuard répond correctement aux demandes
 - **Update AdGuard Dispo** : Binaire indiquant si une mise à jour est disponnible
 - **Update AdGuard** : Action permettant de mettre à jour AdGuard (si une mise à jour est disponible)
-- **Vider le cache DNS** (En Beta) : Action permettant de vider le cache DNS d'AdGuard Home
-- **Mettre à jour les filtres** (En Beta) : Action permettant de forcer la mise à jour des listes de filtres
+- **Vider le cache DNS** : Action permettant de vider le cache DNS d'AdGuard Home
+- **Mettre à jour les filtres** : Action permettant de forcer la mise à jour des listes de filtres
 
 > La mise à jour d'AdGuard et celle des filtres peuvent prendre du temps : le plugin attend jusqu'à 120 s la réponse d'AdGuard Home.
 
-Widgets (En Beta)
+Widgets
 -----------------------
 Les équipements AdGuard Home et Client ont leur propre widget (dashboard et mobile), inspiré du tableau de bord d'AdGuard Home et mis à jour en direct.
 
@@ -116,7 +116,7 @@ Protection Globale
 - **Statut protection** : Binaire indiquant l'état de la protection globale
 - **Activer la protection** : Action permettant d'activer la protection globale
 - **Désactiver la protection** : Action permettant de désactiver la protection globale
-- **Pause restante** (En Beta) : Temps restant (en secondes) avant la reprise de la protection, quand elle a été désactivée pour une durée donnée
+- **Pause restante** : Temps restant (en secondes) avant la reprise de la protection, quand elle a été désactivée pour une durée donnée
 
 > Nouveau, vous pouvez maintenant modifier la durée pendant laquelle la protection est désactivée (comme dans l'interface AdGuardHome)
 
@@ -173,8 +173,8 @@ Services Globaux
 - **Débloquer un service** : Action permettant de débloquer un service de la liste
 - **Bloquer tous les services** : Action permettant de bloquer tous les services de la liste
 - **Débloquer tous les services** : Action permettant de débloquer tous les services de la liste
-- **Bloquer un groupe de services** (En Beta) : Action permettant de bloquer tous les services d'un groupe (liste déroulante)
-- **Débloquer un groupe de services** (En Beta) : Action permettant de débloquer tous les services d'un groupe (liste déroulante)
+- **Bloquer un groupe de services** : Action permettant de bloquer tous les services d'un groupe (liste déroulante)
+- **Débloquer un groupe de services** : Action permettant de débloquer tous les services d'un groupe (liste déroulante)
 
 > Les groupes de services nécessitent AdGuard Home v0.107.68 minimum.
 
@@ -203,10 +203,10 @@ Voir [ici](https://github.com/AdguardTeam/AdGuardHome/wiki/Hosts-Blocklists){:ta
 
 **Correspondance AdGuard** (Filtres > Règles de filtrage personnalisées > ajout de la règle donnée en premier)
 
-Tester un domaine (En Beta)
+Tester un domaine
 -----------------------
-- **Tester un domaine** (En Beta) : Action (champ message) permettant de vérifier si un domaine est bloqué ou non avec les réglages globaux
-- **Résultat du test de domaine** (En Beta) : Chaine contenant le résultat du dernier test, par exemple `example.com : Bloqué par un filtre (règle : ||example.com^)`
+- **Tester un domaine** : Action (champ message) permettant de vérifier si un domaine est bloqué ou non avec les réglages globaux
+- **Résultat du test de domaine** : Chaine contenant le résultat du dernier test, par exemple `example.com : Bloqué par un filtre (règle : ||example.com^)`
 
 Statistiques
 -----------------------
@@ -294,8 +294,8 @@ Services spécifiques
 
 **Correspondance AdGuard** (Paramètres > Paramètres du client > Modifier Client > Bloquer des services spécifiques > Tout bloquer/Tout débloquer (3))
 
-- **Bloquer un groupe de services** (En Beta) : Action permettant de bloquer tous les services d'un groupe spécifiquement pour ce client (liste déroulante)
-- **Débloquer un groupe de services** (En Beta) : Action permettant de débloquer tous les services d'un groupe spécifiquement pour ce client (liste déroulante)
+- **Bloquer un groupe de services** : Action permettant de bloquer tous les services d'un groupe spécifiquement pour ce client (liste déroulante)
+- **Débloquer un groupe de services** : Action permettant de débloquer tous les services d'un groupe spécifiquement pour ce client (liste déroulante)
 
 > Les groupes de services nécessitent AdGuard Home v0.107.68 minimum.
 
@@ -309,10 +309,10 @@ Internet Bloqué via DNS
 
 ![image](https://user-images.githubusercontent.com/28622481/133222436-9e17578a-93e2-4be2-a96c-957131d5686a.png)
 
-Tester un domaine pour ce client (En Beta)
+Tester un domaine pour ce client
 -----------------------
-- **Tester un domaine pour ce client** (En Beta) : Action (champ message) permettant de vérifier si un domaine est bloqué ou non avec les réglages de ce client
-- **Résultat du test de domaine pour ce client** (En Beta) : Chaine contenant le résultat du dernier test pour ce client
+- **Tester un domaine pour ce client** : Action (champ message) permettant de vérifier si un domaine est bloqué ou non avec les réglages de ce client
+- **Résultat du test de domaine pour ce client** : Chaine contenant le résultat du dernier test pour ce client
 
 > AdGuard Home ne sait tester un domaine qu'avec une adresse IP ou un ClientID. Le plugin utilise l'adresse IP du client en priorité, sinon l'adresse de sa plage CIDR, sinon son ClientID. Un client qui n'a que des adresses MAC ne peut pas être testé : un message vous le signale.
 
