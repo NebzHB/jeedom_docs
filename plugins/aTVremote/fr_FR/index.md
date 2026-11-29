@@ -71,6 +71,7 @@ Onglet Équipement
 - **IP**, **MAC** : adresse de l'appareil (en lecture seule).
 - **Couleur** (HomePod 1re génération, HomePod mini et mini 2) : couleur du HomePod sur le widget. HomePod : noir, blanc ; HomePod mini : noir, blanc, rouge, jaune, bleu ; HomePod mini 2 : noir, blanc, vert, rose, bleu.
 - **Volume + / Volume -** (Apple TV) : commandes Jeedom à utiliser pour régler le volume de la télé (via un équipement infrarouge, Harmony…), quand l'Apple TV ne peut pas le faire elle-même.
+- **Home Cinéma** (Apple TV 4K 4e génération) : HomePod réglés en **Home Cinéma** de cette Apple TV dans l'app Maison, à cocher. L'Apple TV ne déclare pas ses HomePod de Home Cinéma : avec ce réglage, ils prennent son volume (aussi au démarrage du démon, alors qu'ils ne l'envoient eux-mêmes qu'au premier changement) et affichent « Lecture via » quand ils jouent son son. Inutile pour un HomePod choisi comme simple **sortie audio par défaut** d'une Apple TV : elle le déclare elle-même.
 - **Appairage** (Apple TV) : voir ci-dessous.
 
 Appairage des Apple TV
@@ -114,7 +115,7 @@ Le widget Apple TV
 - Sous la pochette : une **jauge d'avancement** qui avance pendant la lecture (au survol ou au toucher : position, durée et temps restant), puis artiste, titre et album (défilement si trop long), le genre et le type de média.
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
-- Quand l'Apple TV envoie son son à des **HomePod** (AirPlay, depuis le Centre de contrôle ou l'app Musique), son volume est celui de ces HomePod : + / - montent ou baissent chaque HomePod du même pas, le **Variateur Volume** les met tous au même niveau, et le volume affiché est leur moyenne. En **Home Cinéma** (HomePod réglés comme sortie audio de l'Apple TV dans l'app Maison), l'Apple TV règle déjà elle-même le volume de ses HomePod.
+- Quand l'Apple TV envoie son son à des **HomePod** (sortie audio par défaut, ou AirPlay depuis le Centre de contrôle ou l'app Musique), son volume est celui de ces HomePod : + / - montent ou baissent chaque HomePod du même pas, le **Variateur Volume** les met tous au même niveau, et le volume affiché est leur moyenne. En **Home Cinéma** (Apple TV 4K 4e génération, réglé dans l'app Maison), le volume de l'Apple TV est celui de ses HomePod ; si un autre HomePod est ajouté, le Home Cinéma compte comme une enceinte de plus dans la moyenne. Voir aussi le réglage **Home Cinéma** de l'Apple TV.
 - En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.
 - Utilisable **au clavier** et avec un lecteur d'écran ; textes traduits.
 - Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps, de lien Apple Music ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
