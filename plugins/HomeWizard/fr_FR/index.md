@@ -13,6 +13,8 @@ Configuration du plugin
 Après installation du plugin, il vous suffit de l’activer. Si vous voullez aller plus vite, vous pouvez lancer les dépendances ou attendre ~5min.
 Une fois les dépendances terminées, le démon démarrera dans les 5min également (ou vous pouvez le lancer à la main).
 
+Le plugin demande Debian 12 (Bookworm) ou plus récent : il ne s'active pas sur Debian 11 (Bullseye) ou plus ancienne.
+
 Le plugin demande NodeJS 22.19 ou plus récent : si votre version est plus ancienne, les dépendances la mettent à jour.
 
 Le démon va détecter les périphériques HomeWizard Energy sur votre réseau automatiquement lors de son démarrage (multicast utilisé, routage non supporté !). Ensuite il continuera d'écouter les messages de vos équipements, ceux-ci doivent envoyer quand ils se connectent.  Pour forcer une découverte sur le réseau, relancez le démon (normalement pas nécessaire).
@@ -78,6 +80,8 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec le widget du plu
 -   en bas : en ligne ou hors ligne, la qualité du wifi et l'API utilisée
 
 Les valeurs se mettent à jour en direct, et un clic sur une valeur historisée ouvre son historique. Toutes les autres commandes info visibles se consultent dans un petit popup, par l'icône liste <i class="fas fa-list-ul"></i> (**Autres valeurs**) en bas du widget (rendez une commande non visible pour l'en retirer).
+
+Les actions qui demandent une confirmation (Cloud désactiver, API v1 désactiver, Redémarrer, ou tout bouton d'action où vous avez coché « Confirmer l'action ») posent une question propre à chaque commande avant d'être envoyées : dans une fenêtre sur le dashboard, et dans un bandeau du widget en mobile (avec **Annuler** et **Confirmer**). Pour un curseur, une liste ou un message, c'est la question habituelle de Jeedom.
 
 **Réglages de l'équipement, Identifier et Redémarrer**
 -----------------------
