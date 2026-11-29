@@ -7,7 +7,9 @@ description: Documentation du plugin Homebridge Inversé (reverseHomebridge)
 
 >**Ce plugin est un complément du [plugin Homebridge](https://nebzhb.github.io/jeedom_docs/plugins/homebridge/fr_FR/){:target="_blank" rel="noopener"}, qui est OBLIGATOIRE.** Il n'installe pas et ne configure pas Homebridge ni ses plugins.
 
->**Si vous cherchez à envoyer les équipements Jeedom dans HomeKit (Siri, Maison...), ce n'est pas le bon plugin** : utilisez le [plugin Homebridge](https://nebzhb.github.io/jeedom_docs/plugins/homebridge/fr_FR/){:target="_blank" rel="noopener"}. Pour des équipements HomeKit réseau sans Homebridge, utilisez [hkControl](https://nebzhb.github.io/jeedom_docs/plugins/hkControl/fr_FR/){:target="_blank" rel="noopener"}.
+>**Si vous cherchez à envoyer les équipements Jeedom dans HomeKit (Siri, Maison...), ce n'est pas le bon plugin** : utilisez le [plugin Homebridge](https://nebzhb.github.io/jeedom_docs/plugins/homebridge/fr_FR/){:target="_blank" rel="noopener"}.
+
+>**Si vous cherchez à importer des équipements HomeKit réseau dans Jeedom, ce n’est pas le bon plugin** : utilisez le [plugin hkControl](https://nebzhb.github.io/jeedom_docs/plugins/hkControl/fr_FR/){:target="_blank" rel="noopener"}.
 
 Présentation Homebridge Inversé (reverseHomebridge)
 ===================================================
