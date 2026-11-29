@@ -19,6 +19,7 @@ Nouveau démon en Python, utilisé par défaut (relancez les dépendances après
 - Appairage des Apple TV depuis Jeedom avec un assistant pas à pas (aussi sur mobile, clavier numérique ouvert d'office), plus besoin de SSH ; un seul bouton et un état global « Appairée / À appairer » ; l'Apple TV est activée et rendue visible une fois appairée
 - Détection des Apple TV trop récentes pour pyatv, dont la nouvelle Apple TV 4K (gen 4) de 2026 (OS inconnu et aucune commande créée avant)
 - Notification quand on clique sur un bouton alors que le démon est arrêté
+- Apple TV : erreur affichée quand une app ne peut pas être lancée (app déchargée ou pas installée) au lieu de ne rien faire
 - Apple TV : les clés d'appairage sont toujours chargées à la connexion (avant, une Apple TV pas encore détectée ou une Apple TV HD pouvait se connecter sans, d'où « app_list non prise en charge » et la veille inconnue), et la liste des apps est envoyée à chaque connexion
 - **Debian 12 minimum**
 

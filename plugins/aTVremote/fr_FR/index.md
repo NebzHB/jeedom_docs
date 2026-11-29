@@ -174,3 +174,6 @@ La source ne les accepte pas (par exemple Apple Music joué directement sur le H
 
 **Mon Apple TV récente apparaît avec un OS inconnu ou sans commandes.**
 Relancez une détection après la mise à jour du plugin : les modèles trop récents pour pyatv sont maintenant reconnus.
+
+**« Lancer App » ne fait rien ou affiche une erreur.**
+Le lancement demande l'appairage Companion. Si l'app est **déchargée** (réglage tvOS « Décharger les apps inutilisées ») ou pas installée, l'Apple TV refuse de l'ouvrir : la commande affiche alors une erreur. Réinstallez l'app depuis l'Apple TV, puis réessayez.
