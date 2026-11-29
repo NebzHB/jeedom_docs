@@ -1,0 +1,245 @@
+---
+layout: default
+lang: fr_FR
+title: Plugin aTVRemote (beta)
+description: Documentation de la version beta du plugin aTVRemote
+---
+
+Ce plugin permet de suivre et de piloter depuis Jeedom vos **Apple TV** et vos **HomePod** : ce qui est en cours de lecture (titre, artiste, pochette, progression), lecture / pause / précédent / suivant, volume, aléatoire, répétition, et pour l'Apple TV la télécommande, la mise en veille et le lancement d'applications.
+
+Il s'appuie sur la bibliothèque [pyatv](https://pyatv.dev/) (protocoles AirPlay et Companion).
+
+Appareils pris en charge
+========================
+
+| Appareil | Modèles |
+|---|---|
+| Apple TV | Apple TV 3 (fonctions limitées), Apple TV HD, Apple TV 4K (1re à 4e génération, y compris celle de 2026) |
+| HomePod | HomePod (1re et 2e génération), HomePod mini, HomePod mini 2 (toutes les couleurs) |
+
+Les modèles trop récents pour pyatv (qui ne donne alors que l'identifiant Apple, par exemple `AppleTV18,1`) sont reconnus quand même.
+
+Prérequis
+=========
+
+- **Jeedom 4.4** minimum et **Debian 12** minimum.
+- Pas pris en charge : Debian 11 et plus ancien, Docker, Jeedom Mini+, Raspberry Pi 1 et 2, Raspberry Zero (armv6), systèmes 32 bits (i386).
+- L'appareil doit être **dans le même réseau que Jeedom** (sans routage : il est découvert par Bonjour / mDNS).
+- Donnez une **adresse IP fixe** à vos Apple TV et HomePod (réservation DHCP conseillée).
+- Sur l'Apple TV : **Réglages > AirPlay et HomeKit > AirPlay : Oui**, et **Autoriser l'accès : « Tout le monde » ou « Toute personne sur le même réseau »**.
+
+Ce qui n'est pas possible
+-------------------------
+
+- Le bouton « Micro » (Siri) de la télécommande.
+- Sur Apple TV 3 : la mise en veille, les appuis longs, savoir si elle est en veille. Les infos de lecture ne sont relues que si la lecture a été lancée depuis Jeedom (sinon l'interroger la sortirait de veille). Conseil : activez sa mise en veille automatique.
+- L'aléatoire et la répétition ne sont utilisables que si la source les accepte (voir la partie « Aléatoire et répétition »).
+
+Configuration du plugin
+=======================
+
+Après installation, activez le plugin puis lancez les **dépendances**. Jeedom les relance de lui-même s'il en manque une ; relancez-les aussi après une mise à jour quand le changelog l'indique (nouvelle version de pyatv, par exemple).
+
+Démon
+-----
+
+Le plugin utilise un démon Python, qui garde une connexion avec chaque appareil :
+- l'état (lecture, volume, veille, fonctions disponibles) est reçu **en temps réel**, sans que Jeedom ait besoin d'interroger les appareils ;
+- la **pochette** est récupérée dès le changement de morceau ;
+- chaque commande renvoie son **vrai résultat** (voir la partie « Notifications ») ;
+- peu de ressources : un seul processus, environ 72 Mo pour un appareil et quelques Mo de plus par appareil (environ 100 Mo pour 13 appareils), et moins d'un demi pour cent de processeur.
+
+Son log est **aTVremote_deamon**. Au démarrage, il indique la date de son fichier et la version de pyatv, puis « Connecté avec succès ! » pour chaque appareil.
+
+Personnalisation du widget
+--------------------------
+
+**Mode de défilement des champs Titre, Artiste et Album** : *Alterné* (le texte va et vient) ou *Défilement* (le texte défile en boucle) quand il est trop long pour le widget. Fonctionne aussi sous Safari (iPhone, iPad, Mac).
+
+Ajout des équipements
+=====================
+
+Lancez une **détection** depuis la page du plugin (Plugins > Multimédia > aTV Remote). Chaque appareil trouvé est ajouté **désactivé et invisible** : ouvrez-le, activez-le, rendez-le visible, placez-le dans une pièce et sauvegardez. Une Apple TV est activée et rendue visible automatiquement une fois son appairage terminé (voir ci-dessous). Une nouvelle détection met à jour les équipements existants (IP, modèle, version de l'OS).
+
+Les HomePod sont nommés « … (Airplay) ».
+
+Onglet Équipement
+-----------------
+
+- **Nom**, **Objet parent**, **Activer**, **Visible** : comme pour tout équipement Jeedom.
+- **Périphérique, Version, OS, Version de l'OS** : détectés automatiquement.
+- **IP**, **MAC** : adresse de l'appareil (en lecture seule).
+- **Couleur** (HomePod 1re génération, HomePod mini et mini 2) : couleur du HomePod sur le widget. HomePod : noir, blanc ; HomePod mini : noir, blanc, rouge, jaune, bleu ; HomePod mini 2 : noir, blanc, vert, rose, bleu.
+- **Volume + / Volume -** (Apple TV) : commandes Jeedom à utiliser pour régler le volume de la télé (via un équipement infrarouge, Harmony…), quand l'Apple TV ne peut pas le faire elle-même.
+- **Home Cinéma** (Apple TV 4K 4e génération) : les 4 HomePod réglés en **Home Cinéma** de cette Apple TV dans l'app Maison, à cocher (aucun ou les 4 : l'équipement ne s'enregistre pas avec un autre nombre). Leurs widgets sont masqués (celui de l'Apple TV les remplace) et leur case **Visible** est verrouillée tant qu'ils font partie du Home Cinéma ; décochés, ou l'Apple TV supprimée, ils retrouvent leur visibilité d'avant. L'Apple TV ne déclare pas ses HomePod de Home Cinéma : avec ce réglage, ils prennent son volume (aussi au démarrage du démon, alors qu'ils ne l'envoient eux-mêmes qu'au premier changement) et affichent « Lecture via » quand ils jouent son son. Inutile pour un HomePod choisi comme simple **sortie audio par défaut** d'une Apple TV : elle le déclare elle-même.
+- **Appairage** (Apple TV) : voir ci-dessous.
+
+![Réglage Home Cinéma d'une Apple TV 4K 4e génération : les 4 HomePod du salon cochés](../images/equipement-home-cinema.png)
+
+Sur un HomePod du Home Cinéma, la case **Visible** est verrouillée :
+
+![Case Visible verrouillée sur un HomePod du Home Cinéma](../images/homepod-home-cinema-visible.png)
+
+Appairage des Apple TV
+======================
+
+Les Apple TV demandent un appairage, une seule fois, pour autoriser Jeedom :
+
+- **AirPlay** : télécommande, lecture, état, pochette ;
+- **Companion** (Apple TV 4 et plus) : lancement des apps, allumer / éteindre, clavier.
+
+Les HomePod n'ont pas besoin d'appairage.
+
+La ligne **Appairage** de l'équipement indique l'état global : **Appairée** seulement si tous les protocoles demandés par l'Apple TV sont appairés, sinon **À appairer**, avec le détail (par exemple « AirPlay ✓ · Companion ✗ »).
+
+1. Allumez la télé et l'Apple TV (pas en veille) et restez devant l'écran.
+2. Cliquez sur **Appairer** : l'assistant explique les étapes et liste les protocoles à appairer.
+3. Pour chaque protocole, l'Apple TV affiche un **code à 4 chiffres** : saisissez-le dans Jeedom (sur téléphone, le clavier numérique s'ouvre et le code est validé au 4e chiffre).
+4. Les clés sont enregistrées et la connexion est relancée automatiquement, sans redémarrer le démon. Si l'Apple TV était encore désactivée (juste après la détection), elle est activée et rendue visible.
+
+![Assistant d'appairage, étape AirPlay](../images/appairage-airplay.png) ![Assistant d'appairage, étape Companion](../images/appairage-companion.png)
+
+Si le code ne s'affiche pas : vérifiez que la télé affiche bien l'Apple TV, et les réglages AirPlay de l'Apple TV (voir la partie « Prérequis »). Le code reste valable environ 3 minutes ; le bouton **Nouveau code** en redemande un. Quand tout est appairé, le bouton devient **Refaire l'appairage**.
+
+**Désappairer** : supprimez l'équipement dans Jeedom (ses clés d'appairage sont supprimées avec lui), puis sur l'Apple TV, dans **Réglages > Télécommandes et appareils > App Remote et appareils**, sélectionnez « Jeedom AirPlay » puis **Oublier cet appareil**, et faites de même pour « Jeedom Companion » (« Jeedom » pour un appairage fait avant cette version).
+
+Le widget HomePod
+=================
+
+![Widget HomePod en lecture](../images/homepod-widget.png) ![Panneau Info du widget HomePod, avec « Lecture via »](../images/homepod-info.png)
+
+- **Pochette** du morceau sur un fond flouté. Elle est gardée quand la lecture s'arrête (Lecture relance ce morceau).
+- **Barre de progression** sous la pochette ; au survol : position, durée, pourcentage et temps restant.
+- **Indicateur** à côté de la pochette : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
+- **Précédent / suivant** restent grisés jusqu'à ce que le morceau change.
+- **Volume** : curseur circulaire et boutons + / -.
+- **Panneau Info** (bouton *i*) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
+- **Panneau Sorties** (bouton en haut à gauche de la pochette) : voir « Sorties audio (multiroom) » ci-dessous.
+- Utilisable **au clavier et avec un lecteur d'écran** ; textes traduits en anglais, allemand, espagnol, italien et portugais.
+- Même widget sur le Dashboard et sur mobile ; sur écran tactile, les boutons ne restent plus « appuyés ».
+
+Le widget Apple TV
+==================
+
+![Widget Apple TV en lecture](../images/atv-widget.png) ![Panneau Apps de l'Apple TV](../images/atv-apps.png)
+
+- De la hauteur de **deux widgets HomePod** l'un sur l'autre, pour s'aligner avec eux sur le Dashboard.
+- **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film, une série, Spotify…).
+- Sous la pochette : une **jauge d'avancement** qui avance pendant la lecture (au survol ou au toucher : position, durée et temps restant), puis artiste, titre et album (défilement si trop long), le genre et le type de média.
+- **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
+- Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
+- Quand l'Apple TV envoie son son à des **HomePod** (sortie audio par défaut, ou AirPlay depuis le Centre de contrôle ou l'app Musique), son volume est celui de ces HomePod : + / - montent ou baissent chaque HomePod du même pas, le **Variateur Volume** les met tous au même niveau, et le volume affiché est leur moyenne. En **Home Cinéma** (Apple TV 4K 4e génération, réglé dans l'app Maison), le volume de l'Apple TV est celui de ses HomePod ; si un autre HomePod est ajouté, le Home Cinéma compte comme une enceinte de plus dans la moyenne. Voir aussi le réglage **Home Cinéma** de l'Apple TV.
+- En haut à gauche de la pochette : bouton du panneau **Sorties**, voir « Sorties audio (multiroom) » ci-dessous.
+- En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.
+- Utilisable **au clavier** et avec un lecteur d'écran ; textes traduits.
+- Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps, de lien Apple Music ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
+
+Aléatoire et répétition
+=======================
+
+Ils ne sont utilisables que si la source les accepte. Par exemple, Apple Music lu directement sur un HomePod ne les accepte pas : le HomePod répond « ok » mais ne change rien. Le plugin relit les fonctions disponibles après chaque changement de morceau ou d'application, et **grise** les boutons quand ils sont indisponibles (ils restent cliquables : un clic revérifie).
+
+Notifications
+=============
+
+- Une commande indisponible pour la source en cours (bouton grisé) affiche une **notification** sur le Dashboard, sans erreur dans le log ; une vraie erreur (appareil qui refuse, pas de réponse, paramètre invalide) est une erreur de la commande, visible aussi dans le centre de messages et le log des scénarios.
+- Une commande lancée alors que le démon est **arrêté** affiche « démon aTVremote arrêté, commande non envoyée ».
+
+Onglet Commandes
+================
+
+Toutes les commandes ne sont pas affichées par défaut : vous pouvez les renommer, les afficher ou non, les réorganiser.
+
+Infos
+-----
+
+- **Statut** : état en clair : Lecture en cours, En pause, Stoppé, Chargement en cours, Avance / Recul rapide, Inactif, Aucun Media.
+- **Lecture en cours** : binaire, 1 si l'appareil joue.
+- **Hors Veille** (Apple TV 4 et plus) : binaire, 1 si l'Apple TV est allumée.
+- **Titre**, **Artiste**, **Album**, **Genre**, **Type Media** : informations sur la lecture en cours, si disponibles.
+- **Position** : position et durée, par exemple `5s/03:50 (2%)`.
+- **URL Artwork** : chemin de la pochette.
+- **Répétition** / **Répétition Humain**, **Aléatoire** / **Aléatoire Humain** : état des modes.
+- **App Active** : identifiant de l'application qui joue (par exemple `com.apple.Music`).
+- **Info Volume** : volume de 0 à 100.
+- **Hash** (masquée) : identifiant du morceau.
+- Masquées, utilisées par le widget et utilisables en scénario :
+  - **Aléatoire disponible**, **Répétition disponible** (HomePod, Apple TV 4 et plus) : 1 si la source en cours les accepte ;
+  - **Identifiant iTunes** (HomePod, Apple TV 4 et plus) : identifiant iTunes Store du morceau (`-` pour les autres sources) ;
+  - **Sorties audio** (HomePod, Apple TV 4 et plus) : appareils qui diffusent le son de cet appareil, séparés par des virgules, avec leur nom dans Jeedom (par exemple `Salon TV, Salon (Airplay), Salon (2) (Airplay)`) ;
+  - **Lecture via** (HomePod) : nom de l'Apple TV ou du HomePod qui envoie son son à ce HomePod, vide sinon ;
+  - **Sorties audio (détail)** (HomePod, Apple TV 4 et plus) : état du panneau Sorties en JSON (appareil piloté, sorties possibles, sorties actuelles avec leur volume).
+
+Ces deux infos sont créées à la sauvegarde de l'équipement (la mise à jour du plugin le fait pour tous). Le lien entre une sortie audio et un équipement Jeedom se fait par l'identifiant de sortie de l'appareil, enregistré à sa connexion : un appareil pas encore connecté apparaît sous le nom donné par l'Apple TV.
+
+Sorties audio (multiroom)
+-------------------------
+
+Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les HomePod qui diffusent le son de l'appareil, comme le sélecteur AirPlay de l'iPhone :
+
+- une ligne pour l'appareil lui-même (**Télévision (HDMI)** pour une Apple TV, **Home Cinéma** pour une Apple TV 4K 4e génération avec un Home Cinéma réglé, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
+- la case ajoute ou retire l'enceinte de la sortie, le curseur règle son volume quand elle en fait partie ;
+- un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
+- le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
+- un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
+
+![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png) ![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)
+
+Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
+
+Actions
+-------
+
+- **Rafraichir** : relit l'état de l'appareil.
+- **Bouton Lecture**, **Bouton Pause**, **Bouton Stop**, **Bouton Précédent**, **Bouton Suivant**.
+- **Bouton Aléatoire ON / OFF**, **Bouton Répétition Tout / Piste / OFF**.
+- **Bouton Volume + / -**, **Variateur Volume** (HomePod).
+- Apple TV 4 et plus :
+  - **Bouton On / Off** : sortie de veille, mise en veille ;
+  - **Bouton Haut / Bas / Gauche / Droit / Sélection**, **Bouton Menu**, **Bouton Home** : télécommande ;
+  - **Bouton Chaîne Haut / Bas** ;
+  - **MàJ Liste App** et **Lancer App** : liste des applications installées et lancement de l'une d'elles (appairage Companion nécessaire).
+- Sorties audio (HomePod, Apple TV 4 et plus), masquées, pour les scénarios :
+  - **Ajouter une sortie** / **Retirer une sortie** : HomePod à choisir dans la liste ;
+  - **Définir les sorties** : noms des équipements séparés par des virgules (par exemple `Salon TV, Cuisine (Airplay)`), le nom de l'appareil lui-même compris s'il doit continuer à jouer ;
+  - **Volume d'une sortie** : `équipement:volume` (par exemple `Cuisine (Airplay):30`).
+- **Commande Personnalisée** (masquée) : envoie une ou plusieurs commandes pyatv brutes, séparées par `|` (par exemple `features`, ou `set_volume=30|volume`).
+
+Multiroom dans les scénarios
+----------------------------
+
+Les commandes de sorties sont masquées sur le widget mais disponibles dans les scénarios, comme toutes les commandes masquées. Elles se lancent sur l'appareil qui envoie le son (l'Apple TV, ou le HomePod qui joue) ; lancées sur un HomePod qui reçoit le son d'un autre appareil (« Lecture via … »), elles agissent sur la sortie de cet appareil, comme son panneau Sorties.
+
+Une enceinte se désigne par le **nom de son équipement** dans Jeedom (sans l'objet : `Cuisine (Airplay)`, pas `[Cuisine][Cuisine (Airplay)]`, majuscules indifférentes) ou par son identifiant d'équipement. Le nom de l'appareil lui-même désigne sa propre sortie : la télévision (HDMI) pour une Apple TV, son Home Cinéma s'il en a un.
+
+Exemples, avec une Apple TV `Salon TV` et des HomePod `Cuisine (Airplay)`, `Chambre (Airplay)`, `Bureau (Airplay)` :
+
+- **Envoyer aussi la musique dans la cuisine** : action `#[Salon][Salon TV][Ajouter une sortie]#`, choisir `Cuisine (Airplay)` dans la liste.
+- **L'enlever** : action `#[Salon][Salon TV][Retirer une sortie]#`, choisir `Cuisine (Airplay)`.
+- **Fixer tout le groupe d'un coup** : action `#[Salon][Salon TV][Définir les sorties]#` avec le message `Salon TV, Cuisine (Airplay), Chambre (Airplay)` (la télé et deux HomePod). Sans `Salon TV`, la télé ne joue plus et seuls les HomePod indiqués jouent : `Cuisine (Airplay), Chambre (Airplay)`. Les enceintes absentes de la liste sont retirées, sauf celles qui restent toujours dans la sortie (le HomePod qui joue, le Home Cinéma d'une Apple TV).
+- **Régler le volume d'une seule enceinte du groupe** : action `#[Salon][Salon TV][Volume d'une sortie]#` avec le message `Cuisine (Airplay):25`. Le **Variateur Volume** de l'Apple TV, lui, met toutes ses enceintes au même niveau, et **Volume + / -** les monte ou les baisse toutes du même pas.
+- **Grouper deux HomePod sans Apple TV** : la musique part du HomePod qui joue ; action `#[Bureau][Bureau (Airplay)][Ajouter une sortie]#`, choisir `Chambre (Airplay)`. Le HomePod qui joue reste toujours dans sa propre sortie.
+
+Pour savoir où part le son, dans une condition :
+
+- `#[Salon][Salon TV][Sorties audio]# matches "/Cuisine/"` : la cuisine fait partie de la sortie de l'Apple TV ;
+- `#[Cuisine][Cuisine (Airplay)][Lecture via]# == "Salon TV"` : le HomePod de la cuisine joue le son de l'Apple TV (vide quand il joue son propre son).
+
+Ces deux infos sont aussi des déclencheurs : un scénario lancé sur **Sorties audio** réagit aux changements faits depuis Jeedom, l'iPhone ou la télécommande.
+
+En cas de problème, la commande s'arrête avec un message dans le scénario : enceinte inconnue (nom mal écrit, ou HomePod jamais connecté par le démon), HomePod du Home Cinéma d'une Apple TV (il ne joue qu'avec elle), ou sortie qui ne peut pas être retirée (le HomePod lui-même, le Home Cinéma).
+
+FAQ
+===
+
+**Le démon ne démarre pas ou rien ne remonte.**
+Relancez les dépendances, redémarrez le démon en mode debug et regardez le log **aTVremote_deamon**. La ligne de démarrage indique la date de son fichier et la version de pyatv, puis chaque appareil doit afficher « Connecté avec succès ! ».
+
+**Aléatoire / répétition ne font rien.**
+La source ne les accepte pas (par exemple Apple Music joué directement sur le HomePod) : les boutons sont grisés. Voir la partie « Aléatoire et répétition ».
+
+**Mon Apple TV récente apparaît avec un OS inconnu ou sans commandes.**
+Relancez une détection après la mise à jour du plugin : les modèles trop récents pour pyatv sont maintenant reconnus.
+
+**« Lancer App » ne fait rien ou affiche une erreur.**
+Le lancement demande l'appairage Companion. Si l'app est **déchargée** (réglage tvOS « Décharger les apps inutilisées ») ou pas installée, l'Apple TV refuse de l'ouvrir : la commande affiche alors une erreur. Réinstallez l'app depuis l'Apple TV, puis réessayez.
