@@ -1,0 +1,166 @@
+---
+layout: default
+lang: fr_FR
+title: Plugin aTVRemote - Changelog (beta)
+description: Changelog de la version beta du plugin aTVRemote
+---
+Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe ou pour la compatibilité Jeedom V4.x
+
+# Changelog
+
+## 29-11-2026 - beta
+Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :
+- Un seul programme qui garde une connexion avec chaque appareil : beaucoup moins de mémoire et de processeur. Mesures sur une installation de 13 appareils :
+
+| | Nouveau démon | Ancien démon | Gain |
+|---|---|---|---|
+| Processus | 1 | 29 | |
+| Mémoire | ≈ 103 Mo | ≈ 1,9 à 2 Go | ≈ 19× moins |
+| Processeur en lecture | 0,34 % | 2,40 % | ≈ 7× moins |
+| Processeur au repos | 0,36 % | 1,92 % | ≈ 5× moins |
+
+- Dépendances plus légères et plus rapides à installer ; les fichiers de l'ancien démon sont supprimés à la mise à jour, et ses processus arrêtés
+- Configuration du plugin simplifiée : plus de choix du démon ni de bouton de réparation
+- Apple TV 3 : lecture en cours relue par le démon, sans lancer de nouveau programme à chaque fois
+- Volume, veille et fonctions disponibles reçus en temps réel : Jeedom n'interroge plus les appareils toutes les minutes
+- Pochette récupérée par le démon dès le changement de morceau, une par appareil
+- Volume des HomePod réglable même hors lecture
+- Vraies erreurs des commandes : notification si une fonction n'est pas disponible avec la source en cours (ex. aléatoire avec Apple Music sur HomePod), erreur si l'appareil refuse
+- Détection des appareils par le démon
+- Appairage des Apple TV depuis Jeedom avec un assistant pas à pas (aussi sur mobile, clavier numérique ouvert d'office), plus besoin de SSH ; un seul bouton et un état global « Appairée / À appairer » ; l'Apple TV est activée et rendue visible une fois appairée
+- Détection des Apple TV trop récentes pour pyatv, dont la nouvelle Apple TV 4K (gen 4) de 2026 (OS inconnu et aucune commande créée avant)
+- Notification quand on clique sur un bouton alors que le démon est arrêté
+- Apple TV : erreur affichée quand une app ne peut pas être lancée (app déchargée ou pas installée) au lieu de ne rien faire
+- Les clés d'appairage sont supprimées avec l'équipement
+- Sur l'Apple TV, les appairages s'appellent « Jeedom AirPlay » et « Jeedom Companion » (au lieu de deux « Jeedom »)
+- Apple TV : les clés d'appairage sont toujours chargées à la connexion (avant, une Apple TV pas encore détectée ou une Apple TV HD pouvait se connecter sans, d'où « app_list non prise en charge » et la veille inconnue), et la liste des apps est envoyée à chaque connexion
+- **Debian 12 minimum**
+
+Widgets Apple TV, mêmes améliorations que le widget HomePod, et plus :
+- Titre, artiste et album défilent en CSS quand ils sont trop longs (fonctionne aussi sous Safari)
+- Animation de chargement après précédent / suivant ou quand l'appareil charge, et indication quand le démon est arrêté
+- La position avance en direct pendant la lecture
+- Aléatoire / répétition grisés quand la source ne les accepte pas (2 nouvelles infos Aléatoire disponible / Répétition disponible aussi sur les Apple TV 4 et plus)
+- Textes traduits, widget utilisable au clavier et avec un lecteur d'écran
+- Widget de la hauteur de deux widgets HomePod ; l'album s'affiche sous le titre ; jauge d'avancement sous la pochette (position et temps restant au survol ou au toucher, plus dans la ligne qui défile)
+- Panneau Info supprimé (il ne montrait rien de plus que le widget) : le bouton « i » devient l'icône Apple « Ouvrir dans Apple Music », affichée quand le morceau vient d'Apple Music (nouvelle info Identifiant iTunes sur les Apple TV 4 et plus)
+- Panneau Apps refait : il descend du haut jusqu'au-dessus des boutons Menu / Accueil (tous les boutons restent visibles), opaque, avec l'application en cours, une liste de lancement lisible et un bouton « Actualiser la liste »
+- Icônes en SVG, nettes sur écran Retina
+
+Infobulles des widgets HomePod et Apple TV moins envahissantes : plus d'infobulle sur les boutons évidents ; celles qui restent (modèle, aléatoire / répétition indisponibles, état de lecture, position, Apple Music) sont celles, discrètes, du navigateur.
+Multiroom :
+- Nouvelles infos **Sorties audio** (HomePod, Apple TV 4 et plus) et **Lecture via** (HomePod) : quels appareils diffusent le son, et d'où vient le son d'un HomePod
+- Widget HomePod : « Lecture via … » dans le panneau Info
+- Apple TV qui envoie son son à des HomePod : + / - et le variateur règlent le volume de ces HomePod (même pas pour chacun, ou même niveau), volume affiché = leur moyenne (avant, + / - ne faisaient rien)
+- Home Cinéma (Apple TV 4K 4e génération) : nouveau réglage **Home Cinéma** sur l'Apple TV, pour cocher ses HomePod ; ils prennent son volume et affichent « Lecture via » quand ils jouent son son
+- Volume au démarrage du démon : plus de 50 affiché par erreur sur une Apple TV, ni de 0 sur les HomePod d'un Home Cinéma
+- Panneau **Sorties** dans les widgets Apple TV et HomePod : choisir les HomePod qui diffusent le son (case à cocher) et régler le volume de chacun ; commandes **Ajouter une sortie**, **Retirer une sortie**, **Définir les sorties** et **Volume d'une sortie** pour les scénarios
+- Un HomePod qui reçoit le son d'un autre appareil règle la sortie de cet appareil depuis son panneau Sorties ; le HomePod lui-même et le Home Cinéma restent toujours dans la sortie ; les HomePod d'un Home Cinéma sont réservés à leur Apple TV
+- Réglage Home Cinéma : enregistré seulement avec ses 4 HomePod cochés (ou aucun) ; leurs widgets sont masqués et leur case Visible verrouillée tant qu'ils en font partie
+
+Widgets :
+- Jauge de progression du HomePod : position au survol mise à jour en temps réel
+- Panneaux Info (HomePod) et Apps (Apple TV) : plus de rebond à l'ouverture ; le panneau Info ne se ferme plus qu'avec la croix (texte sélectionnable)
+- Curseur doigt seulement sur ce qui est cliquable ; plus de barre de défilement dans le panneau Info sous Firefox
+- Caractères spéciaux (apostrophe…) affichés correctement dans les titres ; volume de l'Apple TV centré entre + et -
+
+- Documentation mise à jour
+
+## 27-11-2026 - beta
+Gros travail sur les widgets, surtout celui du HomePod :
+- Mobile : le widget mobile reprend celui du Dashboard (il n'affichait plus rien)
+- Fond flouté propre sur iPhone / iPad : plus de bords nets au chargement ni au changement de chanson
+- Le style des widgets n'est plus gardé en cache par Safari après une mise à jour
+- Écran tactile : plus de bouton grisé « collé » après un appui ; précédent / suivant restent grisés jusqu'au changement de chanson
+- Nouveau panneau Info (bouton i) : pochette floutée en fond, titre / artiste / album sur une ligne avec défilement si trop long (l'option de défilement fonctionne maintenant aussi sous Safari)
+- À côté de la pochette : animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté
+- Barre de progression sous la pochette et dans le panneau Info (au survol : position, durée, pourcentage et temps restant)
+- Icônes en SVG, nettes sur les écrans Retina
+- Textes du widget traduits (anglais, allemand, espagnol, italien, portugais) et widget utilisable au clavier et avec un lecteur d'écran
+- Aléatoire / répétition grisés quand la source ne les accepte pas (ex. Apple Music lu directement sur le HomePod), avec 2 nouvelles infos : Aléatoire disponible / Répétition disponible
+- Lien « Ouvrir dans Apple Music » dans le panneau Info quand le morceau vient d'Apple Music (nouvelle info Identifiant iTunes)
+- Thème noir par défaut si le thème configuré n'existe plus
+- Ménage : anciens templates mobile, images et code inutilisés supprimés
+- Mise à jour des traductions et de la dépendance axios
+
+## 11-11-2026
+- retrait des artworks des backups, gain de place non négligable
+
+## 30-10-2026
+- plein de mise à jour depuis 2024 mais celle du jour permet de supporter les nouveaux HomePods Mini 2 sortis aujourd'hui et on gère même leurs nouvelles couleurs :)
+
+## 05-11-2024
+- Mise à jour de la lib pyatv
+
+## 06-10-2024
+- Forcer la réinstallation du venv pour le problème chacha
+- retiré un warning en php 8
+
+## 12-09-2024
+- Migration vers NodeJS 20
+
+## 10-09-2024 - beta
+- Mise à jour pour autoriser les mises à jour en debian > 12.0
+
+## 29-08-2024 - beta
+- Jeedom 4.4 Obligatoire
+- Debian 11 Obligatoire
+
+## 12-08-2024 - beta
+- Traductions et mise à jour des traductions en Anglais, Allemand, Espagnol, Italien, Portugais
+
+## 03-07-2024 - beta
+- exclusion du venv pour le backup
+- Ajout dans le market que Debian Buster (10) n'est plus supporté
+
+## 05-04-2024 - beta
+- Correction pour 4.4 sur le widget
+
+## 14-09-2023 - beta
+- ATTENTION MISE A JOUR NODEJS 18 en vue du 30 septembre : ne pas faire cette mise à jour avant cette date si vous avez d'autres plugins NodeJS, il est prévu que tous les plugins migreront le 30 Septembre, mais si vous mettez à jour avant, vous risque qu'ils ne fonctionnent plus d'ici là !!!
+
+## 02-06-2023 - beta
+- Ajout de la mise à jour de wheel avant installation du plugin
+- Oublis dans les changelogs précédents : nouvelle version de la lib pour support du volume en temps réel
+
+## 03-02-2023 - beta
+- Support du Homepod 2 ajouté :)
+
+## 16-08-2022 - beta
+
+- 321 mises à jour, trop pour lister ici, c'est une beta donc voilà...
+
+## 08-07-2022 - beta
+- Mise à jour importante (oui je sais ça fait longtemps) :)
+- Compatible uniquement Apple TV 4 et plus (les 3 j'en ai plus je peux pas vérifier et c'est pas la priorité !)
+- Compatible uniquement Jeedom 4.2 et plus
+- Compatible uniquement Debian Buster et plus (10+)
+- Il FAUT supprimer vos AppleTv existantes et redécouvrir !
+- Il FAUT réinstaller vos dépendances
+- Le mode de fonctionnement a changé, il faut faire deux appairages (1 seul si atv 3) de l'apple TV en SSH (un pour airplay et l'autre pour des commandes avancées (vrai éteignage et pas combinaison de touches + possiblité plus tard de lancer certaines apps) (la commande à taper est visible dans l'équipement, copiez-collez-là dans SSH puis un code va s'afficher sur votre Apple TV, tapez-le dans l'invité de la commande et puis copiez la longue chaine affichée après "You may now use these credentials :" et collez-là dans l'équipement et sauvegardez.)
+- **Pas necessaire de faire des retours de ceci ou cela fonctionne ou pas. on est au courant de tout ce qui fonctionne pas. Mais cette version est juste pour vous permettre d'avoir un minimum "vital"**
+- Sur aTV4 et plus : creation des commandes « Lancer App xxxxx » qui permet de lancer les apps en question sur l’apple TV (appairage companion obligatoire !)
+
+## 01-06-2022 - beta
+- utilise nodejs 16
+
+## 21-05-2020 - beta
+Projet entièrement revisité !!
+- Nouveau widget ! (Merci à @Wators)
+- Démon pour quasi temps réel sur aTV4+
+- Panel (Merci à @Wators)
+- Plein de petites nouveautés à gauche et à droite et stabilisation de l'ensemble (Merci à @Wators)
+
+Bugs connus :
+- La fonction Repeat connait des problèmes, si OFF, la lecture s'arrette.
+- Les états de repeat ne correspondent pas au états réels (décallage).
+
+## 19-04-2020 - beta
+
+- Revisite avec @Wators
+
+
+## 23-08-2018 - beta
+
+- Initialisation
+
