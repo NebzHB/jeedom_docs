@@ -8,7 +8,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
-## 29-11-2026 - beta
+## 29-11-2026
 Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :
 - Un seul programme qui garde une connexion avec chaque appareil : beaucoup moins de mémoire et de processeur. Mesures sur une installation de 13 appareils :
 
@@ -66,7 +66,7 @@ Widgets :
 
 - Documentation mise à jour
 
-## 27-11-2026 - beta
+## 27-11-2026
 Gros travail sur les widgets, surtout celui du HomePod :
 - Mobile : le widget mobile reprend celui du Dashboard (il n'affichait plus rien)
 - Fond flouté propre sur iPhone / iPad : plus de bords nets au chargement ni au changement de chanson
