@@ -171,7 +171,7 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
 - un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
 
-Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir ci-dessous).
+Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir ci-dessous).
 
 Actions
 -------
