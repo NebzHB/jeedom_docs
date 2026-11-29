@@ -102,7 +102,7 @@ Le widget HomePod
 - **Indicateur** à côté de la pochette : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - **Précédent / suivant** restent grisés jusqu'à ce que le morceau change.
 - **Volume** : curseur circulaire et boutons + / -.
-- **Panneau Info** (bouton *i*) : grande pochette, titre, artiste et album (défilement si trop long), progression, et un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay). Se ferme d'un clic ou avec Échap.
+- **Panneau Info** (bouton *i*) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme d'un clic ou avec Échap.
 - Utilisable **au clavier et avec un lecteur d'écran** ; textes traduits en anglais, allemand, espagnol, italien et portugais.
 - Même widget sur le Dashboard et sur mobile ; sur écran tactile, les boutons ne restent plus « appuyés ».
 
@@ -114,6 +114,7 @@ Le widget Apple TV
 - Sous la pochette : une **jauge d'avancement** qui avance pendant la lecture (au survol ou au toucher : position, durée et temps restant), puis artiste, titre et album (défilement si trop long), le genre et le type de média.
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
+- Quand l'Apple TV envoie son son à des **HomePod** (AirPlay, depuis le Centre de contrôle ou l'app Musique), son volume est celui de ces HomePod : + / - montent ou baissent chaque HomePod du même pas, le **Variateur Volume** les met tous au même niveau, et le volume affiché est leur moyenne. En **Home Cinéma** (HomePod réglés comme sortie audio de l'Apple TV dans l'app Maison), l'Apple TV règle déjà elle-même le volume de ses HomePod.
 - En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.
 - Utilisable **au clavier** et avec un lecteur d'écran ; textes traduits.
 - Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps, de lien Apple Music ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
@@ -149,7 +150,11 @@ Infos
 - **Hash** (masquée) : identifiant du morceau.
 - Masquées, utilisées par le widget et utilisables en scénario :
   - **Aléatoire disponible**, **Répétition disponible** (HomePod, Apple TV 4 et plus) : 1 si la source en cours les accepte ;
-  - **Identifiant iTunes** (HomePod, Apple TV 4 et plus) : identifiant iTunes Store du morceau (`-` pour les autres sources).
+  - **Identifiant iTunes** (HomePod, Apple TV 4 et plus) : identifiant iTunes Store du morceau (`-` pour les autres sources) ;
+  - **Sorties audio** (HomePod, Apple TV 4 et plus) : appareils qui diffusent le son de cet appareil, séparés par des virgules, avec leur nom dans Jeedom (par exemple `Salon TV, Salon (Airplay), Salon (2) (Airplay)`) ;
+  - **Lecture via** (HomePod) : nom de l'Apple TV ou du HomePod qui envoie son son à ce HomePod, vide sinon.
+
+Ces deux infos sont créées à la sauvegarde de l'équipement (la mise à jour du plugin le fait pour tous). Le lien entre une sortie audio et un équipement Jeedom se fait par l'identifiant de sortie de l'appareil, enregistré à sa connexion : un appareil pas encore connecté apparaît sous le nom donné par l'Apple TV.
 
 Actions
 -------

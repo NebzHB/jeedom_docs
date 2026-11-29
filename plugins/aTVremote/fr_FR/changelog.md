@@ -48,6 +48,11 @@ Widgets Apple TV, mêmes améliorations que le widget HomePod, et plus :
 - Icônes en SVG, nettes sur écran Retina
 
 Infobulles des widgets HomePod et Apple TV moins envahissantes : plus d'infobulle sur les boutons évidents ; celles qui restent (modèle, aléatoire / répétition indisponibles, état de lecture, position, Apple Music) sont celles, discrètes, du navigateur.
+Multiroom (début) :
+- Nouvelles infos **Sorties audio** (HomePod, Apple TV 4 et plus) et **Lecture via** (HomePod) : quels appareils diffusent le son, et d'où vient le son d'un HomePod
+- Widget HomePod : « Lecture via … » dans le panneau Info
+- Apple TV qui envoie son son à des HomePod : + / - et le variateur règlent le volume de ces HomePod (même pas pour chacun, ou même niveau), volume affiché = leur moyenne (avant, + / - ne faisaient rien)
+
 - Documentation mise à jour
 
 ## 27-11-2026 - beta
