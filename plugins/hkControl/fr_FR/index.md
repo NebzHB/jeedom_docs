@@ -90,7 +90,9 @@ Pour les Accessoires ou les Ponts :
 
 Il existe de nombreuses commandes, elles sont différentes en fonction du type d'équipement. Toutes ne sont pas affichées par défaut. Vous pouvez les renommer, les afficher ou non et les réorganiser. Vous pouvez aussi attribuer un widget au choix. Tout est standard.
 
-Les noms viennent directement de Homekit.  Les valeurs possibles de la commande sont également affichées si ce sont des valeurs connues.
+Les noms viennent des caractéristiques HomeKit, traduits dans la langue de Jeedom (*État*, *Luminosité*, *Couleur*…). Quand plusieurs services d'un même équipement ont la même caractéristique (multiprise, lampe à plusieurs zones…), le nom du service est ajouté pour les distinguer. Les valeurs possibles de la commande sont également affichées si ce sont des valeurs connues.
+
+Les commandes créées avec une version plus ancienne du plugin gardent leur nom d'origine (en anglais : *On*, *Color*, *Active*…). Si c'est le cas, un bouton **Convertir les noms** apparaît sur la page du plugin : il liste les commandes concernées et leur nouveau nom, puis les renomme en une fois. Seules les commandes dont vous n'avez pas changé le nom sont proposées. Les scénarios, virtuels et designs utilisent l'identifiant de la commande et suivent le nouveau nom ; vérifiez par contre les interactions et les appels externes (API, autres box) qui utiliseraient le nom.
 
 La valeur est affichée en temps réel et est modifiée en temps réel. Les valeurs sont aussi relues toutes les heures, pour rattraper un changement manqué (par exemple pendant un redémarrage de Jeedom).
 
@@ -260,13 +262,13 @@ Si vous testez le plugin avec l’un de vos périphérique encore non listé dan
 
 >C'est logique, car si vous le supprimez dans le plugin uniquement, il va revenir au prochain rafraichissement ! Pour le retirer, vous devez le retirer d'abord de votre **Pont** (voir documentation constructeur). Une fois que c'est effectué, cliquez sur le bouton **Rafraîchir les équipements liés** dans le **Pont** et l'**Accessoire Ponté** concerné s'affichera maintenant en barré dans la liste des Accessoires. Cliquez dessus, il sera maintenant possible de le supprimer.
 
-**-> J'ai une commande nommée "xxx (Manual Info)" et elle ne se met pas à jour toute seule**
+**-> J'ai une commande nommée "xxx (Info relue)" (ou "xxx (Manual Info)") et elle ne se met pas à jour toute seule**
 
 >C'est une commande pour laquelle le constructeur a choisi de ne pas la mettre à jour automatiquement mais uniquement si vous executez la commande "Rafraichir" (probablement pour économiser de la batterie ou pour une autre raison).
 
-**-> Pourquoi j'ai une commande On (Info), On (Allumer) et On (Eteindre) ?**
+**-> Pourquoi j'ai une commande État (Info), État (Allumé) et État (Éteint) ?**
 
->Car ces trois commandes sont liées à la caractéristique Homekit nommée "On" (oui... Apple aurait pu être plus original sur ce coup là ;)). Cette caractéristique Homekit renvoi un état "*On (Info)*" et il est possible de la modifier via deux actions : *On (Allumer)* et *On (Eteindre)*. J'aurais pu les renommer en Etat/Allumer/Eteindre mais cela peut porter à confusion dans certains cas (multi-prises, etc). Vous pouvez évidemment renommer les commandes comme vous le désirez afin de vous y retrouver au mieux dans votre popre logique.
+>Car ces trois commandes sont liées à la même caractéristique HomeKit, nommée « On » par Apple (d'où *On (Info)*, *On (Allumé)* et *On (Eteint)* sur les équipements créés avec une ancienne version). Elle renvoie un état, *État (Info)*, et on la modifie via deux actions : *État (Allumé)* et *État (Éteint)*. Sur une multiprise, le nom de chaque prise est ajouté devant pour les distinguer. Vous pouvez évidemment renommer les commandes comme vous le désirez afin de vous y retrouver au mieux dans votre propre logique.
 
 **-> Mon équipement est « hors ligne »**
 
