@@ -92,6 +92,8 @@ La ligne **Appairage** de l'équipement indique l'état global : **Appairée** s
 
 Si le code ne s'affiche pas : vérifiez que la télé affiche bien l'Apple TV, et les réglages AirPlay de l'Apple TV (voir la partie « Prérequis »). Le code reste valable environ 3 minutes ; le bouton **Nouveau code** en redemande un. Quand tout est appairé, le bouton devient **Refaire l'appairage**.
 
+**Désappairer** : supprimez l'équipement dans Jeedom (ses clés d'appairage sont supprimées avec lui), puis sur l'Apple TV, dans **Réglages > Télécommandes et appareils > App Remote et appareils**, sélectionnez « Jeedom » et choisissez **Oublier**.
+
 Le widget HomePod
 =================
 
