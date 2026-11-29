@@ -8,9 +8,20 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
-## 28-11-2026 - beta
-Nouveau démon en Python, utilisé par défaut (relancez les dépendances après la mise à jour) :
-- Un seul programme qui garde une connexion avec chaque appareil : beaucoup moins de mémoire
+## 29-11-2026 - beta
+Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :
+- Un seul programme qui garde une connexion avec chaque appareil : beaucoup moins de mémoire et de processeur. Mesures sur une installation de 13 appareils :
+
+| | Nouveau démon | Ancien démon | Gain |
+|---|---|---|---|
+| Processus | 1 | 29 | |
+| Mémoire | ≈ 103 Mo | ≈ 1,9 à 2 Go | ≈ 19× moins |
+| Processeur en lecture | 0,34 % | 2,40 % | ≈ 7× moins |
+| Processeur au repos | 0,36 % | 1,92 % | ≈ 5× moins |
+
+- Dépendances plus légères et plus rapides à installer ; les fichiers de l'ancien démon sont supprimés à la mise à jour, et ses processus arrêtés
+- Configuration du plugin simplifiée : plus de choix du démon ni de bouton de réparation
+- Apple TV 3 : lecture en cours relue par le démon, sans lancer de nouveau programme à chaque fois
 - Volume, veille et fonctions disponibles reçus en temps réel : Jeedom n'interroge plus les appareils toutes les minutes
 - Pochette récupérée par le démon dès le changement de morceau, une par appareil
 - Volume des HomePod réglable même hors lecture
