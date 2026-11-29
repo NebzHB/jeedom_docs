@@ -167,7 +167,7 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 
 - une ligne pour l'appareil lui-même (**Télé** pour une Apple TV, **Home Cinéma** pour une Apple TV 4K 4e génération avec un Home Cinéma réglé, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
 - la case ajoute ou retire l'enceinte de la sortie, le curseur règle son volume quand elle en fait partie ;
-- la dernière sortie ne peut pas être retirée ;
+- un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario).
 
 Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir ci-dessous).
