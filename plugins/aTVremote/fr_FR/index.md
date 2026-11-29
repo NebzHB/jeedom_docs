@@ -38,7 +38,7 @@ Ce qui n'est pas possible
 Configuration du plugin
 =======================
 
-Après installation, activez le plugin puis lancez les **dépendances** (et relancez-les après chaque mise à jour en beta).
+Après installation, activez le plugin puis lancez les **dépendances**. Jeedom les relance de lui-même s'il en manque une ; relancez-les aussi après une mise à jour quand le changelog l'indique (nouvelle version de pyatv, par exemple).
 
 Démon
 -----
