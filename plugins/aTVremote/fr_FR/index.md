@@ -170,7 +170,7 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 - la dernière sortie ne peut pas être retirée ;
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario).
 
-Les HomePod du Home Cinéma d'une Apple TV ne sont pas proposés séparément : ils font partie de la ligne **Home Cinéma**. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir ci-dessous).
+Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir ci-dessous).
 
 Actions
 -------
