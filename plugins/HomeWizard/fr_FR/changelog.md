@@ -6,10 +6,12 @@ description: Changelog du plugin HomeWizard Energy
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
-# Beta
-- Widget : les actions à confirmer posent une question propre à chaque commande (par exemple "Redémarrer l'équipement ? Il sera indisponible quelques secondes."), dans une fenêtre sur le dashboard et dans un bandeau du widget en mobile
-- Prise en API v1 : son état (allumée, verrouillage, LED) n'est plus envoyé à Jeedom et au log que s'il change, au lieu de chaque seconde
+# 29-11-2026
 - Debian 12 minimum : le plugin ne s'active plus sur Debian 11 (Bullseye) ou plus ancienne
+- Widget : les actions à confirmer posent une question propre à chaque commande (par exemple "Redémarrer l'équipement ? Il sera indisponible quelques secondes."), dans une fenêtre sur le dashboard et dans un bandeau du widget en mobile
+- Widget mobile : le nom de l'équipement n'est plus affiché deux fois
+- Prise en API v1 : son état (allumée, verrouillage, LED) n'est plus envoyé à Jeedom et au log que s'il change, au lieu de chaque seconde
+- Prise en API v1 : une seule requête d'état à la fois, une prise débranchée ne remplit plus le log d'erreurs
 
 # 25-11-2026
 - Nouvelle commande info Temps de fonctionnement (API v2), historisée : un redémarrage de l'équipement se voit et est signalé dans le log du démon

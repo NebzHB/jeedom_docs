@@ -13,6 +13,8 @@ Configuration du plugin
 Après installation du plugin, il vous suffit de l’activer. Si vous voullez aller plus vite, vous pouvez lancer les dépendances ou attendre ~5min.
 Une fois les dépendances terminées, le démon démarrera dans les 5min également (ou vous pouvez le lancer à la main).
 
+Le plugin demande Debian 12 (Bookworm) ou plus récent : il ne s'active pas sur Debian 11 (Bullseye) ou plus ancienne.
+
 Le plugin demande NodeJS 22.19 ou plus récent : si votre version est plus ancienne, les dépendances la mettent à jour.
 
 Le démon va détecter les périphériques HomeWizard Energy sur votre réseau automatiquement lors de son démarrage (multicast utilisé, routage non supporté !). Ensuite il continuera d'écouter les messages de vos équipements, ceux-ci doivent envoyer quand ils se connectent.  Pour forcer une découverte sur le réseau, relancez le démon (normalement pas nécessaire).
