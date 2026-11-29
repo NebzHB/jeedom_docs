@@ -48,12 +48,19 @@ Widgets Apple TV, mêmes améliorations que le widget HomePod, et plus :
 - Icônes en SVG, nettes sur écran Retina
 
 Infobulles des widgets HomePod et Apple TV moins envahissantes : plus d'infobulle sur les boutons évidents ; celles qui restent (modèle, aléatoire / répétition indisponibles, état de lecture, position, Apple Music) sont celles, discrètes, du navigateur.
-Multiroom (début) :
+Multiroom :
 - Nouvelles infos **Sorties audio** (HomePod, Apple TV 4 et plus) et **Lecture via** (HomePod) : quels appareils diffusent le son, et d'où vient le son d'un HomePod
 - Widget HomePod : « Lecture via … » dans le panneau Info
 - Apple TV qui envoie son son à des HomePod : + / - et le variateur règlent le volume de ces HomePod (même pas pour chacun, ou même niveau), volume affiché = leur moyenne (avant, + / - ne faisaient rien)
 - Home Cinéma (Apple TV 4K 4e génération) : nouveau réglage **Home Cinéma** sur l'Apple TV, pour cocher ses HomePod ; ils prennent son volume et affichent « Lecture via » quand ils jouent son son
 - Volume au démarrage du démon : plus de 50 affiché par erreur sur une Apple TV, ni de 0 sur les HomePod d'un Home Cinéma
+- Panneau **Sorties** dans les widgets Apple TV et HomePod : choisir les HomePod qui diffusent le son (case à cocher) et régler le volume de chacun ; commandes **Ajouter une sortie**, **Retirer une sortie**, **Définir les sorties** et **Volume d'une sortie** pour les scénarios
+
+Widgets :
+- Jauge de progression du HomePod : position au survol mise à jour en temps réel
+- Panneaux Info (HomePod) et Apps (Apple TV) : plus de rebond à l'ouverture ; le panneau Info ne se ferme plus qu'avec la croix (texte sélectionnable)
+- Curseur doigt seulement sur ce qui est cliquable ; plus de barre de défilement dans le panneau Info sous Firefox
+- Caractères spéciaux (apostrophe…) affichés correctement dans les titres ; volume de l'Apple TV centré entre + et -
 
 - Documentation mise à jour
 
