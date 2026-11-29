@@ -74,6 +74,12 @@ Onglet Équipement
 - **Home Cinéma** (Apple TV 4K 4e génération) : les 4 HomePod réglés en **Home Cinéma** de cette Apple TV dans l'app Maison, à cocher (aucun ou les 4 : l'équipement ne s'enregistre pas avec un autre nombre). Leurs widgets sont masqués (celui de l'Apple TV les remplace) et leur case **Visible** est verrouillée tant qu'ils font partie du Home Cinéma ; décochés, ou l'Apple TV supprimée, ils retrouvent leur visibilité d'avant. L'Apple TV ne déclare pas ses HomePod de Home Cinéma : avec ce réglage, ils prennent son volume (aussi au démarrage du démon, alors qu'ils ne l'envoient eux-mêmes qu'au premier changement) et affichent « Lecture via » quand ils jouent son son. Inutile pour un HomePod choisi comme simple **sortie audio par défaut** d'une Apple TV : elle le déclare elle-même.
 - **Appairage** (Apple TV) : voir ci-dessous.
 
+![Réglage Home Cinéma d'une Apple TV 4K 4e génération : les 4 HomePod du salon cochés](../images/equipement-home-cinema.png)
+
+Sur un HomePod du Home Cinéma, la case **Visible** est verrouillée :
+
+![Case Visible verrouillée sur un HomePod du Home Cinéma](../images/homepod-home-cinema-visible.png)
+
 Appairage des Apple TV
 ======================
 
@@ -91,12 +97,16 @@ La ligne **Appairage** de l'équipement indique l'état global : **Appairée** s
 3. Pour chaque protocole, l'Apple TV affiche un **code à 4 chiffres** : saisissez-le dans Jeedom (sur téléphone, le clavier numérique s'ouvre et le code est validé au 4e chiffre).
 4. Les clés sont enregistrées et la connexion est relancée automatiquement, sans redémarrer le démon. Si l'Apple TV était encore désactivée (juste après la détection), elle est activée et rendue visible.
 
+![Assistant d'appairage, étape AirPlay](../images/appairage-airplay.png) ![Assistant d'appairage, étape Companion](../images/appairage-companion.png)
+
 Si le code ne s'affiche pas : vérifiez que la télé affiche bien l'Apple TV, et les réglages AirPlay de l'Apple TV (voir la partie « Prérequis »). Le code reste valable environ 3 minutes ; le bouton **Nouveau code** en redemande un. Quand tout est appairé, le bouton devient **Refaire l'appairage**.
 
 **Désappairer** : supprimez l'équipement dans Jeedom (ses clés d'appairage sont supprimées avec lui), puis sur l'Apple TV, dans **Réglages > Télécommandes et appareils > App Remote et appareils**, sélectionnez « Jeedom AirPlay » puis **Oublier cet appareil**, et faites de même pour « Jeedom Companion » (« Jeedom » pour un appairage fait avant cette version).
 
 Le widget HomePod
 =================
+
+![Widget HomePod en lecture](../images/homepod-widget.png) ![Panneau Info du widget HomePod, avec « Lecture via »](../images/homepod-info.png)
 
 - **Pochette** du morceau sur un fond flouté. Elle est gardée quand la lecture s'arrête (Lecture relance ce morceau).
 - **Barre de progression** sous la pochette ; au survol : position, durée, pourcentage et temps restant.
@@ -110,6 +120,8 @@ Le widget HomePod
 
 Le widget Apple TV
 ==================
+
+![Widget Apple TV en lecture](../images/atv-widget.png) ![Panneau Apps de l'Apple TV](../images/atv-apps.png)
 
 - De la hauteur de **deux widgets HomePod** l'un sur l'autre, pour s'aligner avec eux sur le Dashboard.
 - **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film, une série, Spotify…).
@@ -170,6 +182,8 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 - un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
 - un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
+
+![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png) ![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)
 
 Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
 
