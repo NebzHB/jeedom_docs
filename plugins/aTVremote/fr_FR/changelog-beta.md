@@ -50,6 +50,9 @@ Corrections multiroom :
 - Apple TV avec une sortie par défaut : ligne « Sortie par défaut », et « Définir les sorties » ne remet plus le son de la télé
 - Panneaux Sorties et Radios à jour après une mise à jour du plugin, sans recharger la page
 
+Widgets Apple TV :
+- Titre, puis artiste, puis album, comme sur le widget HomePod ; le genre musical n'est plus affiché
+
 Images :
 - Page des équipements : les HomePod de 2e génération (HomePod 2 et HomePod mini 2) ont leur image avec un « 2 » (mêmes images que homepTalk), et les Apple TV affichent leur modèle sous le logo (3, HD, 4K, 4K (Gen 2), 4K (Gen 3), 4K (Gen 4)). Les HomePod 2 déjà ajoutés sont reconnus à la mise à jour du plugin
 - Icône du plugin : un HomePod et un HomePod mini à côté de l'Apple TV
