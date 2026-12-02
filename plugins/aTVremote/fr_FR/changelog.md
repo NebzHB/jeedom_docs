@@ -9,11 +9,12 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## 02-12-2026
-Webradios (HomePod, Apple TV 4 et plus) :
+Webradios (HomePod) :
 - Configuration du plugin : nouvelle section **Radios**, pour composer **sa liste de radios** en les cherchant dans l'annuaire libre Radio Browser, par pays (francophones en tête, puis par langue, puis tous les autres) et par nom. La recherche porte sur toutes les radios du pays, sans tenir compte des majuscules, accents, espaces ni tirets, aussi par style ou région, et la suite se charge en faisant défiler. Les radios se rangent dans son ordre (glisser-déposer). Chaque radio est **testée sans être jouée** quand on l'ajoute : flux qui répond, vrai format MP3, OGG ou FLAC (pas l'AAC), données qui arrivent. Adresses, noms et logos remis à jour chaque nuit
 - Nouvelle commande **Radio** (liste de choix) pour les scénarios ; elle accepte aussi le nom d'une station
-- Widgets : bouton **Radios** sur la pochette (en haut à droite ; sur le HomePod, le bouton *i* passe en bas à gauche), avec la liste des radios et leur logo, une recherche, la radio en cours mise en avant et un bouton pour l'arrêter
+- Widget HomePod : bouton **Radios** en haut à droite de la pochette (le bouton *i* passe en bas à gauche), avec la liste des radios et leur logo, une recherche, la radio en cours mise en avant et un bouton pour l'arrêter
 - Pendant la lecture d'une radio, son logo devient la pochette du widget, et son nom s'affiche sur l'appareil et dans le widget
+- Radio lancée sur un HomePod en multiroom : les autres HomePod du groupe restent dans sa sortie
 - **Pause** arrête la radio, comme Stop (le HomePod n'a pas de bouton Stop)
 - Un flux lancé avec `stream_file` (Commande Personnalisée) n'est plus coupé au bout de 10 secondes avec « pas de réponse de l'appareil » : il joue jusqu'à **Bouton Stop**, **Pause**, un autre flux ou un autre son sur l'appareil
 
