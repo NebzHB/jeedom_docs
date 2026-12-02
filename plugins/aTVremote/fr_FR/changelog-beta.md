@@ -19,6 +19,7 @@ Webradios (HomePod) :
 - Changer de radio pendant qu'une autre joue fonctionne (avant : « erreur de l'appareil »)
 - Le nom de la radio s'affiche sur l'appareil et dans le widget, au lieu de « Streaming with pyatv »
 - **Pause** arrête la radio, comme Stop (le HomePod n'a pas de bouton Stop)
+- Pendant une radio, **Suivant** / **Précédent** passent à la radio suivante / précédente de la liste
 - Recherche de radios : une radio disponible en MP3 n'affiche plus ses autres flux en AAC ; une radio seulement en AAC reste affichée une fois, grisée
 - Le panneau Radios des widgets affiche bien « Mes radios » sans recharger la page
 - Recherche de radios sur toutes les radios du pays, sans tenir compte des majuscules, accents, espaces ni tirets, aussi par style ou région ; la suite de la liste se charge en faisant défiler (plus de bouton « Plus de radios »)

@@ -17,6 +17,7 @@ Webradios (HomePod) :
 - La radio ne joue que sur le HomePod où on l'envoie (ni sur le reste d'un groupe multiroom, ni sur l'autre HomePod d'une paire stéréo) : pendant la radio, le panneau **Sorties** est figé et les commandes de sorties sont refusées
 - Un HomePod qui refuse la première connexion audio (paire stéréo, veille) est réessayé une fois
 - **Pause** arrête la radio, comme Stop (le HomePod n'a pas de bouton Stop)
+- Pendant une radio, **Suivant** / **Précédent** passent à la radio suivante / précédente de la liste
 - Un flux lancé avec `stream_file` (Commande Personnalisée) n'est plus coupé au bout de 10 secondes avec « pas de réponse de l'appareil » : il joue jusqu'à **Bouton Stop**, **Pause**, un autre flux ou un autre son sur l'appareil
 
 Multiroom :
