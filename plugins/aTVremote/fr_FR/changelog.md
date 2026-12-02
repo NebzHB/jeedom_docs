@@ -24,6 +24,8 @@ Multiroom :
 - Une enceinte qui ressort de la sortie juste après son ajout (fréquent avec une paire) est rajoutée une fois
 - Widget HomePod : une **chaîne** en bas à droite indique un HomePod en paire stéréo, avec l'autre HomePod en infobulle
 - Une paire créée ou défaite dans l'app Maison est vue tout de suite : le démon écoute les annonces AirPlay par avahi (sans processus en plus), ou par zeroconf si avahi est absent. Nouvelle dépendance Python (dbus-fast) : **relancez les dépendances** après la mise à jour
+- Grâce à cette écoute, l'**adresse IP** affichée dans l'équipement suit les changements du réseau, et le démon se reconnecte tout de suite quand un appareil change d'adresse
+- Une Apple TV ou un HomePod pris en charge, vu sur le réseau mais pas encore ajouté, est signalé **une fois** dans le centre de messages (« Nouvel appareil détecté… Lancez un scan dans le plugin pour l'ajouter »). Pas d'ajout automatique
 
 Images :
 - Page des équipements : les HomePod de 2e génération (HomePod 2 et HomePod mini 2) ont leur image avec un « 2 » (mêmes images que homepTalk), et les Apple TV affichent leur modèle sous le logo (3, HD, 4K, 4K (Gen 2), 4K (Gen 3), 4K (Gen 4)). Les HomePod 2 déjà ajoutés sont reconnus à la mise à jour du plugin
