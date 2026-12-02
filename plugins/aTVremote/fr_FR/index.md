@@ -25,7 +25,7 @@ Prérequis
 - **Jeedom 4.4** minimum et **Debian 12** minimum.
 - Pas pris en charge : Debian 11 et plus ancien, Docker, Jeedom Mini+, Raspberry Pi 1 et 2, Raspberry Zero (armv6), systèmes 32 bits (i386).
 - L'appareil doit être **dans le même réseau que Jeedom** (sans routage : il est découvert par Bonjour / mDNS).
-- Une **adresse IP fixe** pour vos Apple TV et HomePod reste conseillée (réservation DHCP). Si elle change, le plugin la suit : le démon écoute les annonces des appareils et se reconnecte à la nouvelle adresse.
+- Une **adresse IP fixe** pour vos Apple TV et HomePod reste conseillée (réservation DHCP). Si elle change, le plugin la suit tout seul et se reconnecte à la nouvelle adresse.
 - Un appareil pris en charge (Apple TV 3 et plus, HomePod) vu sur le réseau mais pas encore ajouté est signalé une fois dans le centre de messages : ajoutez-le avec la recherche d'équipements du plugin.
 - Sur l'Apple TV : **Réglages > AirPlay et HomeKit > AirPlay : Oui**, et **Autoriser l'accès : « Tout le monde » ou « Toute personne sur le même réseau »**.
 
@@ -85,7 +85,12 @@ Onglet Équipement
 - **Volume + / Volume -** (Apple TV) : commandes Jeedom à utiliser pour régler le volume de la télé (via un équipement infrarouge, Harmony…), quand l'Apple TV ne peut pas le faire elle-même.
 - **Appairage** (Apple TV) : voir ci-dessous.
 
-**Home Cinéma** : les HomePod réglés en **Home Cinéma** d'une Apple TV dans l'app Maison sont reconnus tout seuls, dans les annonces AirPlay (l'Apple TV et ses HomePod annoncent le même groupe, l'Apple TV en tête). Rien à régler dans Jeedom : un changement dans l'app Maison est suivi en direct. Leurs widgets sont masqués (celui de l'Apple TV les remplace), ils prennent son volume (aussi au démarrage du démon, alors qu'ils ne l'envoient eux-mêmes qu'au premier changement) et affichent « Lecture via » quand ils jouent son son. Retirés du Home Cinéma, ou l'Apple TV supprimée, ils retrouvent leur visibilité d'avant. Les HomePod choisis comme **sortie audio par défaut** d'une Apple TV sans Home Cinéma (Apple TV HD par exemple) sont traités de la même façon. Ils sont reconnus quand ils restent liés à l'Apple TV après 15 secondes de veille (un envoi AirPlay ponctuel depuis l'Apple TV ne les lie pas ; vérification chaque minute), et libérés dès qu'ils n'en font plus partie. Dans le panneau Sorties de l'Apple TV, ils forment la ligne **Sortie par défaut**.
+**HomePod liés à une Apple TV** : rien à régler dans Jeedom, le plugin les reconnaît tout seul et suit en direct les changements faits dans l'app Maison.
+
+- **Home Cinéma** : les HomePod réglés en Home Cinéma d'une Apple TV.
+- **Sortie audio par défaut** : les HomePod (ou la paire stéréo) choisis comme haut-parleurs par défaut d'une Apple TV sans Home Cinéma. Ils sont reconnus quand l'Apple TV se met en veille (un envoi AirPlay ponctuel depuis l'Apple TV ne les lie donc pas).
+
+Dans les deux cas, leurs widgets sont masqués (celui de l'Apple TV les remplace), ils prennent le volume de l'Apple TV et affichent « Lecture via » quand ils jouent son son. Retirés de l'Apple TV dans l'app Maison, ou l'Apple TV supprimée de Jeedom, ils retrouvent leur visibilité d'avant.
 
 Sur un HomePod du Home Cinéma, la case **Visible** est verrouillée :
 
@@ -153,7 +158,7 @@ Les HomePod peuvent jouer une webradio, envoyée par le démon en AirPlay audio.
 
 - **Panneau Radios** du widget HomePod (bouton radio en haut à droite de la pochette) : vos radios, choisies dans la configuration du plugin, dans votre ordre, avec leur logo, et un champ de recherche quand la liste est longue. Un toucher lance la radio. La radio en cours est mise en avant, avec un bouton pour l'arrêter. Le panneau se ferme avec la croix ou Échap.
 - Pendant la lecture, le **logo de la radio** devient la pochette du widget, et son nom s'affiche sur le widget comme sur le HomePod. Quand la radio s'arrête, la pochette d'avant revient et le widget reprend ce que joue le HomePod.
-- La radio ne joue **que sur le HomePod où on l'envoie** : ni sur les autres HomePod d'un groupe multiroom, ni sur l'autre HomePod d'une paire stéréo (le son envoyé par le démon n'est pas relayé aux autres enceintes). Pendant la radio, le panneau **Sorties** est figé et les commandes de sorties sont refusées, pour ne pas afficher des enceintes qui auraient l'air de jouer sans rien diffuser.
+- La radio ne joue **que sur le HomePod où on l'envoie** : ni sur les autres HomePod d'un groupe multiroom, ni sur l'autre HomePod d'une paire stéréo (les HomePod ne relaient pas ce son aux autres enceintes). Pendant la radio, le panneau **Sorties** est figé et les commandes de sorties sont refusées, pour ne pas afficher des enceintes qui auraient l'air de jouer sans rien diffuser.
 - La radio joue **sans limite de durée**. Elle s'arrête avec **Pause** ou **Bouton Stop**, le bouton du panneau Radios, une autre radio, ou quand l'appareil joue autre chose (AirPlay depuis l'iPhone, Siri…). **Lecture** envoie ensuite une simple commande Lecture à l'appareil, qui décide quoi rejouer.
 - Dans un scénario : commande **Radio**, en choisissant la station dans la liste. On peut aussi lui donner le **nom** d'une station.
 - Une adresse de flux qui n'est pas dans la liste se lance avec la **Commande Personnalisée** : `stream_file=https://icecast.radiofrance.fr/franceinter-midfi.mp3`. Si l'adresse est celle d'une radio de la liste, son logo s'affiche aussi.
@@ -203,16 +208,16 @@ Sorties audio (multiroom)
 
 Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les HomePod qui diffusent le son de l'appareil, comme le sélecteur AirPlay de l'iPhone :
 
-- une ligne pour l'appareil lui-même (**Télévision (HDMI)** pour une Apple TV, **Home Cinéma** pour une Apple TV avec un Home Cinéma, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
+- une ligne pour l'appareil lui-même (**Télévision (HDMI)** pour une Apple TV, **Home Cinéma** ou **Sortie par défaut** pour une Apple TV avec des HomePod liés, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
 - la case ajoute ou retire l'enceinte de la sortie, le curseur règle son volume quand elle en fait partie ;
 - un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
-- **paire stéréo** de HomePod : elle joue comme une seule enceinte ; ses deux HomePod sont cochés ou décochés ensemble, et ajouter ou retirer l'un ajoute ou retire la paire. Une paire refuse souvent le premier ajout : le plugin réessaie une fois. Le widget d'un HomePod en paire affiche une **chaîne** en bas à droite, avec l'autre HomePod de la paire en infobulle. Une paire créée ou défaite dans l'app Maison est vue tout de suite (le démon écoute les annonces AirPlay, par avahi) ;
+- **paire stéréo** de HomePod : elle joue comme une seule enceinte ; ses deux HomePod sont cochés ou décochés ensemble, et ajouter ou retirer l'un ajoute ou retire la paire. Une paire refuse souvent le premier ajout : le plugin réessaie une fois. Le widget d'un HomePod en paire affiche une **chaîne** en bas à droite, avec l'autre HomePod de la paire en infobulle, et les deux widgets affichent le même morceau. Une paire créée ou défaite dans l'app Maison est vue tout de suite ;
 - un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
 
 ![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png) ![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)
 
-Les HomePod du Home Cinéma d'une Apple TV ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
+Les HomePod liés à une Apple TV (Home Cinéma, sortie audio par défaut) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma** ou **Sortie par défaut**, toujours cochée. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes dès que le plugin s'y est connecté une première fois. Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
 
 Actions
 -------
