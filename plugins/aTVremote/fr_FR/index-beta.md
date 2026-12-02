@@ -188,7 +188,7 @@ Infos
 - **Statut** : état en clair : Lecture en cours, En pause, Stoppé, Chargement en cours, Avance / Recul rapide, Inactif, Aucun Media.
 - **Lecture en cours** : binaire, 1 si l'appareil joue.
 - **Hors Veille** (Apple TV 4 et plus) : binaire, 1 si l'Apple TV est allumée.
-- **Titre**, **Artiste**, **Album**, **Genre**, **Type Media** : informations sur la lecture en cours, si disponibles.
+- **Titre**, **Artiste**, **Album**, **Genre**, **Type Media** : informations sur la lecture en cours, si disponibles. **Type Media** vaut « Musique », « Vidéo » ou « TV ».
 - **Position** : position et durée, par exemple `5s/03:50 (2%)`.
 - **URL Artwork** : chemin de la pochette.
 - **Répétition** / **Répétition Humain**, **Aléatoire** / **Aléatoire Humain** : état des modes.
