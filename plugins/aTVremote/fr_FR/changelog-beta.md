@@ -26,6 +26,7 @@ Webradios (HomePod) :
 - Radio lancée sur un HomePod en multiroom : les autres HomePod du groupe restent dans sa sortie
 - Quand la radio s'arrête, la pochette d'avant revient (le logo restait jusqu'au morceau suivant)
 - Changer de radio pendant qu'une autre démarre ne provoque plus « Problème de communication avec le démon »
+- L'animation de lecture du widget reste affichée tant que la radio joue, même quand le HomePod ne donne pas son état
 
 ## 29-11-2026 - beta
 Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :

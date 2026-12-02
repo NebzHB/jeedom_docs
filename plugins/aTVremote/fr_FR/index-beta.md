@@ -272,7 +272,7 @@ Relancez une détection après la mise à jour du plugin : les modèles trop ré
 Cherchez-la par son nom dans **Ajouter des radios**, dans son pays (la recherche y porte sur toutes les radios) ou avec « Tous les pays ». Si elle est grisée ou si le test indique de l'AAC, elle ne diffuse que dans ce format, que le plugin ne lit pas. Si vous connaissez l'adresse d'un flux MP3, lancez-la avec la **Commande Personnalisée** (`stream_file=…`).
 
 **La radio s'arrête toute seule.**
-Un autre son a pris la place sur l'appareil (AirPlay depuis un iPhone, Siri, Apple Music…), ou le flux de la radio s'est coupé : le log **aTVremote_deamon** indique « Flux interrompu » avec la raison.
+Un autre son a pris la place sur le HomePod (AirPlay depuis un iPhone, Siri, Apple Music, ou une Apple TV qui a ce HomePod comme sortie audio et qui le reprend), ou le flux de la radio s'est coupé : le log **aTVremote_deamon** indique « Flux interrompu » avec la raison.
 
 **« Lancer App » ne fait rien ou affiche une erreur.**
 Le lancement demande l'appairage Companion. Si l'app est **déchargée** (réglage tvOS « Décharger les apps inutilisées ») ou pas installée, l'Apple TV refuse de l'ouvrir : la commande affiche alors une erreur. Réinstallez l'app depuis l'Apple TV, puis réessayez.
