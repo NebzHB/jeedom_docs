@@ -23,13 +23,21 @@ Multiroom :
 - **Paires stéréo** de HomePod : la paire apparaît comme une seule sortie ; ses deux HomePod restent cochés ensemble dans les panneaux **Sorties** (avant : la case se décochait), et retirer l'un retire la paire
 - Une enceinte qui ressort de la sortie juste après son ajout (fréquent avec une paire) est rajoutée une fois
 - Widget HomePod : une **chaîne** en bas à droite indique un HomePod en paire stéréo, avec l'autre HomePod en infobulle
-- Une paire créée ou défaite dans l'app Maison est vue tout de suite : le démon écoute les annonces AirPlay par avahi (sans processus en plus), ou par zeroconf si avahi est absent. Nouvelle dépendance Python (dbus-fast) : **relancez les dépendances** après la mise à jour
-- Grâce à cette écoute, l'**adresse IP** affichée dans l'équipement suit les changements du réseau, et le démon se reconnecte tout de suite quand un appareil change d'adresse
+- Une paire créée ou défaite dans l'app Maison est vue tout de suite, et les deux widgets d'une paire affichent le même morceau
+- L'**adresse IP** affichée dans l'équipement suit les changements du réseau, et le plugin se reconnecte tout de suite quand un appareil change d'adresse
+- Nouvelle dépendance : **relancez les dépendances** après la mise à jour (le démon ne démarre pas tant qu'elles sont incomplètes)
 - Une Apple TV ou un HomePod pris en charge, vu sur le réseau mais pas encore ajouté, est signalé **une fois** dans le centre de messages (« Nouvel appareil détecté… Lancez un scan dans le plugin pour l'ajouter »). Pas d'ajout automatique
 
 Home Cinéma :
-- Les HomePod du **Home Cinéma** d'une Apple TV sont reconnus tout seuls dans les annonces AirPlay, et suivis en direct quand il change dans l'app Maison. Le réglage à cocher dans l'équipement Apple TV est retiré, comme la limite à l'Apple TV 4K 4e génération et à 4 HomePod
-- Les HomePod de la **sortie audio par défaut** d'une Apple TV sans Home Cinéma (Apple TV HD…) sont traités comme son Home Cinéma (widgets masqués, volume de l'Apple TV, « Lecture via »)
+- Les HomePod du **Home Cinéma** d'une Apple TV sont reconnus tout seuls, et suivis en direct quand il change dans l'app Maison. Le réglage à cocher dans l'équipement Apple TV est retiré, comme la limite à l'Apple TV 4K 4e génération et à 4 HomePod
+- Les HomePod de la **sortie audio par défaut** d'une Apple TV sans Home Cinéma (Apple TV HD…) sont traités comme son Home Cinéma (widgets masqués, volume de l'Apple TV, « Lecture via »), dès que l'Apple TV se met en veille
+
+Corrections multiroom :
+- Volume d'une paire stéréo suivi dans le panneau Sorties et la moyenne d'une Apple TV qui sort dessus
+- « Lecture via » d'un HomePod en sortie par défaut d'une Apple TV : seulement quand il joue vraiment son son
+- Panneau Sorties d'un HomePod en paire : l'autre HomePod de la paire reste coché, il ne peut pas être retiré seul
+- Apple TV avec une sortie par défaut : ligne « Sortie par défaut », et « Définir les sorties » ne remet plus le son de la télé
+- Panneaux Sorties et Radios à jour après une mise à jour du plugin, sans recharger la page
 
 Images :
 - Page des équipements : les HomePod de 2e génération (HomePod 2 et HomePod mini 2) ont leur image avec un « 2 » (mêmes images que homepTalk), et les Apple TV affichent leur modèle sous le logo (3, HD, 4K, 4K (Gen 2), 4K (Gen 3), 4K (Gen 4)). Les HomePod 2 déjà ajoutés sont reconnus à la mise à jour du plugin
