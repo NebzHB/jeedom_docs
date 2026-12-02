@@ -83,10 +83,9 @@ Onglet Équipement
 - **IP**, **MAC** : adresse de l'appareil (en lecture seule).
 - **Couleur** (HomePod 1re génération, HomePod mini et mini 2) : couleur du HomePod sur le widget. HomePod : noir, blanc ; HomePod mini : noir, blanc, rouge, jaune, bleu ; HomePod mini 2 : noir, blanc, vert, rose, bleu.
 - **Volume + / Volume -** (Apple TV) : commandes Jeedom à utiliser pour régler le volume de la télé (via un équipement infrarouge, Harmony…), quand l'Apple TV ne peut pas le faire elle-même.
-- **Home Cinéma** (Apple TV 4K 4e génération) : les 4 HomePod réglés en **Home Cinéma** de cette Apple TV dans l'app Maison, à cocher (aucun ou les 4 : l'équipement ne s'enregistre pas avec un autre nombre). Leurs widgets sont masqués (celui de l'Apple TV les remplace) et leur case **Visible** est verrouillée tant qu'ils font partie du Home Cinéma ; décochés, ou l'Apple TV supprimée, ils retrouvent leur visibilité d'avant. L'Apple TV ne déclare pas ses HomePod de Home Cinéma : avec ce réglage, ils prennent son volume (aussi au démarrage du démon, alors qu'ils ne l'envoient eux-mêmes qu'au premier changement) et affichent « Lecture via » quand ils jouent son son. Inutile pour un HomePod choisi comme simple **sortie audio par défaut** d'une Apple TV : elle le déclare elle-même.
 - **Appairage** (Apple TV) : voir ci-dessous.
 
-![Réglage Home Cinéma d'une Apple TV 4K 4e génération : les 4 HomePod du salon cochés](../images/equipement-home-cinema.png)
+**Home Cinéma** : les HomePod réglés en **Home Cinéma** d'une Apple TV dans l'app Maison sont reconnus tout seuls, dans les annonces AirPlay (l'Apple TV et ses HomePod annoncent le même groupe, l'Apple TV en tête). Rien à régler dans Jeedom : un changement dans l'app Maison est suivi en direct. Leurs widgets sont masqués (celui de l'Apple TV les remplace), ils prennent son volume (aussi au démarrage du démon, alors qu'ils ne l'envoient eux-mêmes qu'au premier changement) et affichent « Lecture via » quand ils jouent son son. Retirés du Home Cinéma, ou l'Apple TV supprimée, ils retrouvent leur visibilité d'avant. Un HomePod choisi comme simple **sortie audio par défaut** d'une Apple TV n'en fait pas partie : elle le déclare elle-même dans ses sorties.
 
 Sur un HomePod du Home Cinéma, la case **Visible** est verrouillée :
 
@@ -204,7 +203,7 @@ Sorties audio (multiroom)
 
 Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les HomePod qui diffusent le son de l'appareil, comme le sélecteur AirPlay de l'iPhone :
 
-- une ligne pour l'appareil lui-même (**Télévision (HDMI)** pour une Apple TV, **Home Cinéma** pour une Apple TV 4K 4e génération avec un Home Cinéma réglé, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
+- une ligne pour l'appareil lui-même (**Télévision (HDMI)** pour une Apple TV, **Home Cinéma** pour une Apple TV avec un Home Cinéma, ou le nom du HomePod), puis une ligne par HomePod connu de Jeedom ;
 - la case ajoute ou retire l'enceinte de la sortie, le curseur règle son volume quand elle en fait partie ;
 - un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
@@ -213,7 +212,7 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 
 ![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png) ![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)
 
-Les HomePod du Home Cinéma d'une Apple TV (réglage **Home Cinéma** de l'équipement) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
+Les HomePod du Home Cinéma d'une Apple TV ne sont pas proposés séparément : ils forment la ligne **Home Cinéma**, toujours cochée, dont seul le volume se règle. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes une fois connecté au moins une fois par le démon (son identifiant de sortie est alors connu). Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
 
 Actions
 -------
