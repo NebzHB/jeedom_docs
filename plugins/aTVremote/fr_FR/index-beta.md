@@ -124,9 +124,9 @@ Le widget HomePod
 - **Indicateur** à côté de la pochette : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - **Précédent / suivant** restent grisés jusqu'à ce que le morceau change.
 - **Volume** : curseur circulaire et boutons + / -.
-- **Panneau Info** (bouton *i*) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
+- **Panneau Info** (bouton *i*, en bas à gauche de la pochette) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
 - **Panneau Sorties** (bouton en haut à gauche de la pochette) : voir « Sorties audio (multiroom) » ci-dessous.
-- **Panneau Radios** (bouton radio en bas à droite de la pochette, le bouton *i* occupe le coin du haut) : voir « Webradios » ci-dessous.
+- **Panneau Radios** (bouton radio en haut à droite de la pochette, comme sur l'Apple TV) : voir « Webradios » ci-dessous.
 - Utilisable **au clavier et avec un lecteur d'écran** ; textes traduits en anglais, allemand, espagnol, italien et portugais.
 - Même widget sur le Dashboard et sur mobile ; sur écran tactile, les boutons ne restent plus « appuyés ».
 
