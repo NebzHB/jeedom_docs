@@ -15,6 +15,8 @@ Webradios (HomePod, Apple TV 4 et plus) :
 - Widgets : bouton **Radios** sur la pochette (en haut à droite sur l'Apple TV, en bas à droite sur le HomePod), avec la liste des radios et leur logo, une recherche, la radio en cours mise en avant et un bouton pour l'arrêter
 - Pendant la lecture d'une radio, son logo devient la pochette du widget
 - Un flux lancé avec `stream_file` (Commande Personnalisée ou radio) n'est plus coupé au bout de 10 secondes avec « pas de réponse de l'appareil » : il joue jusqu'à **Bouton Stop**, une autre radio ou un autre son sur l'appareil
+- Changer de radio pendant qu'une autre joue fonctionne (avant : « erreur de l'appareil »)
+- Le nom de la radio s'affiche sur l'appareil et dans le widget, au lieu de « Streaming with pyatv »
 
 ## 29-11-2026 - beta
 Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :
