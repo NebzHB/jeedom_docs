@@ -10,7 +10,8 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 ## 02-12-2026 - beta
 Webradios (HomePod, Apple TV 4 et plus) :
-- Configuration du plugin : nouvelle section **Radios**, pour choisir les pays (francophones en tête, puis par langue, puis tous les autres) et le nombre de radios par pays. La liste vient de l'annuaire libre Radio Browser et se met à jour chaque nuit (flux MP3, OGG et FLAC)
+- Configuration du plugin : nouvelle section **Radios**, pour composer **sa liste de radios** en les cherchant dans l'annuaire libre Radio Browser, par pays (francophones en tête, puis par langue, puis tous les autres) et par nom, et les ranger dans son ordre (glisser-déposer). Chaque radio est **testée sans être jouée** quand on l'ajoute : flux qui répond, vrai format MP3, OGG ou FLAC (pas l'AAC), données qui arrivent. Adresses, noms et logos remis à jour chaque nuit
+- La liste automatique des radios les plus écoutées par pays de la bêta précédente est remplacée : liste vide après la mise à jour, à composer dans la configuration
 - Nouvelle commande **Radio** (liste de choix) pour les scénarios ; elle accepte aussi le nom d'une station
 - Widgets : bouton **Radios** sur la pochette (en haut à droite sur l'Apple TV, en bas à droite sur le HomePod), avec la liste des radios et leur logo, une recherche, la radio en cours mise en avant et un bouton pour l'arrêter
 - Pendant la lecture d'une radio, son logo devient la pochette du widget
