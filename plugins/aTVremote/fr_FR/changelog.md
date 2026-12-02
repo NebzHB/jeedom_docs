@@ -29,6 +29,7 @@ Multiroom :
 
 Home Cinéma :
 - Les HomePod du **Home Cinéma** d'une Apple TV sont reconnus tout seuls dans les annonces AirPlay, et suivis en direct quand il change dans l'app Maison. Le réglage à cocher dans l'équipement Apple TV est retiré, comme la limite à l'Apple TV 4K 4e génération et à 4 HomePod
+- Les HomePod de la **sortie audio par défaut** d'une Apple TV sans Home Cinéma (Apple TV HD…) sont traités comme son Home Cinéma (widgets masqués, volume de l'Apple TV, « Lecture via »)
 
 Images :
 - Page des équipements : les HomePod de 2e génération (HomePod 2 et HomePod mini 2) ont leur image avec un « 2 » (mêmes images que homepTalk), et les Apple TV affichent leur modèle sous le logo (3, HD, 4K, 4K (Gen 2), 4K (Gen 3), 4K (Gen 4)). Les HomePod 2 déjà ajoutés sont reconnus à la mise à jour du plugin
