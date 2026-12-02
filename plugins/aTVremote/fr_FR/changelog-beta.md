@@ -28,6 +28,10 @@ Webradios (HomePod) :
 - Changer de radio pendant qu'une autre démarre ne provoque plus « Problème de communication avec le démon »
 - L'animation de lecture du widget reste affichée tant que la radio joue, même quand le HomePod ne donne pas son état
 
+Images :
+- Page des équipements : les HomePod de 2e génération (HomePod 2 et HomePod mini 2) ont leur image avec un « 2 » (mêmes images que homepTalk), et les Apple TV affichent leur modèle sous le logo (3, HD, 4K, 4K (Gen 2), 4K (Gen 3), 4K (Gen 4)). Les HomePod 2 déjà ajoutés sont reconnus à la mise à jour du plugin
+- Icône du plugin : un HomePod et un HomePod mini à côté de l'Apple TV
+
 ## 29-11-2026 - beta
 Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :
 - Un seul programme qui garde une connexion avec chaque appareil : beaucoup moins de mémoire et de processeur. Mesures sur une installation de 13 appareils :
