@@ -207,7 +207,7 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 - la case ajoute ou retire l'enceinte de la sortie, le curseur règle son volume quand elle en fait partie ;
 - un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
-- **paire stéréo** de HomePod : elle joue comme une seule enceinte ; ses deux HomePod sont cochés ou décochés ensemble, et ajouter ou retirer l'un ajoute ou retire la paire. Une paire refuse souvent le premier ajout : le plugin réessaie une fois ;
+- **paire stéréo** de HomePod : elle joue comme une seule enceinte ; ses deux HomePod sont cochés ou décochés ensemble, et ajouter ou retirer l'un ajoute ou retire la paire. Une paire refuse souvent le premier ajout : le plugin réessaie une fois. Le widget d'un HomePod en paire affiche une **chaîne** en bas à droite, avec l'autre HomePod de la paire en infobulle. Une paire créée ou défaite dans l'app Maison est vue tout de suite (le démon écoute les annonces AirPlay, par avahi) ;
 - un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
 
 ![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png) ![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)
