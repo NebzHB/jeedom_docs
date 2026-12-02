@@ -153,7 +153,7 @@ Les HomePod peuvent jouer une webradio, envoyée par le démon en AirPlay audio.
 
 - **Panneau Radios** du widget HomePod (bouton radio en haut à droite de la pochette) : vos radios, choisies dans la configuration du plugin, dans votre ordre, avec leur logo, et un champ de recherche quand la liste est longue. Un toucher lance la radio. La radio en cours est mise en avant, avec un bouton pour l'arrêter. Le panneau se ferme avec la croix ou Échap.
 - Pendant la lecture, le **logo de la radio** devient la pochette du widget, et son nom s'affiche sur le widget comme sur le HomePod. Quand la radio s'arrête, la pochette d'avant revient et le widget reprend ce que joue le HomePod.
-- Lancée sur un HomePod qui joue avec d'autres HomePod (multiroom), la radio garde ces HomePod dans sa sortie.
+- La radio ne joue **que sur le HomePod où on l'envoie** : ni sur les autres HomePod d'un groupe multiroom, ni sur l'autre HomePod d'une paire stéréo (le son envoyé par le démon n'est pas relayé aux autres enceintes). Pendant la radio, le panneau **Sorties** est figé et les commandes de sorties sont refusées, pour ne pas afficher des enceintes qui auraient l'air de jouer sans rien diffuser.
 - La radio joue **sans limite de durée**. Elle s'arrête avec **Pause** ou **Bouton Stop**, le bouton du panneau Radios, une autre radio, ou quand l'appareil joue autre chose (AirPlay depuis l'iPhone, Siri…). **Lecture** envoie ensuite une simple commande Lecture à l'appareil, qui décide quoi rejouer.
 - Dans un scénario : commande **Radio**, en choisissant la station dans la liste. On peut aussi lui donner le **nom** d'une station.
 - Une adresse de flux qui n'est pas dans la liste se lance avec la **Commande Personnalisée** : `stream_file=https://icecast.radiofrance.fr/franceinter-midfi.mp3`. Si l'adresse est celle d'une radio de la liste, son logo s'affiche aussi.
@@ -207,6 +207,7 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 - la case ajoute ou retire l'enceinte de la sortie, le curseur règle son volume quand elle en fait partie ;
 - un HomePod reste toujours dans sa propre sortie (sa ligne est toujours cochée, seul son volume se règle) ; pour une Apple TV, la dernière sortie ne peut pas être retirée ;
 - le panneau suit les changements faits ailleurs (iPhone, télécommande, scénario) ;
+- **paire stéréo** de HomePod : elle joue comme une seule enceinte ; ses deux HomePod sont cochés ou décochés ensemble, et ajouter ou retirer l'un ajoute ou retire la paire. Une paire refuse souvent le premier ajout : le plugin réessaie une fois. Le widget d'un HomePod en paire affiche une **chaîne** en bas à droite, avec l'autre HomePod de la paire en infobulle. Une paire créée ou défaite dans l'app Maison est vue tout de suite (le démon écoute les annonces AirPlay, par avahi) ;
 - un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
 
 ![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png) ![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)

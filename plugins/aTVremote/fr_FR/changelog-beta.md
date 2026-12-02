@@ -23,10 +23,17 @@ Webradios (HomePod) :
 - Le panneau Radios des widgets affiche bien « Mes radios » sans recharger la page
 - Recherche de radios sur toutes les radios du pays, sans tenir compte des majuscules, accents, espaces ni tirets, aussi par style ou région ; la suite de la liste se charge en faisant défiler (plus de bouton « Plus de radios »)
 - Radios seulement sur les HomePod : commande **Radio** et bouton **Radios** retirés des Apple TV (envoyée à une Apple TV qui sort sur des HomePod, la radio s'y mettait en pause)
-- Radio lancée sur un HomePod en multiroom : les autres HomePod du groupe restent dans sa sortie
+- La radio ne joue que sur le HomePod où on l'envoie (ni sur le reste d'un groupe multiroom, ni sur l'autre HomePod d'une paire stéréo) : pendant la radio, le panneau **Sorties** est figé et les commandes de sorties sont refusées
+- Un HomePod qui refuse la première connexion audio (paire stéréo, veille) est réessayé une fois
 - Quand la radio s'arrête, la pochette d'avant revient (le logo restait jusqu'au morceau suivant)
 - Changer de radio pendant qu'une autre démarre ne provoque plus « Problème de communication avec le démon »
 - L'animation de lecture du widget reste affichée tant que la radio joue, même quand le HomePod ne donne pas son état
+
+Multiroom :
+- **Paires stéréo** de HomePod : la paire apparaît comme une seule sortie ; ses deux HomePod restent cochés ensemble dans les panneaux **Sorties** (avant : la case se décochait), et retirer l'un retire la paire
+- Une enceinte qui ressort de la sortie juste après son ajout (fréquent avec une paire) est rajoutée une fois
+- Widget HomePod : une **chaîne** en bas à droite indique un HomePod en paire stéréo, avec l'autre HomePod en infobulle
+- Une paire créée ou défaite dans l'app Maison est vue tout de suite : le démon écoute les annonces AirPlay par avahi (sans processus en plus), ou par zeroconf si avahi est absent. Nouvelle dépendance Python (dbus-fast) : **relancez les dépendances** après la mise à jour
 
 Images :
 - Page des équipements : les HomePod de 2e génération (HomePod 2 et HomePod mini 2) ont leur image avec un « 2 » (mêmes images que homepTalk), et les Apple TV affichent leur modèle sous le logo (3, HD, 4K, 4K (Gen 2), 4K (Gen 3), 4K (Gen 4)). Les HomePod 2 déjà ajoutés sont reconnus à la mise à jour du plugin
