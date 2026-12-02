@@ -154,7 +154,7 @@ Les HomePod et les Apple TV 4 et plus peuvent jouer une webradio, envoyée par l
 
 - **Panneau Radios** des widgets (bouton radio sur la pochette) : vos radios, choisies dans la configuration du plugin, dans votre ordre, avec leur logo, et un champ de recherche quand la liste est longue. Un toucher lance la radio. La radio en cours est mise en avant, avec un bouton pour l'arrêter. Le panneau se ferme avec la croix ou Échap.
 - Pendant la lecture, le **logo de la radio** devient la pochette du widget, et son nom s'affiche en titre quand l'appareil ne donne pas d'autre titre. Quand la radio s'arrête, le widget reprend ce que joue l'appareil.
-- La radio joue **sans limite de durée**. Elle s'arrête avec **Pause** ou **Bouton Stop**, le bouton du panneau Radios, une autre radio, ou quand l'appareil joue autre chose (AirPlay depuis l'iPhone, Siri…). Après **Pause**, **Lecture** relance la même radio (si rien d'autre n'a été lancé sur l'appareil entre-temps).
+- La radio joue **sans limite de durée**. Elle s'arrête avec **Pause** ou **Bouton Stop**, le bouton du panneau Radios, une autre radio, ou quand l'appareil joue autre chose (AirPlay depuis l'iPhone, Siri…). **Lecture** envoie ensuite une simple commande Lecture à l'appareil, qui décide quoi rejouer.
 - Dans un scénario : commande **Radio**, en choisissant la station dans la liste. On peut aussi lui donner le **nom** d'une station.
 - Une adresse de flux qui n'est pas dans la liste se lance avec la **Commande Personnalisée** : `stream_file=https://icecast.radiofrance.fr/franceinter-midfi.mp3`. Si l'adresse est celle d'une radio de la liste, son logo s'affiche aussi.
 
