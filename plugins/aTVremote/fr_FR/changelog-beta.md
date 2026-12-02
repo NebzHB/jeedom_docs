@@ -21,6 +21,7 @@ Webradios (HomePod, Apple TV 4 et plus) :
 - **Pause** arrête la radio, comme Stop (le HomePod n'a pas de bouton Stop)
 - Recherche de radios : une radio disponible en MP3 n'affiche plus ses autres flux en AAC ; une radio seulement en AAC reste affichée une fois, grisée
 - Le panneau Radios des widgets affiche bien « Mes radios » sans recharger la page
+- Recherche de radios sur toutes les radios du pays, sans tenir compte des majuscules, accents, espaces ni tirets, aussi par style ou région ; la suite de la liste se charge en faisant défiler (plus de bouton « Plus de radios »)
 
 ## 29-11-2026 - beta
 Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :

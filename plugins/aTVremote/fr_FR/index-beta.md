@@ -62,7 +62,7 @@ Radios
 Vous composez votre liste de radios, proposées dans la commande **Radio** et le panneau **Radios** des widgets, en les choisissant dans l'annuaire libre [Radio Browser](https://www.radio-browser.info/) :
 
 - **Mes radios** : vos radios, dans l'ordre où elles sont proposées. Changez l'ordre en glissant une radio (poignée à gauche) ou avec les flèches, et retirez-en avec la croix. La liste est **enregistrée tout de suite**, sans le bouton Sauvegarder.
-- **Ajouter des radios** : choisissez un pays (le vôtre est proposé d'abord, puis les pays francophones, hispanophones, anglophones, germanophones, italophones, lusophones et tous les autres, ou « Tous les pays ») et tapez le nom d'une radio si besoin. Les plus écoutées s'affichent d'abord ; **Plus de radios** affiche la suite. Une radio dans un format que le plugin ne lit pas (AAC…) est grisée.
+- **Ajouter des radios** : choisissez un pays (le vôtre est proposé d'abord, puis les pays francophones, hispanophones, anglophones, germanophones, italophones, lusophones et tous les autres, ou « Tous les pays ») et tapez le nom d'une radio si besoin. Toutes les radios du pays sont proposées, les plus écoutées d'abord : la suite se charge en faisant défiler la liste. La recherche ne tient compte ni des majuscules, ni des accents, ni des espaces ou tirets (« franceinter », « France-Inter » ou « FRANCE INTER » trouvent France Inter) ; elle cherche dans le nom, puis dans le style et la région de la radio (« rock », « bruxelles »). Une radio disponible dans un format lisible n'affiche pas ses autres flux en AAC. Une radio dans un format que le plugin ne lit pas (AAC…) est grisée.
 - **+** ajoute la radio après l'avoir **testée sans la jouer** : Jeedom lit quelques secondes du flux et vérifie qu'il répond, que c'est bien du **MP3, de l'OGG ou du FLAC** (certaines radios annoncées en MP3 dans l'annuaire diffusent en réalité de l'AAC), et que les données arrivent. Le test prend 2 à 4 secondes. S'il échoue, la raison s'affiche (flux en AAC, erreur, page web au lieu d'un flux, flux bloqué…) et le bouton devient **Ajouter quand même**.
 
 Chaque nuit, le plugin relit dans l'annuaire l'adresse, le nom et le logo de vos radios (une station qui change d'adresse continue de marcher). Une radio qui n'est plus dans l'annuaire, ou signalée en panne, garde ses informations.
@@ -269,7 +269,7 @@ La source ne les accepte pas (par exemple Apple Music joué directement sur le H
 Relancez une détection après la mise à jour du plugin : les modèles trop récents pour pyatv sont maintenant reconnus.
 
 **Une radio n'est pas dans la liste.**
-Cherchez-la par son nom dans **Ajouter des radios**, avec « Tous les pays ». Si elle est grisée ou si le test indique de l'AAC, elle ne diffuse que dans ce format, que le plugin ne lit pas. Si vous connaissez l'adresse d'un flux MP3, lancez-la avec la **Commande Personnalisée** (`stream_file=…`).
+Cherchez-la par son nom dans **Ajouter des radios**, dans son pays (la recherche y porte sur toutes les radios) ou avec « Tous les pays ». Si elle est grisée ou si le test indique de l'AAC, elle ne diffuse que dans ce format, que le plugin ne lit pas. Si vous connaissez l'adresse d'un flux MP3, lancez-la avec la **Commande Personnalisée** (`stream_file=…`).
 
 **La radio s'arrête toute seule.**
 Un autre son a pris la place sur l'appareil (AirPlay depuis un iPhone, Siri, Apple Music…), ou le flux de la radio s'est coupé : le log **aTVremote_deamon** indique « Flux interrompu » avec la raison.
