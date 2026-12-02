@@ -18,6 +18,9 @@ Webradios (HomePod, Apple TV 4 et plus) :
 - Un flux lancé avec `stream_file` (Commande Personnalisée ou radio) n'est plus coupé au bout de 10 secondes avec « pas de réponse de l'appareil » : il joue jusqu'à **Bouton Stop**, une autre radio ou un autre son sur l'appareil
 - Changer de radio pendant qu'une autre joue fonctionne (avant : « erreur de l'appareil »)
 - Le nom de la radio s'affiche sur l'appareil et dans le widget, au lieu de « Streaming with pyatv »
+- **Pause** arrête la radio (le HomePod n'a pas de bouton Stop) et **Lecture** la relance
+- Recherche de radios : une radio disponible en MP3 n'affiche plus ses autres flux en AAC ; une radio seulement en AAC reste affichée une fois, grisée
+- Le panneau Radios des widgets affiche bien « Mes radios » sans recharger la page
 
 ## 29-11-2026 - beta
 Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :
