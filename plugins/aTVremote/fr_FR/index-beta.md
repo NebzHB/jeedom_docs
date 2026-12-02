@@ -59,12 +59,13 @@ Personnalisation du widget
 Radios
 ------
 
-Les radios proposées par la commande **Radio** et le panneau **Radios** des widgets viennent de l'annuaire libre [Radio Browser](https://www.radio-browser.info/) :
+Vous composez votre liste de radios, proposées dans la commande **Radio** et le panneau **Radios** des widgets, en les choisissant dans l'annuaire libre [Radio Browser](https://www.radio-browser.info/) :
 
-- **Nombre de radios par pays** : de 10 à 200 (50 par défaut), les plus écoutées de l'annuaire.
-- **Pays des radios** : cochez un ou plusieurs pays. Les pays francophones sont en tête, puis les pays hispanophones, anglophones, germanophones, italophones et lusophones, puis tous les autres. Le champ de recherche filtre la liste. Sans choix, c'est le pays de la langue de Jeedom (la France pour le français).
+- **Mes radios** : vos radios, dans l'ordre où elles sont proposées. Changez l'ordre en glissant une radio (poignée à gauche) ou avec les flèches, et retirez-en avec la croix. La liste est **enregistrée tout de suite**, sans le bouton Sauvegarder.
+- **Ajouter des radios** : choisissez un pays (le vôtre est proposé d'abord, puis les pays francophones, hispanophones, anglophones, germanophones, italophones, lusophones et tous les autres, ou « Tous les pays ») et tapez le nom d'une radio si besoin. Les plus écoutées s'affichent d'abord ; **Plus de radios** affiche la suite. Une radio dans un format que le plugin ne lit pas (AAC…) est grisée.
+- **+** ajoute la radio après l'avoir **testée sans la jouer** : Jeedom lit quelques secondes du flux et vérifie qu'il répond, que c'est bien du **MP3, de l'OGG ou du FLAC** (certaines radios annoncées en MP3 dans l'annuaire diffusent en réalité de l'AAC), et que les données arrivent. Le test prend 2 à 4 secondes. S'il échoue, la raison s'affiche (flux en AAC, erreur, page web au lieu d'un flux, flux bloqué…) et le bouton devient **Ajouter quand même**.
 
-La liste est récupérée à la sauvegarde quand les pays ou le nombre changent, puis mise à jour chaque nuit. Sous les pays, le plugin indique combien de radios elle contient et sa date de mise à jour. Seuls les flux **MP3, OGG et FLAC** sont gardés (le plugin ne lit pas l'AAC), sans les flux signalés en panne dans l'annuaire ni les doublons. Si l'annuaire ne répond pas, un pays garde ses radios précédentes.
+Chaque nuit, le plugin relit dans l'annuaire l'adresse, le nom et le logo de vos radios (une station qui change d'adresse continue de marcher). Une radio qui n'est plus dans l'annuaire, ou signalée en panne, garde ses informations.
 
 Ajout des équipements
 =====================
@@ -123,9 +124,9 @@ Le widget HomePod
 - **Indicateur** à côté de la pochette : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - **Précédent / suivant** restent grisés jusqu'à ce que le morceau change.
 - **Volume** : curseur circulaire et boutons + / -.
-- **Panneau Info** (bouton *i*) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
+- **Panneau Info** (bouton *i*, en bas à gauche de la pochette) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
 - **Panneau Sorties** (bouton en haut à gauche de la pochette) : voir « Sorties audio (multiroom) » ci-dessous.
-- **Panneau Radios** (bouton radio en bas à droite de la pochette, le bouton *i* occupe le coin du haut) : voir « Webradios » ci-dessous.
+- **Panneau Radios** (bouton radio en haut à droite de la pochette, comme sur l'Apple TV) : voir « Webradios » ci-dessous.
 - Utilisable **au clavier et avec un lecteur d'écran** ; textes traduits en anglais, allemand, espagnol, italien et portugais.
 - Même widget sur le Dashboard et sur mobile ; sur écran tactile, les boutons ne restent plus « appuyés ».
 
@@ -151,7 +152,7 @@ Webradios
 
 Les HomePod et les Apple TV 4 et plus peuvent jouer une webradio, envoyée par le démon en AirPlay audio :
 
-- **Panneau Radios** des widgets (bouton radio sur la pochette) : les radios des pays choisis dans la configuration du plugin, avec leur logo, et un champ de recherche quand la liste est longue. Un toucher lance la radio. La radio en cours est mise en avant, avec un bouton pour l'arrêter. Le panneau se ferme avec la croix ou Échap.
+- **Panneau Radios** des widgets (bouton radio sur la pochette) : vos radios, choisies dans la configuration du plugin, dans votre ordre, avec leur logo, et un champ de recherche quand la liste est longue. Un toucher lance la radio. La radio en cours est mise en avant, avec un bouton pour l'arrêter. Le panneau se ferme avec la croix ou Échap.
 - Pendant la lecture, le **logo de la radio** devient la pochette du widget, et son nom s'affiche en titre quand l'appareil ne donne pas d'autre titre. Quand la radio s'arrête, le widget reprend ce que joue l'appareil.
 - La radio joue **sans limite de durée**. Elle s'arrête avec **Bouton Stop**, le bouton du panneau Radios, une autre radio, ou quand l'appareil joue autre chose (AirPlay depuis l'iPhone, Siri…).
 - Dans un scénario : commande **Radio**, en choisissant la station dans la liste. On peut aussi lui donner le **nom** d'une station.
@@ -268,7 +269,7 @@ La source ne les accepte pas (par exemple Apple Music joué directement sur le H
 Relancez une détection après la mise à jour du plugin : les modèles trop récents pour pyatv sont maintenant reconnus.
 
 **Une radio n'est pas dans la liste.**
-Elle n'est peut-être pas dans les plus écoutées de son pays (augmentez le **Nombre de radios par pays**), ou elle ne diffuse qu'en AAC, que le plugin ne lit pas. Si vous connaissez l'adresse d'un flux MP3, lancez-la avec la **Commande Personnalisée** (`stream_file=…`).
+Cherchez-la par son nom dans **Ajouter des radios**, avec « Tous les pays ». Si elle est grisée ou si le test indique de l'AAC, elle ne diffuse que dans ce format, que le plugin ne lit pas. Si vous connaissez l'adresse d'un flux MP3, lancez-la avec la **Commande Personnalisée** (`stream_file=…`).
 
 **La radio s'arrête toute seule.**
 Un autre son a pris la place sur l'appareil (AirPlay depuis un iPhone, Siri, Apple Music…), ou le flux de la radio s'est coupé : le log **aTVremote_deamon** indique « Flux interrompu » avec la raison.
