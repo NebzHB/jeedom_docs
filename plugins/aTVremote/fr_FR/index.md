@@ -5,7 +5,7 @@ title: Plugin aTVRemote
 description: Documentation du plugin aTVRemote
 ---
 
-Ce plugin permet de suivre et de piloter depuis Jeedom vos **Apple TV** et vos **HomePod** : ce qui est en cours de lecture (titre, artiste, pochette, progression), lecture / pause / précédent / suivant, volume, aléatoire, répétition, et pour l'Apple TV la télécommande, la mise en veille et le lancement d'applications.
+Ce plugin permet de suivre et de piloter depuis Jeedom vos **Apple TV** et vos **HomePod** : ce qui est en cours de lecture (titre, artiste, pochette, progression), lecture / pause / précédent / suivant, volume, aléatoire, répétition, des **webradios**, et pour l'Apple TV la télécommande, la mise en veille et le lancement d'applications.
 
 Il s'appuie sur la bibliothèque [pyatv](https://pyatv.dev/) (protocoles AirPlay et Companion).
 
@@ -55,6 +55,17 @@ Personnalisation du widget
 --------------------------
 
 **Mode de défilement des champs Titre, Artiste et Album** : *Alterné* (le texte va et vient) ou *Défilement* (le texte défile en boucle) quand il est trop long pour le widget. Fonctionne aussi sous Safari (iPhone, iPad, Mac).
+
+Radios
+------
+
+Vous composez votre liste de radios, proposées dans la commande **Radio** et le panneau **Radios** des widgets, en les choisissant dans l'annuaire libre [Radio Browser](https://www.radio-browser.info/) :
+
+- **Mes radios** : vos radios, dans l'ordre où elles sont proposées. Changez l'ordre en glissant une radio (poignée à gauche) ou avec les flèches, et retirez-en avec la croix. La liste est **enregistrée tout de suite**, sans le bouton Sauvegarder.
+- **Ajouter des radios** : choisissez un pays (le vôtre est proposé d'abord, puis les pays francophones, hispanophones, anglophones, germanophones, italophones, lusophones et tous les autres, ou « Tous les pays ») et tapez le nom d'une radio si besoin. Toutes les radios du pays sont proposées, les plus écoutées d'abord : la suite se charge en faisant défiler la liste. La recherche ne tient compte ni des majuscules, ni des accents, ni des espaces ou tirets (« franceinter », « France-Inter » ou « FRANCE INTER » trouvent France Inter) ; elle cherche dans le nom, puis dans le style et la région de la radio (« rock », « bruxelles »). Une radio disponible dans un format lisible n'affiche pas ses autres flux en AAC. Une radio dans un format que le plugin ne lit pas (AAC…) est grisée.
+- **+** ajoute la radio après l'avoir **testée sans la jouer** : Jeedom lit quelques secondes du flux et vérifie qu'il répond, que c'est bien du **MP3, de l'OGG ou du FLAC** (certaines radios annoncées en MP3 dans l'annuaire diffusent en réalité de l'AAC), et que les données arrivent. Le test prend 2 à 4 secondes. S'il échoue, la raison s'affiche (flux en AAC, erreur, page web au lieu d'un flux, flux bloqué…) et le bouton devient **Ajouter quand même**.
+
+Chaque nuit, le plugin relit dans l'annuaire l'adresse, le nom et le logo de vos radios (une station qui change d'adresse continue de marcher). Une radio qui n'est plus dans l'annuaire, ou signalée en panne, garde ses informations.
 
 Ajout des équipements
 =====================
@@ -113,8 +124,9 @@ Le widget HomePod
 - **Indicateur** à côté de la pochette : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - **Précédent / suivant** restent grisés jusqu'à ce que le morceau change.
 - **Volume** : curseur circulaire et boutons + / -.
-- **Panneau Info** (bouton *i*) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
+- **Panneau Info** (bouton *i*, en bas à gauche de la pochette) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
 - **Panneau Sorties** (bouton en haut à gauche de la pochette) : voir « Sorties audio (multiroom) » ci-dessous.
+- **Panneau Radios** (bouton radio en haut à droite de la pochette, comme sur l'Apple TV) : voir « Webradios » ci-dessous.
 - Utilisable **au clavier et avec un lecteur d'écran** ; textes traduits en anglais, allemand, espagnol, italien et portugais.
 - Même widget sur le Dashboard et sur mobile ; sur écran tactile, les boutons ne restent plus « appuyés ».
 
@@ -130,9 +142,23 @@ Le widget Apple TV
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
 - Quand l'Apple TV envoie son son à des **HomePod** (sortie audio par défaut, ou AirPlay depuis le Centre de contrôle ou l'app Musique), son volume est celui de ces HomePod : + / - montent ou baissent chaque HomePod du même pas, le **Variateur Volume** les met tous au même niveau, et le volume affiché est leur moyenne. En **Home Cinéma** (Apple TV 4K 4e génération, réglé dans l'app Maison), le volume de l'Apple TV est celui de ses HomePod ; si un autre HomePod est ajouté, le Home Cinéma compte comme une enceinte de plus dans la moyenne. Voir aussi le réglage **Home Cinéma** de l'Apple TV.
 - En haut à gauche de la pochette : bouton du panneau **Sorties**, voir « Sorties audio (multiroom) » ci-dessous.
+- En haut à droite de la pochette : bouton du panneau **Radios**, voir « Webradios » ci-dessous.
 - En haut : allumer / mettre en veille, l'application en cours, et le bouton du panneau **Apps** : application en cours, liste pour lancer une application, bouton **Actualiser la liste** (appairage Companion nécessaire). Le panneau descend sur la partie haute du widget (tous les boutons restent visibles) et se ferme après le lancement d'une app ou avec Échap.
 - Utilisable **au clavier** et avec un lecteur d'écran ; textes traduits.
 - Sur Apple TV 3 : pas de veille, de chaînes, de lancement d'apps, de lien Apple Music ni de grisage aléatoire / répétition, mais un bouton Rafraîchir.
+
+Webradios
+=========
+
+Les HomePod et les Apple TV 4 et plus peuvent jouer une webradio, envoyée par le démon en AirPlay audio :
+
+- **Panneau Radios** des widgets (bouton radio sur la pochette) : vos radios, choisies dans la configuration du plugin, dans votre ordre, avec leur logo, et un champ de recherche quand la liste est longue. Un toucher lance la radio. La radio en cours est mise en avant, avec un bouton pour l'arrêter. Le panneau se ferme avec la croix ou Échap.
+- Pendant la lecture, le **logo de la radio** devient la pochette du widget, et son nom s'affiche en titre quand l'appareil ne donne pas d'autre titre. Quand la radio s'arrête, le widget reprend ce que joue l'appareil.
+- La radio joue **sans limite de durée**. Elle s'arrête avec **Pause** ou **Bouton Stop**, le bouton du panneau Radios, une autre radio, ou quand l'appareil joue autre chose (AirPlay depuis l'iPhone, Siri…). **Lecture** envoie ensuite une simple commande Lecture à l'appareil, qui décide quoi rejouer.
+- Dans un scénario : commande **Radio**, en choisissant la station dans la liste. On peut aussi lui donner le **nom** d'une station.
+- Une adresse de flux qui n'est pas dans la liste se lance avec la **Commande Personnalisée** : `stream_file=https://icecast.radiofrance.fr/franceinter-midfi.mp3`. Si l'adresse est celle d'une radio de la liste, son logo s'affiche aussi.
+
+Les logos sont téléchargés une fois par Jeedom et servis depuis Jeedom (pas d'appel à des sites tiers à chaque affichage). Une radio sans logo affiche une icône de radio.
 
 Aléatoire et répétition
 =======================
@@ -199,11 +225,12 @@ Actions
   - **Bouton Haut / Bas / Gauche / Droit / Sélection**, **Bouton Menu**, **Bouton Home** : télécommande ;
   - **Bouton Chaîne Haut / Bas** ;
   - **MàJ Liste App** et **Lancer App** : liste des applications installées et lancement de l'une d'elles (appairage Companion nécessaire).
+- **Radio** (HomePod, Apple TV 4 et plus, masquée) : lance une radio de la liste, voir « Webradios ».
 - Sorties audio (HomePod, Apple TV 4 et plus), masquées, pour les scénarios :
   - **Ajouter une sortie** / **Retirer une sortie** : HomePod à choisir dans la liste ;
   - **Définir les sorties** : noms des équipements séparés par des virgules (par exemple `Salon TV, Cuisine (Airplay)`), le nom de l'appareil lui-même compris s'il doit continuer à jouer ;
   - **Volume d'une sortie** : `équipement:volume` (par exemple `Cuisine (Airplay):30`).
-- **Commande Personnalisée** (masquée) : envoie une ou plusieurs commandes pyatv brutes, séparées par `|` (par exemple `features`, ou `set_volume=30|volume`).
+- **Commande Personnalisée** (masquée) : envoie une ou plusieurs commandes pyatv brutes, séparées par `|` (par exemple `features`, `set_volume=30|volume`, ou `stream_file=<adresse d'un flux>` pour une webradio).
 
 Multiroom dans les scénarios
 ----------------------------
@@ -240,6 +267,12 @@ La source ne les accepte pas (par exemple Apple Music joué directement sur le H
 
 **Mon Apple TV récente apparaît avec un OS inconnu ou sans commandes.**
 Relancez une détection après la mise à jour du plugin : les modèles trop récents pour pyatv sont maintenant reconnus.
+
+**Une radio n'est pas dans la liste.**
+Cherchez-la par son nom dans **Ajouter des radios**, dans son pays (la recherche y porte sur toutes les radios) ou avec « Tous les pays ». Si elle est grisée ou si le test indique de l'AAC, elle ne diffuse que dans ce format, que le plugin ne lit pas. Si vous connaissez l'adresse d'un flux MP3, lancez-la avec la **Commande Personnalisée** (`stream_file=…`).
+
+**La radio s'arrête toute seule.**
+Un autre son a pris la place sur l'appareil (AirPlay depuis un iPhone, Siri, Apple Music…), ou le flux de la radio s'est coupé : le log **aTVremote_deamon** indique « Flux interrompu » avec la raison.
 
 **« Lancer App » ne fait rien ou affiche une erreur.**
 Le lancement demande l'appairage Companion. Si l'app est **déchargée** (réglage tvOS « Décharger les apps inutilisées ») ou pas installée, l'Apple TV refuse de l'ouvrir : la commande affiche alors une erreur. Réinstallez l'app depuis l'Apple TV, puis réessayez.
