@@ -87,7 +87,7 @@ Onglet Équipement
 
 **HomePod liés à une Apple TV** : rien à régler dans Jeedom, le plugin les reconnaît tout seul et suit en direct les changements faits dans l'app Maison.
 
-- **Home Cinéma** : les HomePod réglés en Home Cinéma d'une Apple TV.
+- **Home Cinéma** (Apple TV 4K 4e génération) : les HomePod réglés en Home Cinéma de l'Apple TV.
 - **Sortie audio par défaut** : les HomePod (ou la paire stéréo) choisis comme haut-parleurs par défaut d'une Apple TV sans Home Cinéma. Ils sont reconnus quand l'Apple TV se met en veille (un envoi AirPlay ponctuel depuis l'Apple TV ne les lie donc pas).
 
 Dans les deux cas, leurs widgets sont masqués (celui de l'Apple TV les remplace), ils prennent le volume de l'Apple TV et affichent « Lecture via » quand ils jouent son son. Retirés de l'Apple TV dans l'app Maison, ou l'Apple TV supprimée de Jeedom, ils retrouvent leur visibilité d'avant.

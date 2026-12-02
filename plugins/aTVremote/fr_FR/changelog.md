@@ -30,7 +30,7 @@ Multiroom :
 - Une Apple TV ou un HomePod pris en charge, vu sur le réseau mais pas encore ajouté, est signalé **une fois** dans le centre de messages (« Nouvel appareil détecté… Lancez un scan dans le plugin pour l'ajouter »). Pas d'ajout automatique
 
 Home Cinéma :
-- Les HomePod du **Home Cinéma** d'une Apple TV sont reconnus tout seuls, et suivis en direct quand il change dans l'app Maison. Le réglage à cocher dans l'équipement Apple TV est retiré, comme la limite à l'Apple TV 4K 4e génération et à 4 HomePod
+- Les HomePod du **Home Cinéma** d'une Apple TV sont reconnus tout seuls, et suivis en direct quand il change dans l'app Maison. Le réglage à cocher dans l'équipement Apple TV est retiré
 - Les HomePod de la **sortie audio par défaut** d'une Apple TV sans Home Cinéma (Apple TV HD…) sont traités comme son Home Cinéma (widgets masqués, volume de l'Apple TV, « Lecture via »), dès que l'Apple TV se met en veille
 
 Corrections multiroom :
