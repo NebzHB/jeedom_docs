@@ -129,7 +129,7 @@ Le widget HomePod
 - **Indicateur** à côté de la pochette : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - **Précédent / suivant** restent grisés jusqu'à ce que le morceau change.
 - **Volume** : curseur circulaire et boutons + / -.
-- **Panneau Info** (bouton *i*, en bas à gauche de la pochette) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music (pas pour Spotify, une radio ou un flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
+- **Panneau Info** (bouton *i*, en bas à gauche de la pochette) : grande pochette, titre, artiste et album (défilement si trop long), progression, un lien **Ouvrir dans Apple Music** quand le morceau vient d'Apple Music, ou **Ouvrir dans Spotify** quand il vient de Spotify (rien pour une radio ou un autre flux AirPlay), et « Lecture via … » quand le HomePod reçoit le son d'une Apple TV ou d'un autre HomePod. Se ferme avec la croix ou Échap (les textes restent sélectionnables pour les copier).
 - **Panneau Sorties** (bouton en haut à gauche de la pochette) : voir « Sorties audio (multiroom) » ci-dessous.
 - **Panneau Radios** (bouton radio en haut à droite de la pochette) : voir « Webradios » ci-dessous.
 - Utilisable **au clavier et avec un lecteur d'écran** ; textes traduits en anglais, allemand, espagnol, italien et portugais.
@@ -141,7 +141,7 @@ Le widget Apple TV
 ![Widget Apple TV en lecture](../images/atv-widget.png) ![Panneau Apps de l'Apple TV](../images/atv-apps.png)
 
 - De la hauteur de **deux widgets HomePod** l'un sur l'autre, pour s'aligner avec eux sur le Dashboard.
-- **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film, une série, Spotify…).
+- **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film ou une série), et l'**icône Spotify** l'ouvre dans Spotify pour un morceau de Spotify.
 - Sous la pochette : une **jauge d'avancement** qui avance pendant la lecture (au survol ou au toucher : position, durée et temps restant), puis titre, artiste et album (défilement si trop long), et le type de média.
 - **Indicateur** : égaliseur en lecture, animation de chargement après précédent / suivant ou quand l'appareil charge (20 s maximum), et indication quand le démon est arrêté.
 - Boutons Menu, Accueil, lecture, précédent / suivant (grisés jusqu'au changement de morceau sur écran tactile), chaîne + / -, volume + / -.
