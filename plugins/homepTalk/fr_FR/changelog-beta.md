@@ -19,8 +19,11 @@ Changelog
   * Home Cinéma : une seule annonce, sur un HomePod de l'avant ; le film reprend après
   * HomePod en multiroom ou qui reçoit le son d'une Apple TV : remis dans son groupe ou dans la sortie de l'Apple TV après l'annonce
   * dans le widget aTVremote : « Annonce » comme type de média et l'icône de homepTalk en pochette
+  * voix edge-tts jouée pendant qu'elle est générée : l'annonce démarre en une à deux secondes, même pour un long texte (option stream=non pour le désactiver)
 * Sans aTVremote, ou pour un HomePod sans équipement aTVremote, rien ne change
 * HomePod retrouvé dans aTVremote aussi par son adresse IP, quand son adresse MAC a changé (HomePod réinitialisé)
+* Groupes : un membre dont le HomePod n'existe plus (supprimé, ou recréé avec une autre adresse) est ignoré, et retiré quand on enregistre le groupe
+* cache=non : une même phrase relancée peu après n'est plus coupée après le jingle
 
 11-11-2026
 ----------
