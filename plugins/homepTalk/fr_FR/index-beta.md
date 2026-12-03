@@ -62,7 +62,7 @@ commandes.
 -   **Langue** : La langue a utiliser si le champ Options ne donne pas d'autre information.
 -   **Multiplicateur de vitesse** : Valeur pour accélérer ou ralentir le flux de la voix, valeur de 0.5 à 2 (avec décimale point). Utilisé si le champ Options ne donne pas d'autre information.
 -   **Jingle** : Jingle à jouer avant une commande "Parle", permet d'éviter que le son soit coupé si vous enchainez une commande son et puis parle par exemple. Utilisé si le champ Options ne donne pas d'autre information.
--   **Système de TTS** : GoogleTTS est recommandé. Utilisé si le champ Options ne donne pas d'autre information.
+-   **Système de TTS** : Edge-TTS est recommandé (voix naturelles, et avec le plugin aTVremote la voix est jouée pendant qu'elle est générée). Utilisé si le champ Options ne donne pas d'autre information.
 
 **Onglet Commandes** :
 ----------------------
@@ -80,7 +80,7 @@ Champ *Options* - choix valides :
 -	**jingle=** *jingle=oui* ou *jingle=non* pour utiliser le jingle par défaut *notif* (ou forcer sans jingle si la valeur par défaut en défini un) ou *jingle=sncf* ou un des autres jingles (sensible à la case) qu'on trouve dans la liste des valeurs par défaut.
 -	**norestart** sans signe égal, permet de **ne pas** relancer la musique après avoir joué le son (si elle devait se relancer, donc : s'il y en avait une qui jouait avant, si c'est pas un groupe et si le HomePod est pas en multi-room).
 -	**vitesse=** multiplicateur de vitesse, valeur comprise entre 0.5 et 2 (avec décimales possibles et un POINT !) pour parler plus vite ou plus lentement.
--	**tts=** choisir entre *picotts* (pas compatible mini+ ou rPI1/2) ou *googletts* (Recommandé) ou *jeedom* (Expérimental) ou *osx* (via SSH) ou *voicerss* (Besoin d'une clé API) ou *ttswebserver* (si vous avez le plugin).
+-	**tts=** choisir entre *edgetts* (Recommandé) ou *googletts* ou *picotts* (pas compatible mini+ ou rPI1/2) ou *jeedom* (Expérimental) ou *osx* (via SSH) ou *voicerss* (Besoin d'une clé API) ou *ttswebserver* (si vous avez le plugin).
 - **cache=** permet avec une valeur *non* ou *no* de ne pas sauvegarder le texte dans le cache du plugin (utile si vous utilisez des variables dans le texte ou des conditionnelles ou des alternatives.)
 - **stream=** avec *tts=edgetts* et le plugin aTVremote (voir « Avec le plugin aTVremote »), la voix commence à être jouée pendant qu'elle est encore générée : l'annonce démarre bien plus vite, surtout pour un long texte. Activé par défaut ; *stream=non* ou *stream=no* pour le désactiver (la voix est alors générée en entier avant d'être jouée).
 -	**lang=** choisir parmi les langues suivantes : *fr_FR* ou *en_US* ou *en_GB* ou *de_DE* ou *es_ES* ou *it_IT*.
