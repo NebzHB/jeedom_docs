@@ -34,7 +34,9 @@ Webradios (HomePod) :
 Annonces homepTalk :
 - Avec le plugin **homepTalk**, ses annonces sur les HomePod passent par aTVremote, sans rien régler : plus rapides, et la musique, la radio, le son de l'Apple TV ou le film du Home Cinéma reprennent après, au même volume
 - Pendant une annonce : type de média **Annonce**, et l'icône de homepTalk en pochette
-- Paire stéréo et Home Cinéma : l'annonce sort d'un seul HomePod (celui qui mène la paire, un HomePod de l'avant du Home Cinéma)
+- Avec Edge-TTS, la voix de homepTalk est jouée pendant qu'elle est générée : l'annonce démarre en une à deux secondes, même pour un long texte
+- Paire stéréo et Home Cinéma : l'annonce sort d'un seul HomePod (celui qui mène la paire, ou celui de la paire qui joue une radio ; un HomePod de l'avant du Home Cinéma)
+- Annonce sur plusieurs HomePod : un HomePod lent à changer de volume ne retarde plus son annonce par rapport aux autres
 
 Multiroom :
 - **Paires stéréo** de HomePod : la paire apparaît comme une seule sortie ; ses deux HomePod restent cochés ensemble dans les panneaux **Sorties** (avant : la case se décochait), et retirer l'un retire la paire
