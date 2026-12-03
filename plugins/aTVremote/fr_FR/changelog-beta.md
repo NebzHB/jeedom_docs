@@ -29,6 +29,7 @@ Webradios (HomePod) :
 - Quand la radio s'arrête, la pochette d'avant revient (le logo restait jusqu'au morceau suivant)
 - Changer de radio pendant qu'une autre démarre ne provoque plus « Problème de communication avec le démon »
 - L'animation de lecture du widget reste affichée tant que la radio joue, même quand le HomePod ne donne pas son état
+- Le logo de la radio s'affiche dès que le HomePod la joue (avant : 5 secondes plus tard)
 
 Multiroom :
 - **Paires stéréo** de HomePod : la paire apparaît comme une seule sortie ; ses deux HomePod restent cochés ensemble dans les panneaux **Sorties** (avant : la case se décochait), et retirer l'un retire la paire
