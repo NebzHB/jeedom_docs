@@ -87,7 +87,7 @@ Champ *Options* - choix valides :
 - **voix=** si *tts=osx* alors choisir parmi les voix suivantes : *Thomas* ou *Aurelie* ou *Audrey* (si installées)  (testé sur Mojave)
 - **voix=** si *tts=ttswebserver* alors choisir parmi les voix listées dans l'interface (dépendant de ce que vous avez installé)
 - **voix=** si *tts=voicerss* alors vous pouvez aussi ajouter la voix choisie en option (sinon c\'est *Bette*) : *Bette* ou *Iva* ou *Zola* ou *Alex*
-- **voix=** si *tts=edgetts* alors vous pouvez aussi ajouter la voix choisie en option (sinon c\'est *Denise*): *fr-FR-DeniseNeural* ou *fr-FR-RemyMultilingualNeural* ou *pt-PT-RaquelNeural* etc, (n'importe quelle voix que vous trouvez dans le premier onglet, champ Voix Edge-TTS, sensible à la case)
+- **voix=** si *tts=edgetts* alors vous pouvez aussi ajouter la voix choisie en option : *fr-FR-YvetteNeural* ou *fr-BE-CharlineNeural* ou *fr-CA-AntoineNeural* etc, (n'importe quelle voix que vous trouvez dans le premier onglet, champ Voix Edge-TTS, sensible à la case)
 
 Champ *Message* : Ecrivez le texte qui doit être prononcé par votre HomePod.
 Vous pouvez utiliser ces quelques astuces :
