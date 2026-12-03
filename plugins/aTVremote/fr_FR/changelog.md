@@ -66,6 +66,7 @@ Images :
 
 Page Santé :
 - Tri et recherche par colonne
+- Modèle lisible avec la version du système (« HomePod mini 2 (26.1) », « Apple TV 4K (gen 3) (26.1) »)
 - ID de l'équipement au survol de son nom
 
 Page des équipements :
