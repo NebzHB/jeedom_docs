@@ -61,7 +61,7 @@ Pochettes :
 - Pochette affichée aussi quand elle arrive après le morceau (Spotify ou autre app envoyée depuis un téléphone en AirPlay)
 - Spotify envoyé depuis un téléphone : la pochette du morceau s'affiche (prise chez Spotify quand l'appareil ne la donne pas)
 - Lien **Ouvrir dans Spotify** dans les widgets pour un morceau de Spotify, à la place du lien Apple Music
-- Le lien **Ouvrir dans Apple Music** ouvre la boutique de votre pays (avant : toujours la boutique américaine)
+- Le lien **Ouvrir dans Apple Music** ouvre la boutique du pays choisi dans la configuration du plugin, France par défaut (avant : toujours la boutique américaine)
 - Publicités Spotify : image par défaut tout de suite (avant : une vingtaine de secondes d'attente)
 
 Images :
