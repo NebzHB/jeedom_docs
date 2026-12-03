@@ -66,6 +66,10 @@ Images :
 
 Page Santé :
 - Tri et recherche par colonne
+- ID de l'équipement au survol de son nom
+
+Page des équipements :
+- Bouton **Community** pour ouvrir une demande d'aide sur le forum
 
 ## 29-11-2026
 Nouveau démon en Python, désormais le seul démon du plugin (relancez les dépendances après la mise à jour) :
