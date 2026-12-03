@@ -24,6 +24,7 @@ Changelog
 * HomePod retrouvé dans aTVremote aussi par son adresse IP, quand son adresse MAC a changé (HomePod réinitialisé)
 * Groupes : un membre dont le HomePod n'existe plus (supprimé, ou recréé avec une autre adresse) est ignoré, et retiré quand on enregistre le groupe
 * cache=non : une même phrase relancée peu après n'est plus coupée après le jingle
+* Voix Edge-TTS : certaines voix n'étaient plus proposées dans la liste (dont fr-FR-VivienneMultilingualNeural) ; une voix choisie qui n'est plus dans la liste reste sélectionnée
 * Edge-TTS devient le système de TTS conseillé (page de l'équipement, aide de la commande Parle) ; option stream= ajoutée à l'aide de la commande Parle
 * Page Santé : modèle, version AirPlay, volume, langue, vitesse, jingle, système TTS et voix, membres des groupes au survol (une adresse qui ne correspond plus à aucun HomePod s'affiche en orange), passage par aTVremote (et pourquoi sinon), tri et recherche par colonne ; « Dernière annonce » au lieu de « Dernière communication », mise à jour aussi sur les HomePod d'un groupe
 
