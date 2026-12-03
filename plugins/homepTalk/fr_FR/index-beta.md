@@ -82,6 +82,7 @@ Champ *Options* - choix valides :
 -	**vitesse=** multiplicateur de vitesse, valeur comprise entre 0.5 et 2 (avec décimales possibles et un POINT !) pour parler plus vite ou plus lentement.
 -	**tts=** choisir entre *picotts* (pas compatible mini+ ou rPI1/2) ou *googletts* (Recommandé) ou *jeedom* (Expérimental) ou *osx* (via SSH) ou *voicerss* (Besoin d'une clé API) ou *ttswebserver* (si vous avez le plugin).
 - **cache=** permet avec une valeur *non* ou *no* de ne pas sauvegarder le texte dans le cache du plugin (utile si vous utilisez des variables dans le texte ou des conditionnelles ou des alternatives.)
+- **stream=** avec *tts=edgetts* et le plugin aTVremote (voir « Avec le plugin aTVremote »), la voix commence à être jouée pendant qu'elle est encore générée : l'annonce démarre bien plus vite, surtout pour un long texte. Activé par défaut ; *stream=non* ou *stream=no* pour le désactiver (la voix est alors générée en entier avant d'être jouée).
 -	**lang=** choisir parmi les langues suivantes : *fr_FR* ou *en_US* ou *en_GB* ou *de_DE* ou *es_ES* ou *it_IT*.
 - **voix=** si *tts=osx* alors choisir parmi les voix suivantes : *Thomas* ou *Aurelie* ou *Audrey* (si installées)  (testé sur Mojave)
 - **voix=** si *tts=ttswebserver* alors choisir parmi les voix listées dans l'interface (dépendant de ce que vous avez installé)
@@ -118,6 +119,7 @@ Avec le plugin aTVremote
 Si le plugin **aTVremote** est installé, actif et que son démon tourne, homepTalk lui passe automatiquement ses annonces (commande **Parle**, sons) sur les HomePod qui ont aussi un équipement dans aTVremote. Rien à régler.
 
 - **Beaucoup plus rapide** : l'annonce part 1 à 3 secondes après l'action (une dizaine de secondes sans aTVremote).
+- **Voix edge-tts** : la voix est jouée pendant qu'elle est générée, l'annonce démarre en une à deux secondes même pour un long texte (sans aTVremote, il faut attendre que toute la voix soit générée). Sans jingle, ce qui joue continue jusqu'à l'arrivée de la voix, pour ne pas laisser de blanc. Si le service de Microsoft envoie la voix moins vite qu'elle ne se parle, de courtes pauses sont faites entre deux mots. Option *stream=non* pour revenir à la voix générée en entier avant d'être jouée.
 - **Avant l'annonce**, la musique est mise en pause, ou la radio d'aTVremote arrêtée. **Après**, le volume revient et ce qui jouait reprend : musique, radio, son envoyé par une Apple TV, film du Home Cinéma. L'option **norestart** est respectée.
 - **Groupes** : l'annonce part en même temps sur tous les HomePod du groupe, et chacun retrouve ensuite son volume et ce qu'il jouait.
 - **Paire stéréo** : l'annonce sort du HomePod qui mène la paire, une seule fois même si les deux HomePod sont dans le groupe.
