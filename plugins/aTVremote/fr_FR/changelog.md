@@ -19,6 +19,7 @@ Webradios (HomePod) :
 - **Pause** arrête la radio, comme Stop (le HomePod n'a pas de bouton Stop)
 - Pendant une radio, **Suivant** / **Précédent** passent à la radio suivante / précédente de la liste
 - Un flux lancé avec `stream_file` (Commande Personnalisée) n'est plus coupé au bout de 10 secondes avec « pas de réponse de l'appareil » : il joue jusqu'à **Bouton Stop**, **Pause**, un autre flux ou un autre son sur l'appareil
+- Le logo de la radio s'affiche dès que le HomePod la joue (avant : 5 secondes plus tard)
 
 Multiroom :
 - **Paires stéréo** de HomePod : la paire apparaît comme une seule sortie ; ses deux HomePod restent cochés ensemble dans les panneaux **Sorties** (avant : la case se décochait), et retirer l'un retire la paire
