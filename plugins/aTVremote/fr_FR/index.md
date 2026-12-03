@@ -168,6 +168,18 @@ Les HomePod peuvent jouer une webradio, envoyée par le démon en AirPlay audio.
 
 Les logos sont téléchargés une fois par Jeedom et servis depuis Jeedom (pas d'appel à des sites tiers à chaque affichage). Une radio sans logo affiche une icône de radio.
 
+Annonces avec homepTalk
+=======================
+
+Avec le plugin **homepTalk**, ses annonces sur les HomePod (commande **Parle**, sons) passent automatiquement par aTVremote quand il est installé et que son démon tourne. Rien à régler.
+
+- **Plus rapides** : l'annonce part en 1 à 3 secondes après l'action.
+- Pendant l'annonce, le widget affiche **Annonce** comme type de média, le texte annoncé en titre et l'**icône de homepTalk** en pochette.
+- Après l'annonce, le volume revient et **ce qui jouait reprend** : musique, radio, son envoyé par une Apple TV, film du Home Cinéma. Un HomePod qui faisait partie d'un groupe multiroom y est remis.
+- **Paire stéréo** : l'annonce sort du HomePod qui mène la paire. **Home Cinéma** : elle sort d'un HomePod de l'avant, et son volume s'applique à tout le Home Cinéma le temps de l'annonce ; le film se met en pause puis reprend.
+- **Pause** ou **Bouton Stop** arrêtent l'annonce.
+- Annonce sur le seul HomePod qui mène un groupe multiroom pendant de la musique Apple Music : la musique peut reprendre sur une autre chanson.
+
 Aléatoire et répétition
 =======================
 
