@@ -21,6 +21,11 @@ Webradios (HomePod) :
 - Un flux lancé avec `stream_file` (Commande Personnalisée) n'est plus coupé au bout de 10 secondes avec « pas de réponse de l'appareil » : il joue jusqu'à **Bouton Stop**, **Pause**, un autre flux ou un autre son sur l'appareil
 - Le logo de la radio s'affiche dès que le HomePod la joue (avant : 5 secondes plus tard)
 
+Annonces homepTalk :
+- Avec le plugin **homepTalk**, ses annonces sur les HomePod passent par aTVremote, sans rien régler : plus rapides, et la musique, la radio, le son de l'Apple TV ou le film du Home Cinéma reprennent après, au même volume
+- Pendant une annonce : type de média **Annonce**, et l'icône de homepTalk en pochette
+- Paire stéréo et Home Cinéma : l'annonce sort d'un seul HomePod (celui qui mène la paire, un HomePod de l'avant du Home Cinéma)
+
 Multiroom :
 - **Paires stéréo** de HomePod : la paire apparaît comme une seule sortie ; ses deux HomePod restent cochés ensemble dans les panneaux **Sorties** (avant : la case se décochait), et retirer l'un retire la paire
 - Une enceinte qui ressort de la sortie juste après son ajout (fréquent avec une paire) est rajoutée une fois
