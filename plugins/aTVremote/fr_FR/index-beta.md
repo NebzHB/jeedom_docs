@@ -57,6 +57,8 @@ Personnalisation du widget
 
 **Mode de défilement des champs Titre, Artiste et Album** : *Alterné* (le texte va et vient) ou *Défilement* (le texte défile en boucle) quand il est trop long pour le widget. Fonctionne aussi sous Safari (iPhone, iPad, Mac).
 
+**Pays de la boutique Apple Music** : pays de la boutique ouverte par le lien Apple Music des widgets (France par défaut).
+
 Radios
 ------
 
