@@ -9,6 +9,25 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+04-12-2026
+----------
+* Avec le plugin aTVremote (installé, actif, démon démarré), les annonces sur les HomePod passent automatiquement par lui, sans rien régler :
+  * beaucoup plus rapides : l'annonce part 1 à 3 secondes après l'action (une dizaine de secondes avant)
+  * après l'annonce, le volume revient et ce qui jouait reprend : musique, radio, son d'une Apple TV, film du Home Cinéma (sauf option norestart)
+  * groupes : départ en même temps sur tous les HomePod, et chacun retrouve son volume et ce qu'il jouait (ce n'était pas le cas avant pour les groupes)
+  * paire stéréo : une seule annonce, sur le HomePod qui mène la paire (ou celui de la paire qui joue une radio d'aTVremote)
+  * Home Cinéma : une seule annonce, sur un HomePod de l'avant ; le film reprend après
+  * HomePod en multiroom ou qui reçoit le son d'une Apple TV : remis dans son groupe ou dans la sortie de l'Apple TV après l'annonce
+  * dans le widget aTVremote : « Annonce » comme type de média et l'icône de homepTalk en pochette
+  * voix edge-tts jouée pendant qu'elle est générée : l'annonce démarre en une à deux secondes, même pour un long texte (option stream=non pour le désactiver)
+* Sans aTVremote, avec une version d'aTVremote d'avant décembre 2026, ou pour un HomePod sans équipement aTVremote, rien ne change
+* HomePod retrouvé dans aTVremote aussi par son adresse IP, quand son adresse MAC a changé (HomePod réinitialisé)
+* Groupes : un membre dont le HomePod n'existe plus (supprimé, ou recréé avec une autre adresse) est ignoré, et retiré quand on enregistre le groupe
+* cache=non : une même phrase relancée peu après n'est plus coupée après le jingle
+* Voix Edge-TTS : une voix choisie que Microsoft ne propose plus dans sa liste reste sélectionnée dans l'équipement
+* Edge-TTS devient le système de TTS conseillé (page de l'équipement, aide de la commande Parle) ; option stream= ajoutée à l'aide de la commande Parle
+* Page Santé : modèle, version AirPlay, volume, langue, vitesse, jingle, système TTS et voix, membres des groupes au survol (une adresse qui ne correspond plus à aucun HomePod s'affiche en orange), passage par aTVremote (et pourquoi sinon), tri et recherche par colonne ; « Dernière annonce » au lieu de « Dernière communication », mise à jour aussi sur les HomePod d'un groupe
+
 11-11-2026
 ----------
 * Retrait du venv du backup pour gagner de la place
