@@ -80,7 +80,7 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec le widget du plu
 -   quand l'équipement a plusieurs phases : la part de chaque phase dans la puissance totale (barre en pourcentages, jaune si la phase soutire, vert si elle injecte), et le détail par phase (tension, courant, puissance)
 -   pour une Energy Socket, un bouton pour l'allumer et l'éteindre
 -   les réglages en boutons compacts :
-    -   **Verrouillée** (prise), **Cloud**, **API v1** : un bouton à deux états, vert quand le réglage est actif, un clic pour changer. Une prise verrouillée reste allumée : ni son bouton ni Jeedom ne peuvent l'éteindre, le bouton marche/arrêt du widget est alors inactif
+    -   **Verrouillée** (prise), **Cloud** : un bouton à deux états, vert quand le réglage est actif, un clic pour changer. Une prise verrouillée reste allumée : ni son bouton ni Jeedom ne peuvent l'éteindre, le bouton marche/arrêt du widget est alors inactif
     -   la luminosité de la led (ou de l'anneau d'une prise) : un curseur en %
     -   **Identifier** (fait clignoter la led) et **Redémarrer**
 -   les autres commandes action visibles (pilotage des batteries...) avec leur widget Jeedom habituel
@@ -92,7 +92,7 @@ Un réglage n'apparaît que si sa commande action est visible : rendez-la non vi
 
 La hauteur du widget suit son contenu. Pour garder la hauteur réglée à la main en mode édition du dashboard, cochez **Hauteur du widget : Fixe (celle du mode édition)** dans la configuration de l'équipement.
 
-Les actions qui demandent une confirmation (Verrouiller et Déverrouiller la prise, activer ou désactiver le Cloud, Redémarrer et API v1 désactiver, ou tout bouton d'action où vous avez coché « Confirmer l'action ») posent une question propre à chaque commande avant d'être envoyées : dans une fenêtre sur le dashboard, et dans un bandeau du widget en mobile (avec **Annuler** et **Confirmer**). Pour un curseur, une liste ou un message, c'est la question habituelle de Jeedom.
+Les actions qui demandent une confirmation (Verrouiller et Déverrouiller la prise, activer ou désactiver le Cloud, Redémarrer, ou tout bouton d'action où vous avez coché « Confirmer l'action ») posent une question propre à chaque commande avant d'être envoyées : dans une fenêtre sur le dashboard, et dans un bandeau du widget en mobile (avec **Annuler** et **Confirmer**). Pour un curseur, une liste ou un message, c'est la question habituelle de Jeedom.
 
 **Réglages de l'équipement, Identifier et Redémarrer**
 -----------------------
