@@ -9,6 +9,16 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+05-12-2026 - beta
+-----------------
+* Nouveau widget pour les HomePod et les groupes (Dashboard et mobile, thèmes clair et sombre) :
+  * options de la voix (système TTS, voix, langue, vitesse, reprendre la musique, lecture immédiate, cache) pré-remplies avec l'équipement, changées pour l'annonce seulement
+  * Parle / Annoncer partout, Stop, et un volume commun à la voix et aux sons
+  * sons joués après confirmation, pré-écoute dans le navigateur, choix du jingle de l'annonce
+  * groupe : liste des enceintes au survol, avec leur passage par aTVremote
+  * avec le système Jeedom, # en début de message propose les sons du plugin Sons (par leur ID)
+  * hauteur qui suit le contenu (option « Hauteur du widget : Fixe » sur l'équipement)
+
 03-12-2026 - beta
 -----------------
 * Avec le plugin aTVremote (installé, actif, démon démarré), les annonces sur les HomePod passent automatiquement par lui, sans rien régler :
