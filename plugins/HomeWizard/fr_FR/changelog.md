@@ -6,7 +6,7 @@ description: Changelog du plugin HomeWizard Energy
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
-# Beta
+# 04-12-2026
 - Widget : tension, courant, fréquence et facteur de puissance en haut à droite, à côté de la mesure principale (selon ce que donne l'équipement)
 - Widget P1 : moyenne du quart d'heure en cours et pic du mois avec sa date (tarif capacitaire belge)
 - Widget : réglages en boutons compacts (verrouillage de la prise et cloud à deux états, luminosité de la led ou de l'anneau en %, Identifier, Redémarrer)
