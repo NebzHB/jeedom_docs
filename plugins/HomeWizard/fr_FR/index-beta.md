@@ -73,7 +73,8 @@ La valeur est affichée en temps réel et est modifiée en temps réel.
 Chaque équipement s'affiche sur le dashboard et en mobile avec le widget du plugin :
 
 -   la mesure principale en grand : la puissance (en vert avec la mention **Injection** quand un compteur renvoie vers le réseau), ou le débit pour le compteur d'eau
--   sous la mesure principale, les grandeurs électriques sur une ligne : tension et courant en monophasé, fréquence et facteur de puissance (cos φ) quand l'équipement les donne
+-   en haut à droite, à côté de la mesure : tension et courant en monophasé, fréquence et facteur de puissance (cos φ) quand l'équipement les donne
+-   en fond sous la mesure, le graphique des 10 dernières minutes : jaune au-dessus de zéro (soutirage, charge d'une batterie), vert en dessous (injection, décharge), bleu pour le débit d'eau, avec le minimum, la moyenne et le maximum. Si la commande est historisée, il est rempli dès l'ouverture avec l'historique ; un clic l'ouvre. Il se masque dans la configuration de l'équipement (**Masquer le graphique des 10 dernières minutes**)
 -   les totaux : import, export, gaz, eau, tarif en cours, et pour une Plug-In Battery sa charge et ses cycles
 -   pour un P1 en Belgique (tarif capacitaire) : la moyenne du quart d'heure en cours et le pic du mois avec sa date
 -   le détail par phase (tension, courant, puissance) quand l'équipement a plusieurs phases
