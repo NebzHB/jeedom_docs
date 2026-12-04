@@ -7,10 +7,11 @@ description: Changelog du plugin HomeWizard Energy
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
 # Beta
-- Widget : tension, courant, fréquence et facteur de puissance sur une ligne sous la mesure principale (selon ce que donne l'équipement)
+- Widget : tension, courant, fréquence et facteur de puissance en haut à droite, à côté de la mesure principale (selon ce que donne l'équipement)
 - Widget P1 : moyenne du quart d'heure en cours et pic du mois avec sa date (tarif capacitaire belge)
 - Widget : réglages en boutons compacts (verrouillage de la prise, cloud, API v1 à deux états, luminosité de la led ou de l'anneau en %, Identifier, Redémarrer)
 - Widget : verrouiller ou déverrouiller la prise, activer ou désactiver le cloud et redémarrer demandent toujours confirmation
+- Widget : graphique des 10 dernières minutes en fond sous la mesure principale (jaune soutirage, vert injection, bleu pour l'eau), avec option pour le masquer
 
 # 29-11-2026
 - Debian 12 minimum : le plugin ne s'active plus sur Debian 11 (Bullseye) ou plus ancienne
