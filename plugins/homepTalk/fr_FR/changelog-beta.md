@@ -16,7 +16,7 @@ Changelog
   * Parle / Annoncer partout, Stop, et un volume commun à la voix et aux sons
   * sons joués après confirmation, pré-écoute dans le navigateur, choix du jingle de l'annonce
   * groupe : liste des enceintes au survol, avec leur passage par aTVremote
-  * avec le système Jeedom, # en début de message propose les sons du plugin Sons
+  * avec le système Jeedom, # en début de message propose les sons du plugin Sons (par leur ID)
   * hauteur qui suit le contenu (option « Hauteur du widget : Fixe » sur l'équipement)
 
 03-12-2026 - beta
