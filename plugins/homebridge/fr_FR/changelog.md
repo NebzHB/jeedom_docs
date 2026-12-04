@@ -9,6 +9,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+04-12-2026
+----------
+- Mise à jour de Homebridge (2.5.1) : corrections de stabilité.
+- Mise à jour du paquet Homebridge (2.0.28) : NodeJS 26.14 (utilisé uniquement par Homebridge) et interface Homebridge (Config-UI-X 5.30.2). Le paquet ne supprime plus la liste des plugins Homebridge si son fichier est abîmé (coupure de courant pendant une mise à jour par exemple).
+
 17-11-2026 (Juste les dépendances)
 -------
 - **Portails / Garages avec bouton toggle** : plus d'impulsion quand l'ouvrant est déjà dans l'état demandé. Par exemple, « Dis Siri, ferme tous les portails » n'ouvre plus un portail déjà fermé.
