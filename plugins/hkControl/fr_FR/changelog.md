@@ -9,17 +9,21 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
-29-11-2026 (beta)
+04-12-2026
 --------
 **Noms des commandes traduits**
 * Les nouvelles commandes sont nommées dans la langue de Jeedom (français, anglais, allemand, espagnol, italien, portugais) : *État (Info)*, *État (Allumé)*, *État (Éteint)* au lieu de *On (Info)*, *On (Allumé)*, *On (Eteint)*, *Couleur* au lieu de *Color*, *(Info relue)* au lieu de *(Manual Info)*…
 * Quand plusieurs services d'un même équipement ont la même commande (multiprise, lampe à plusieurs zones…), le nom du service est ajouté pour les distinguer.
+* Les valeurs possibles et les choix des listes déroulantes sont aussi traduits (*En fermeture*, *En ouverture*, *Arrêté*…), pour toutes les commandes.
 * Les commandes existantes gardent leur nom. Le bouton **Convertir les noms**, affiché sur la page du plugin s'il reste des commandes à l'ancien nom, les renomme en une fois. Seules les commandes dont vous n'avez pas changé le nom sont proposées. Les scénarios, virtuels et designs suivent ; pensez aux interactions et aux appels externes qui utiliseraient le nom.
 
 **Corrections**
 * Couleurs : conversion entre la couleur Jeedom et la teinte/saturation HomeKit corrigée.
 * Un nom trop long venu de l'équipement est coupé proprement à la longueur maximale de Jeedom.
 * Un équipement découvert qui porte le nom d'un équipement existant à la casse ou aux accents près (« Clim veranda » / « Clim Véranda ») est créé avec un suffixe, au lieu d'échouer avec une erreur « Duplicate entry ».
+
+**Interne**
+* Le code qui crée les commandes est maintenant commun avec le plugin Homebridge Inversé (reverseHomebridge) : les corrections profitent aux deux plugins.
 
 10-11-2026 
 --------
