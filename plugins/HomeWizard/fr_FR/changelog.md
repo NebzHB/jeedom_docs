@@ -14,6 +14,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Widget : graphique des 10 dernières minutes en fond sous la mesure principale (jaune soutirage, vert injection, bleu pour l'eau), avec option pour le masquer
 - Widget : la hauteur suit le contenu (option pour garder une hauteur fixe)
 - Widget triphasé : part de chaque phase dans la puissance totale, en pourcentages (jaune soutirage, vert injection)
+- Démon : un équipement qui n'a pas répondu à la recherche du démarrage (prise en veille sur le wifi) est retrouvé quelques secondes plus tard, puis la recherche est refaite toutes les 5 minutes
 
 # 29-11-2026
 - Debian 12 minimum : le plugin ne s'active plus sur Debian 11 (Bullseye) ou plus ancienne
