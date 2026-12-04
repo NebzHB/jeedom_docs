@@ -62,7 +62,7 @@ commandes.
 -   **Langue** : La langue a utiliser si le champ Options ne donne pas d'autre information.
 -   **Multiplicateur de vitesse** : Valeur pour accélérer ou ralentir le flux de la voix, valeur de 0.5 à 2 (avec décimale point). Utilisé si le champ Options ne donne pas d'autre information.
 -   **Jingle** : Jingle à jouer avant une commande "Parle", permet d'éviter que le son soit coupé si vous enchainez une commande son et puis parle par exemple. Utilisé si le champ Options ne donne pas d'autre information.
--   **Système de TTS** : GoogleTTS est recommandé. Utilisé si le champ Options ne donne pas d'autre information.
+-   **Système de TTS** : Edge-TTS est recommandé (voix naturelles, et avec le plugin aTVremote la voix est jouée pendant qu'elle est générée). Utilisé si le champ Options ne donne pas d'autre information.
 
 **Onglet Commandes** :
 ----------------------
@@ -80,13 +80,14 @@ Champ *Options* - choix valides :
 -	**jingle=** *jingle=oui* ou *jingle=non* pour utiliser le jingle par défaut *notif* (ou forcer sans jingle si la valeur par défaut en défini un) ou *jingle=sncf* ou un des autres jingles (sensible à la case) qu'on trouve dans la liste des valeurs par défaut.
 -	**norestart** sans signe égal, permet de **ne pas** relancer la musique après avoir joué le son (si elle devait se relancer, donc : s'il y en avait une qui jouait avant, si c'est pas un groupe et si le HomePod est pas en multi-room).
 -	**vitesse=** multiplicateur de vitesse, valeur comprise entre 0.5 et 2 (avec décimales possibles et un POINT !) pour parler plus vite ou plus lentement.
--	**tts=** choisir entre *picotts* (pas compatible mini+ ou rPI1/2) ou *googletts* (Recommandé) ou *jeedom* (Expérimental) ou *osx* (via SSH) ou *voicerss* (Besoin d'une clé API) ou *ttswebserver* (si vous avez le plugin).
+-	**tts=** choisir entre *edgetts* (Recommandé) ou *googletts* ou *picotts* (pas compatible mini+ ou rPI1/2) ou *jeedom* (Expérimental) ou *osx* (via SSH) ou *voicerss* (Besoin d'une clé API) ou *ttswebserver* (si vous avez le plugin).
 - **cache=** permet avec une valeur *non* ou *no* de ne pas sauvegarder le texte dans le cache du plugin (utile si vous utilisez des variables dans le texte ou des conditionnelles ou des alternatives.)
+- **stream=** avec *tts=edgetts* et le plugin aTVremote (voir « Avec le plugin aTVremote »), la voix commence à être jouée pendant qu'elle est encore générée : l'annonce démarre bien plus vite, surtout pour un long texte. Activé par défaut ; *stream=non* ou *stream=no* pour le désactiver (la voix est alors générée en entier avant d'être jouée).
 -	**lang=** choisir parmi les langues suivantes : *fr_FR* ou *en_US* ou *en_GB* ou *de_DE* ou *es_ES* ou *it_IT*.
 - **voix=** si *tts=osx* alors choisir parmi les voix suivantes : *Thomas* ou *Aurelie* ou *Audrey* (si installées)  (testé sur Mojave)
 - **voix=** si *tts=ttswebserver* alors choisir parmi les voix listées dans l'interface (dépendant de ce que vous avez installé)
 - **voix=** si *tts=voicerss* alors vous pouvez aussi ajouter la voix choisie en option (sinon c\'est *Bette*) : *Bette* ou *Iva* ou *Zola* ou *Alex*
-- **voix=** si *tts=edgetts* alors vous pouvez aussi ajouter la voix choisie en option (sinon c\'est *Denise*): *fr-FR-DeniseNeural* ou *fr-FR-RemyMultilingualNeural* ou *pt-PT-RaquelNeural* etc, (n'importe quelle voix que vous trouvez dans le premier onglet, champ Voix Edge-TTS, sensible à la case)
+- **voix=** si *tts=edgetts* alors vous pouvez aussi ajouter la voix choisie en option : *fr-FR-YvetteNeural* ou *fr-BE-CharlineNeural* ou *fr-CA-AntoineNeural* etc, (n'importe quelle voix que vous trouvez dans le premier onglet, champ Voix Edge-TTS, sensible à la case)
 
 Champ *Message* : Ecrivez le texte qui doit être prononcé par votre HomePod.
 Vous pouvez utiliser ces quelques astuces :
@@ -112,11 +113,30 @@ Il existe des commandes **Son ---**. Permet de jouer les sons ajoutés au plugin
 
 Il existe une commande **Stop**. Elle joue en fait un son silencieux vide au volume par défaut de l'équipement.
 
+Avec le plugin aTVremote
+========================
+
+Si le plugin **aTVremote** est installé, actif et que son démon tourne, homepTalk lui passe automatiquement ses annonces (commande **Parle**, sons) sur les HomePod qui ont aussi un équipement dans aTVremote. Rien à régler.
+
+- **Beaucoup plus rapide** : l'annonce part 1 à 3 secondes après l'action (une dizaine de secondes sans aTVremote).
+- **Voix edge-tts** : la voix est jouée pendant qu'elle est générée, l'annonce démarre en une à deux secondes même pour un long texte (sans aTVremote, il faut attendre que toute la voix soit générée). Sans jingle, ce qui joue continue jusqu'à l'arrivée de la voix, pour ne pas laisser de blanc. Si le service de Microsoft envoie la voix moins vite qu'elle ne se parle, de courtes pauses sont faites entre deux mots. Option *stream=non* pour revenir à la voix générée en entier avant d'être jouée.
+- **Avant l'annonce**, la musique s'arrête, ou la radio d'aTVremote. **Après**, le volume revient et ce qui jouait reprend : musique, radio, son envoyé par une Apple TV, film du Home Cinéma. L'option **norestart** est respectée.
+- **Groupes** : l'annonce part en même temps sur tous les HomePod du groupe, et chacun retrouve ensuite son volume et ce qu'il jouait.
+- **Paire stéréo** : l'annonce sort du HomePod qui mène la paire (ou de celui de la paire qui joue une radio d'aTVremote), une seule fois même si les deux HomePod sont dans le groupe.
+- **Home Cinéma** d'une Apple TV : l'annonce sort d'un HomePod de l'avant, une seule fois. Son volume s'applique à tout le Home Cinéma le temps de l'annonce ; le film se met en pause puis reprend.
+- **HomePod en multiroom** ou qui reçoit le son d'une Apple TV : il est remis dans son groupe ou dans la sortie de l'Apple TV après l'annonce, et le son reprend (quelques secondes pour une Apple TV).
+- Dans le widget aTVremote du HomePod : **Annonce** comme type de média et l'icône de homepTalk en pochette pendant l'annonce.
+- Le HomePod est retrouvé dans aTVremote par son adresse MAC, ou par son adresse IP si elle a changé (HomePod réinitialisé).
+
+Il faut une version d'aTVremote de décembre 2026 ou plus récente. Sans aTVremote (pas installé, désactivé ou démon arrêté), avec une version plus ancienne, ou pour un HomePod sans équipement aTVremote, homepTalk fonctionne comme avant, sans attente supplémentaire.
+
+Limite : une annonce sur le seul HomePod qui mène un groupe multiroom pendant de la musique Apple Music peut faire reprendre la musique sur une autre chanson.
+
 **FAQ** :
 ---------
 
 1. Quand je fait parler mon HomePod avec le plug-in, ça coupe la musique
->Oui normal, le plug-in utilise AirPlay 2 pour envoyer la voix sur votre HomePod. Ensuite si vous jouiez une source interne au HomePod (Apple Music), le son est rejoué (sauf pour les groupes, ou les HomePods configurés en Multi-Room au moment du son), si c'était un flux AirPlay venant d'un iPhone ou d'une AppleTV, il n'est malheureusement plus disponible après avoir joué votre son, et donc n'est pas rejoué...
+>Oui normal, le plug-in utilise AirPlay 2 pour envoyer la voix sur votre HomePod. Ensuite si vous jouiez une source interne au HomePod (Apple Music), le son est rejoué (sauf pour les groupes, ou les HomePods configurés en Multi-Room au moment du son), si c'était un flux AirPlay venant d'un iPhone ou d'une AppleTV, il n'est malheureusement plus disponible après avoir joué votre son, et donc n'est pas rejoué... Avec le plugin aTVremote, la musique, la radio, le son d'une Apple TV ou le film du Home Cinéma reprennent aussi pour les groupes et le multiroom (voir « Avec le plugin aTVremote »).
 2. Quand je fais parler mon HomePod avec le plug-in, ça change le volume actuel de mon HomePod
 >Oui normal, vous avez défini un volume par défaut dans le plug-in, mais le plugin remet le volume précédent après la lecture. (Nouveauté AirPlay 2)
 3. Je voudrais jouer de la voix sur un autre périphérique AirPlay, c'est possible ?

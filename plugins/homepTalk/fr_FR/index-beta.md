@@ -120,15 +120,15 @@ Si le plugin **aTVremote** est installé, actif et que son démon tourne, homepT
 
 - **Beaucoup plus rapide** : l'annonce part 1 à 3 secondes après l'action (une dizaine de secondes sans aTVremote).
 - **Voix edge-tts** : la voix est jouée pendant qu'elle est générée, l'annonce démarre en une à deux secondes même pour un long texte (sans aTVremote, il faut attendre que toute la voix soit générée). Sans jingle, ce qui joue continue jusqu'à l'arrivée de la voix, pour ne pas laisser de blanc. Si le service de Microsoft envoie la voix moins vite qu'elle ne se parle, de courtes pauses sont faites entre deux mots. Option *stream=non* pour revenir à la voix générée en entier avant d'être jouée.
-- **Avant l'annonce**, la musique est mise en pause, ou la radio d'aTVremote arrêtée. **Après**, le volume revient et ce qui jouait reprend : musique, radio, son envoyé par une Apple TV, film du Home Cinéma. L'option **norestart** est respectée.
+- **Avant l'annonce**, la musique s'arrête, ou la radio d'aTVremote. **Après**, le volume revient et ce qui jouait reprend : musique, radio, son envoyé par une Apple TV, film du Home Cinéma. L'option **norestart** est respectée.
 - **Groupes** : l'annonce part en même temps sur tous les HomePod du groupe, et chacun retrouve ensuite son volume et ce qu'il jouait.
-- **Paire stéréo** : l'annonce sort du HomePod qui mène la paire, une seule fois même si les deux HomePod sont dans le groupe.
+- **Paire stéréo** : l'annonce sort du HomePod qui mène la paire (ou de celui de la paire qui joue une radio d'aTVremote), une seule fois même si les deux HomePod sont dans le groupe.
 - **Home Cinéma** d'une Apple TV : l'annonce sort d'un HomePod de l'avant, une seule fois. Son volume s'applique à tout le Home Cinéma le temps de l'annonce ; le film se met en pause puis reprend.
 - **HomePod en multiroom** ou qui reçoit le son d'une Apple TV : il est remis dans son groupe ou dans la sortie de l'Apple TV après l'annonce, et le son reprend (quelques secondes pour une Apple TV).
 - Dans le widget aTVremote du HomePod : **Annonce** comme type de média et l'icône de homepTalk en pochette pendant l'annonce.
 - Le HomePod est retrouvé dans aTVremote par son adresse MAC, ou par son adresse IP si elle a changé (HomePod réinitialisé).
 
-Sans aTVremote (pas installé, désactivé ou démon arrêté), ou pour un HomePod sans équipement aTVremote, homepTalk fonctionne comme avant, sans attente supplémentaire.
+Il faut une version d'aTVremote de décembre 2026 ou plus récente. Sans aTVremote (pas installé, désactivé ou démon arrêté), avec une version plus ancienne, ou pour un HomePod sans équipement aTVremote, homepTalk fonctionne comme avant, sans attente supplémentaire.
 
 Limite : une annonce sur le seul HomePod qui mène un groupe multiroom pendant de la musique Apple Music peut faire reprendre la musique sur une autre chanson.
 
