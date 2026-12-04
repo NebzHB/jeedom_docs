@@ -73,7 +73,9 @@ La valeur est affichée en temps réel et est modifiée en temps réel.
 Chaque équipement s'affiche sur le dashboard et en mobile avec le widget du plugin :
 
 -   la mesure principale en grand : la puissance (en vert avec la mention **Injection** quand un compteur renvoie vers le réseau), ou le débit pour le compteur d'eau
+-   sous la mesure principale, les grandeurs électriques sur une ligne : tension et courant en monophasé, fréquence et facteur de puissance (cos φ) quand l'équipement les donne
 -   les totaux : import, export, gaz, eau, tarif en cours, et pour une Plug-In Battery sa charge et ses cycles
+-   pour un P1 en Belgique (tarif capacitaire) : la moyenne du quart d'heure en cours et le pic du mois avec sa date
 -   le détail par phase (tension, courant, puissance) quand l'équipement a plusieurs phases
 -   pour une Energy Socket, un bouton pour l'allumer et l'éteindre
 -   les commandes action visibles (réglages, Identifier, pilotage des batteries...) avec leur widget Jeedom habituel

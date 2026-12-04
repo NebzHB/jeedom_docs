@@ -6,6 +6,10 @@ description: Changelog du plugin HomeWizard Energy
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
+# Beta
+- Widget : tension, courant, fréquence et facteur de puissance sur une ligne sous la mesure principale (selon ce que donne l'équipement)
+- Widget P1 : moyenne du quart d'heure en cours et pic du mois avec sa date (tarif capacitaire belge)
+
 # 29-11-2026
 - Debian 12 minimum : le plugin ne s'active plus sur Debian 11 (Bullseye) ou plus ancienne
 - Widget : les actions à confirmer posent une question propre à chaque commande (par exemple "Redémarrer l'équipement ? Il sera indisponible quelques secondes."), dans une fenêtre sur le dashboard et dans un bandeau du widget en mobile
