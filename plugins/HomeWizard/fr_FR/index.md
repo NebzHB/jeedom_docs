@@ -73,15 +73,26 @@ La valeur est affichée en temps réel et est modifiée en temps réel.
 Chaque équipement s'affiche sur le dashboard et en mobile avec le widget du plugin :
 
 -   la mesure principale en grand : la puissance (en vert avec la mention **Injection** quand un compteur renvoie vers le réseau), ou le débit pour le compteur d'eau
+-   en haut à droite, à côté de la mesure : tension et courant en monophasé, fréquence et facteur de puissance (cos φ) quand l'équipement les donne
+-   en fond sous la mesure, le graphique des 10 dernières minutes : jaune au-dessus de zéro (soutirage, charge d'une batterie), vert en dessous (injection, décharge), bleu pour le débit d'eau, avec le minimum, la moyenne et le maximum. Si la commande est historisée, il est rempli dès l'ouverture avec l'historique ; un clic l'ouvre. Il se masque dans la configuration de l'équipement (**Masquer le graphique des 10 dernières minutes**)
 -   les totaux : import, export, gaz, eau, tarif en cours, et pour une Plug-In Battery sa charge et ses cycles
--   le détail par phase (tension, courant, puissance) quand l'équipement a plusieurs phases
+-   pour un P1 en Belgique (tarif capacitaire) : la moyenne du quart d'heure en cours et le pic du mois avec sa date
+-   quand l'équipement a plusieurs phases : la part de chaque phase dans la puissance totale (barre en pourcentages, jaune si la phase soutire, vert si elle injecte), et le détail par phase (tension, courant, puissance)
 -   pour une Energy Socket, un bouton pour l'allumer et l'éteindre
--   les commandes action visibles (réglages, Identifier, pilotage des batteries...) avec leur widget Jeedom habituel
+-   les réglages en boutons compacts :
+    -   **Verrouillée** (prise), **Cloud** : un bouton à deux états, vert quand le réglage est actif, un clic pour changer. Une prise verrouillée reste allumée : ni son bouton ni Jeedom ne peuvent l'éteindre, le bouton marche/arrêt du widget est alors inactif
+    -   la luminosité de la led (ou de l'anneau d'une prise) : un curseur en %
+    -   **Identifier** (fait clignoter la led) et **Redémarrer**
+-   les autres commandes action visibles (pilotage des batteries...) avec leur widget Jeedom habituel
 -   en bas : en ligne ou hors ligne, la qualité du wifi et l'API utilisée
 
 Les valeurs se mettent à jour en direct, et un clic sur une valeur historisée ouvre son historique. Toutes les autres commandes info visibles se consultent dans un petit popup, par l'icône liste <i class="fas fa-list-ul"></i> (**Autres valeurs**) en bas du widget (rendez une commande non visible pour l'en retirer).
 
-Les actions qui demandent une confirmation (Cloud désactiver, API v1 désactiver, Redémarrer, ou tout bouton d'action où vous avez coché « Confirmer l'action ») posent une question propre à chaque commande avant d'être envoyées : dans une fenêtre sur le dashboard, et dans un bandeau du widget en mobile (avec **Annuler** et **Confirmer**). Pour un curseur, une liste ou un message, c'est la question habituelle de Jeedom.
+Un réglage n'apparaît que si sa commande action est visible : rendez-la non visible pour le retirer du widget.
+
+La hauteur du widget suit son contenu. Pour garder la hauteur réglée à la main en mode édition du dashboard, cochez **Hauteur du widget : Fixe (celle du mode édition)** dans la configuration de l'équipement.
+
+Les actions qui demandent une confirmation (Verrouiller et Déverrouiller la prise, activer ou désactiver le Cloud, Redémarrer, ou tout bouton d'action où vous avez coché « Confirmer l'action ») posent une question propre à chaque commande avant d'être envoyées : dans une fenêtre sur le dashboard, et dans un bandeau du widget en mobile (avec **Annuler** et **Confirmer**). Pour un curseur, une liste ou un message, c'est la question habituelle de Jeedom.
 
 **Réglages de l'équipement, Identifier et Redémarrer**
 -----------------------
