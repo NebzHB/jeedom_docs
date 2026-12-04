@@ -8,15 +8,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
-## En Beta
+## 04-12-2026
 
-* **Noms en double** : deux équipements dont les noms ne diffèrent que par les accents ou les majuscules (« Clim veranda » et « Clim Véranda ») sont maintenant vus comme un doublon, comme le fait la base de Jeedom. Le scan ne s'arrête plus sur une erreur « Duplicate entry ».
-* **Sécurité** : le démon refuse maintenant toute demande qui ne vient pas de Jeedom (clé API du plugin demandée à chaque fois). Avant, un autre appareil du réseau local qui trouvait son port pouvait piloter le réseau UniFi par le démon. Merci à mortyre de l'avoir signalé ! Si vous régénérez la clé API du plugin dans Jeedom, redémarrez le démon (un message le rappelle dans le log).
-* **IP fixe des Clients** : l'adresse réservée dans UniFi est reprise à chaque scan et affichée sur la page de l'équipement, dans son widget et dans la fenêtre Santé.
-* **Clients ignorés** : le bouton de la configuration ouvre maintenant la liste des clients ignorés (MAC, nom, IP en indiquant si elle est fixe, dernière connexion, quand le contrôleur les connaît encore). Vous pouvez ne plus en ignorer un, plusieurs ou tous, au lieu de tout réinitialiser.
-* **Présence des Clients plus fiable** : à chaque relevé régulier, le plugin vérifie la liste des clients connectés au contrôleur et corrige la présence si un évènement de connexion ou de déconnexion a été perdu (démon arrêté, connexion au contrôleur coupée...).
-* **Téléphones** : une nouvelle question dans la FAQ explique comment éviter que la présence d'un téléphone ne fonctionne plus à cause de son adresse Wi-Fi privée.
-* **Widgets** : chaque équipement a maintenant son widget sur le dashboard et en mobile, différent selon son type (site, client, WLAN, point d'accès, switch, passerelle), avec les valeurs mises à jour en direct. Voir la [documentation beta](index-beta#widgets-en-beta).
+**Nécessite Debian 12 (Bookworm) minimum** et Jeedom 4.6 minimum.
+
+* **Widgets** : chaque équipement a maintenant son widget sur le dashboard et en mobile, différent selon son type (site, client, WLAN, point d'accès, switch, passerelle), avec les valeurs mises à jour en direct. Voir la [documentation](index#widgets).
   * Switchs et passerelles : une case par port (connecté, libre, désactivé, PoE), un clic sur un port affiche son détail et ses actions (PoE, PowerCycle).
   * Les commandes visibles qui ne sont pas dans le widget se consultent par l'icône liste en bas à droite du widget (**Autres valeurs**).
   * Une confirmation est demandée avant de redémarrer, mettre à jour, couper le PoE, faire un PowerCycle, désactiver un WLAN, bloquer ou reconnecter un client. En mobile, elle s'affiche dans une petite carte sous le bouton (Annuler / Confirmer), car la fenêtre de confirmation de Jeedom n'y apparaissait pas.
@@ -24,7 +20,14 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
   * La hauteur du widget suit son contenu (option **Hauteur du widget : Fixe** sur l'équipement pour garder celle du mode édition). La largeur réglée pour l'ancien affichage est conservée : redimensionnez une fois si besoin.
 * **Confirmation des actions** : les actions qui coupent quelque chose (redémarrer, mettre à jour, couper le PoE, PowerCycle, désactiver un WLAN, bloquer ou reconnecter un client) ont maintenant la case **Confirmer l'action** de Jeedom cochée, y compris sur les équipements existants (une seule fois, à la mise à jour du plugin). La confirmation est donc aussi demandée avec l'affichage standard de Jeedom. Vous pouvez décocher ou cocher cette case commande par commande : le widget suit ce réglage, avec sa question propre à chaque action.
 * **Image des clients** : chaque client prend l'icône qu'il a dans le contrôleur : image personnalisée envoyée dans UniFi, icône choisie dans UniFi, ou à défaut celle détectée par UniFi. Elle est reprise lors d'un scan, y compris celui de chaque nuit : après avoir changé une icône dans UniFi, relancez un scan des Clients. Accès internet nécessaire, sinon l'image générique est gardée.
+* **IP fixe des Clients** : l'adresse réservée dans UniFi est reprise à chaque scan et affichée sur la page de l'équipement, dans son widget et dans la fenêtre Santé.
+* **Présence des Clients plus fiable** : à chaque relevé régulier, le plugin vérifie la liste des clients connectés au contrôleur et corrige la présence si un évènement de connexion ou de déconnexion a été perdu (démon arrêté, connexion au contrôleur coupée...).
+* **Téléphones** : une nouvelle question dans la FAQ explique comment éviter que la présence d'un téléphone ne fonctionne plus à cause de son adresse Wi-Fi privée.
+* **Clients ignorés** : le bouton de la configuration ouvre maintenant la liste des clients ignorés (MAC, nom, IP en indiquant si elle est fixe, dernière connexion, quand le contrôleur les connaît encore). Vous pouvez ne plus en ignorer un, plusieurs ou tous, au lieu de tout réinitialiser.
 * **Site renommable** : le nom du site n'est repris du contrôleur qu'à sa création. Vous pouvez ensuite le renommer dans Jeedom, un scan ne l'écrase plus (utile quand il s'appelle « Default » et qu'un site seul ne se renomme pas dans UniFi).
+* **Sécurité** : le démon refuse maintenant toute demande qui ne vient pas de Jeedom (clé API du plugin demandée à chaque fois). Avant, un autre appareil du réseau local qui trouvait son port pouvait piloter le réseau UniFi par le démon. Merci à mortyre de l'avoir signalé ! Si vous régénérez la clé API du plugin dans Jeedom, redémarrez le démon (un message le rappelle dans le log).
+* **Noms en double** : deux équipements dont les noms ne diffèrent que par les accents ou les majuscules (« Clim veranda » et « Clim Véranda ») sont maintenant vus comme un doublon, comme le fait la base de Jeedom. Le scan ne s'arrête plus sur une erreur « Duplicate entry ».
+* **Divers** : mise à jour de la librairie axios du démon.
 
 ## 10-11-2026
 

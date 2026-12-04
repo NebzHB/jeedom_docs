@@ -22,8 +22,8 @@ Après installation du plugin, il vous suffit de l’activer. Il faut ensuite re
 -   **Bouton Rechercher les équipements Unifi** : Permet de scanner les équipements sur le controleur
 
 -   **Pièce par défaut pour les Clients** : Lors du scan, les nouveaux clients wifi/cablés peuvent être ajoutés par défaut à une pièce.
--   **Bouton Ne plus ignorer les clients supprimés** : Permet de montrer à nouveau les clients que vous auriez supprimés et ignorés dans la liste des équipements.
--   **Relevé Site et WLAN (secondes)** : Fréquence en secondes à laquelle le relevé des informations du Site et des WLANs doivent être fait.  Les autres mises à jour sont envoyées par le controleur en temps réel, malheureusement pas les informations du site et des wlans. Le plugin doit donc les consulter régulièrement.  Si les informations sont modifiées via le plugin (LED's ou désactiver un WLAN), elles sont mises à jour instantanément, mais si vous modifiez ces informations via l'interface UniFi ou un autre moyen, c'est ici que cette consultation régulière rentre en jeu. (60 secondes par défaut).  Pas besoin de relancer le démon après ce changement, il est directement pris en compte :)
+-   **Bouton Gérer les clients ignorés** (visible s'il y a des clients ignorés) : ouvre la liste des clients que vous avez supprimés avec la poubelle et qui sont donc ignorés aux scans. Pour chacun : son adresse MAC, et ce que le contrôleur en connaît encore (clients vus sur la dernière année) : nom, IP (en vert avec une punaise si elle est réservée dans UniFi, en orange si l'IP réservée n'est pas la dernière vue), date de dernière connexion ; « Inconnu » sinon. Vous pouvez ne plus ignorer un client, une sélection (cases à cocher) ou tous les clients ; ils seront ajoutés au prochain scan s'ils sont connectés.
+-   **Relevé Site et WLAN (secondes)** : Fréquence en secondes à laquelle le relevé des informations du Site et des WLANs doivent être fait.  Les autres mises à jour sont envoyées par le controleur en temps réel, malheureusement pas les informations du site et des wlans. Le plugin doit donc les consulter régulièrement.  Si les informations sont modifiées via le plugin (LED's ou désactiver un WLAN), elles sont mises à jour instantanément, mais si vous modifiez ces informations via l'interface UniFi ou un autre moyen, c'est ici que cette consultation régulière rentre en jeu. (60 secondes par défaut). À chaque relevé, le plugin vérifie aussi la liste des clients connectés au contrôleur pour corriger la présence des Clients activés si un évènement de connexion ou de déconnexion a été perdu (une présence qui vient de changer, moins de 2 minutes, n'est pas touchée).  Pas besoin de relancer le démon après ce changement, il est directement pris en compte :)
 -   **Limiter Messages Périphériques (secondes)** : Dans les dernières versions du controleur, les messages des périphériques arrivent beaucoup plus fréquemment.  Si c'est trop fréquemment pour vous (pas besoin, système ralenti, etc), vous pouvez limiter à un message par périphérique toutes les X secondes. Uniquement les messages concernant les périphériques seront affectés.
 
 -   **Ignorer les évênements Last_Seen sur les Clients** : le controleur envoi régulièrement des mises à jour des clients, surtout pour l'information Last_Seen (vu dernièrement). En ignorant cette information (si elle n'est pas importante pour vous), vous allégez les mises à jour des équipements clients activés, et donc vous allégez la charge de votre Jeedom. Pas besoin de relancer le démon après ce changement, il est directement pris en compte :)
@@ -52,11 +52,13 @@ plugins puis Monitoring. Vous retrouvez ici :
 
 -   un bouton pour afficher la configuration du plugin
 
--   un bouton qui vous donne une vue d'ensemble de tous vos équipements et leur état.
+-   un bouton qui vous donne une vue d'ensemble de tous vos équipements et leur état (Santé). Pour un Client, l'IP est en vert avec une punaise si elle est réservée dans UniFi, en orange si l'IP réservée n'est pas la dernière vue.
 
 -   enfin en dessous vous retrouvez la liste de vos équipements par catégories
     -   A coté de chaque titre de catégories, vous pouvez lancer le scan sur ce type uniquement
-    -   A coté du titre des Clients, vous pouvez cliquer sur la poubelle pour supprimer les Clients (uniquement dans jeedom) qui sont en non-actif (où la case Actif n'est pas cochée) et les ignorer lors des prochains scans (pour ne plus les ignorer, Configuration du plugin > Bouton "Ne plus ignorer les clients supprimés")
+    -   A coté du titre des Clients, vous pouvez cliquer sur la poubelle pour supprimer les Clients (uniquement dans jeedom) qui sont en non-actif (où la case Actif n'est pas cochée) et les ignorer lors des prochains scans (pour ne plus les ignorer, Configuration du plugin > Bouton "Gérer les clients ignorés")
+
+> **Image des clients** : lors d'un scan (et de celui fait automatiquement chaque nuit), chaque client prend l'icône qu'il a dans le contrôleur : l'image personnalisée que vous avez envoyée dans UniFi, sinon l'icône que vous y avez choisie, sinon celle détectée par UniFi. Elle est téléchargée chez UniFi, il faut donc un accès internet ; sinon le client garde l'image générique filaire ou Wi-Fi. Si vous changez l'icône d'un client dans UniFi, relancez un scan des Clients pour la voir dans Jeedom. Les images qui ne servent plus (image remplacée, client supprimé) sont effacées à ce même scan.
 
 
 Equipement
@@ -69,7 +71,7 @@ commandes.
 Onglet Equipement
 -----------------
 
--   **Nom de l’équipement** : nom de votre équipement
+-   **Nom de l’équipement** : nom de votre équipement. Il est repris du contrôleur à chaque scan (et chaque nuit) : renommez-le dans UniFi. Exception : le nom du **Site** n'est repris qu'à sa création, vous pouvez ensuite le renommer ici, un scan ne l'écrasera plus (un site seul ne se renomme pas dans UniFi).
 
 -   **Objet parent** : indique l’objet parent auquel appartient
     l’équipement
@@ -78,11 +80,13 @@ Onglet Equipement
 
 -   **Visible** : le rend visible sur le dashboard
 
+-   **Hauteur du widget** : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
+
 -   **Catégorie** : catégorie (couleur) de l'équipement sur le dashboard
 
 -   **Commentaire** : permet d'écrire un commentaire sur l'équipement.
 
--   **Informations diverses** : plusieurs informations sur l'équipement sont affichées.
+-   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan.
 
 
 Onglet Commandes
@@ -91,6 +95,70 @@ Onglet Commandes
 -   Il existe de nombreuses commandes, elles sont différentes en fonction du type d'équipement. Toutes ne sont pas affichées par défaut. Vous pouvez les renommer, les afficher ou non et les réorganiser. 
 -   La valeur des commandes est maintenant affiché et modifié en temps réel sur cette page
 Vous pouvez aussi attribuer un widget au choix. Tout est standard.
+
+Widgets
+=======
+
+Chaque équipement s'affiche sur le dashboard et en mobile avec un widget du plugin, différent selon son type. Les valeurs se mettent à jour en direct, sans recharger la page.
+
+-   **Site** : contrôleur à jour ou mise à jour disponible, nombre d'équipements UniFi en ligne et de clients présents (parmi ceux créés dans Jeedom), bouton **LED** du site et **Rescan Clients**.
+
+-   **Client** : présent ou absent, adresse IP (avec la mention **fixe** si elle est réservée dans UniFi), réseau Wi-Fi, signal, satisfaction, canal, débits en réception et en envoi, boutons **Bloquer** et **Reconnecter**. Un client filaire n'a pas les informations Wi-Fi.
+
+-   **WLAN** : activé ou désactivé, bande, réseau invités, et un interrupteur pour l'activer ou le désactiver.
+
+-   **Point d'accès** : état, nombre de clients (au total et par bande radio), processeur, mémoire, boutons **LED**, **Localiser** et **Redémarrer**.
+
+-   **Switch** : état, nombre de clients, processeur, mémoire, puissance PoE totale, température et ventilateur si le modèle les fournit, et une case par port.
+
+-   **Passerelle** : comme le switch, avec en plus l'IP WAN, les débits, la disponibilité et la latence de la connexion internet, les températures et les stockages.
+
+Une flèche orange dans l'entête indique qu'une mise à jour du firmware est disponible : un clic dessus lance la mise à jour.
+
+La hauteur suit le contenu du widget (sur le dashboard, dans les vues et les designs, sauf en mode édition). Pour garder la hauteur réglée en mode édition du dashboard, cochez **Hauteur du widget : Fixe (celle du mode édition)** dans la configuration de l'équipement.
+
+Les ports
+---------
+
+Sur un switch ou une passerelle, chaque port est une case numérotée :
+
+-   **verte** : un appareil est connecté
+-   **grise** : le port est libre
+-   **hachurée** : le port est désactivé
+-   **soulignée en orange** : le port alimente un appareil en PoE
+-   avec un petit **globe** : c'est le port WAN de la passerelle
+
+Le nombre de ports connectés est rappelé au-dessus de la grille. La grille s'adapte à la largeur de la tuile, quel que soit le nombre de ports.
+
+Un clic sur un port ouvre son détail : son nom, ses valeurs (activé, connecté, PoE, puissance PoE) et ses actions (**PoE** pour l'activer ou le couper, **PowerCycle**).
+
+Autres valeurs
+--------------
+
+Toutes les commandes visibles restent accessibles : les plus utiles sont dans le widget, les autres dans un popup ouvert par l'icône <i class="fas fa-list-ul"></i> (liste) en bas à droite du widget, avec l'infobulle **Autres valeurs** (**Autres actions** s'il ne contient que des actions). Pour retirer une commande du widget ou du popup, rendez-la non visible dans l'onglet Commandes.
+
+Un clic sur une valeur historisée ouvre son historique.
+
+Confirmation
+------------
+
+Les actions qui coupent quelque chose demandent une confirmation : redémarrer, mettre à jour, couper le PoE d'un port, PowerCycle, désactiver un WLAN, bloquer ou reconnecter un client. Ces commandes ont la case **Confirmer l'action** cochée dans leur configuration avancée (la roue crantée de la commande, sur la page de l'équipement).
+
+* Pour ne plus confirmer une action, décochez sa case. Le widget l'envoie alors directement.
+* Pour confirmer une autre action (débloquer un client, activer un WLAN, la LED...), cochez sa case : le widget demande alors aussi une confirmation.
+* La confirmation est aussi demandée avec l'affichage standard de Jeedom, mais pas dans les scénarios.
+
+Sur le dashboard, la question s'affiche dans la fenêtre de confirmation de Jeedom. En mobile, une petite carte s'ouvre sous le bouton, avec la question (« Bloquer ce client ? », « Couper le PoE de ce port ? »...) et deux boutons **Annuler** et **Confirmer** : l'action n'est envoyée qu'au clic sur **Confirmer**. Un clic ailleurs, un défilement de la page ou 30 secondes sans réponse l'annulent.
+
+Revenir à l'affichage standard de Jeedom
+----------------------------------------
+
+Si vous préférez l'ancien affichage (la liste des commandes, avec vos propres widgets de commandes), ouvrez la **configuration avancée** de l'équipement (la roue crantée en haut à droite de sa page) et décochez **Template de widget**. Le réglage se fait équipement par équipement.
+
+Après la mise à jour
+--------------------
+
+La largeur des tuiles que vous aviez réglée pour l'ancien affichage est conservée : si une tuile est trop large ou trop étroite pour le nouveau widget, redimensionnez-la une fois en mode édition du dashboard. La hauteur, elle, suit le contenu du widget, sauf si vous cochez **Hauteur du widget : Fixe**.
 
 Automatisations Évènements (En Beta)
 ====================================

@@ -22,7 +22,7 @@ Après installation du plugin, il vous suffit de l’activer. Il faut ensuite re
 -   **Bouton Rechercher les équipements Unifi** : Permet de scanner les équipements sur le controleur
 
 -   **Pièce par défaut pour les Clients** : Lors du scan, les nouveaux clients wifi/cablés peuvent être ajoutés par défaut à une pièce.
--   **Bouton Gérer les clients ignorés** (En Beta, visible s'il y a des clients ignorés) : ouvre la liste des clients que vous avez supprimés avec la poubelle et qui sont donc ignorés aux scans. Pour chacun : son adresse MAC, et ce que le contrôleur en connaît encore (clients vus sur la dernière année) : nom, IP (en vert avec une punaise si elle est réservée dans UniFi, en orange si l'IP réservée n'est pas la dernière vue), date de dernière connexion ; « Inconnu » sinon. Vous pouvez ne plus ignorer un client, une sélection (cases à cocher) ou tous les clients ; ils seront ajoutés au prochain scan s'ils sont connectés.
+-   **Bouton Gérer les clients ignorés** (visible s'il y a des clients ignorés) : ouvre la liste des clients que vous avez supprimés avec la poubelle et qui sont donc ignorés aux scans. Pour chacun : son adresse MAC, et ce que le contrôleur en connaît encore (clients vus sur la dernière année) : nom, IP (en vert avec une punaise si elle est réservée dans UniFi, en orange si l'IP réservée n'est pas la dernière vue), date de dernière connexion ; « Inconnu » sinon. Vous pouvez ne plus ignorer un client, une sélection (cases à cocher) ou tous les clients ; ils seront ajoutés au prochain scan s'ils sont connectés.
 -   **Relevé Site et WLAN (secondes)** : Fréquence en secondes à laquelle le relevé des informations du Site et des WLANs doivent être fait.  Les autres mises à jour sont envoyées par le controleur en temps réel, malheureusement pas les informations du site et des wlans. Le plugin doit donc les consulter régulièrement.  Si les informations sont modifiées via le plugin (LED's ou désactiver un WLAN), elles sont mises à jour instantanément, mais si vous modifiez ces informations via l'interface UniFi ou un autre moyen, c'est ici que cette consultation régulière rentre en jeu. (60 secondes par défaut). À chaque relevé, le plugin vérifie aussi la liste des clients connectés au contrôleur pour corriger la présence des Clients activés si un évènement de connexion ou de déconnexion a été perdu (une présence qui vient de changer, moins de 2 minutes, n'est pas touchée).  Pas besoin de relancer le démon après ce changement, il est directement pris en compte :)
 -   **Limiter Messages Périphériques (secondes)** : Dans les dernières versions du controleur, les messages des périphériques arrivent beaucoup plus fréquemment.  Si c'est trop fréquemment pour vous (pas besoin, système ralenti, etc), vous pouvez limiter à un message par périphérique toutes les X secondes. Uniquement les messages concernant les périphériques seront affectés.
 
@@ -52,13 +52,13 @@ plugins puis Monitoring. Vous retrouvez ici :
 
 -   un bouton pour afficher la configuration du plugin
 
--   un bouton qui vous donne une vue d'ensemble de tous vos équipements et leur état (Santé). Pour un Client (En Beta), l'IP est en vert avec une punaise si elle est réservée dans UniFi, en orange si l'IP réservée n'est pas la dernière vue.
+-   un bouton qui vous donne une vue d'ensemble de tous vos équipements et leur état (Santé). Pour un Client, l'IP est en vert avec une punaise si elle est réservée dans UniFi, en orange si l'IP réservée n'est pas la dernière vue.
 
 -   enfin en dessous vous retrouvez la liste de vos équipements par catégories
     -   A coté de chaque titre de catégories, vous pouvez lancer le scan sur ce type uniquement
     -   A coté du titre des Clients, vous pouvez cliquer sur la poubelle pour supprimer les Clients (uniquement dans jeedom) qui sont en non-actif (où la case Actif n'est pas cochée) et les ignorer lors des prochains scans (pour ne plus les ignorer, Configuration du plugin > Bouton "Gérer les clients ignorés")
 
-> **Image des clients (En Beta)** : lors d'un scan (et de celui fait automatiquement chaque nuit), chaque client prend l'icône qu'il a dans le contrôleur : l'image personnalisée que vous avez envoyée dans UniFi, sinon l'icône que vous y avez choisie, sinon celle détectée par UniFi. Elle est téléchargée chez UniFi, il faut donc un accès internet ; sinon le client garde l'image générique filaire ou Wi-Fi. Si vous changez l'icône d'un client dans UniFi, relancez un scan des Clients pour la voir dans Jeedom. Les images qui ne servent plus (image remplacée, client supprimé) sont effacées à ce même scan.
+> **Image des clients** : lors d'un scan (et de celui fait automatiquement chaque nuit), chaque client prend l'icône qu'il a dans le contrôleur : l'image personnalisée que vous avez envoyée dans UniFi, sinon l'icône que vous y avez choisie, sinon celle détectée par UniFi. Elle est téléchargée chez UniFi, il faut donc un accès internet ; sinon le client garde l'image générique filaire ou Wi-Fi. Si vous changez l'icône d'un client dans UniFi, relancez un scan des Clients pour la voir dans Jeedom. Les images qui ne servent plus (image remplacée, client supprimé) sont effacées à ce même scan.
 
 
 Equipement
@@ -71,7 +71,7 @@ commandes.
 Onglet Equipement
 -----------------
 
--   **Nom de l’équipement** : nom de votre équipement. Il est repris du contrôleur à chaque scan (et chaque nuit) : renommez-le dans UniFi. Exception (En Beta) : le nom du **Site** n'est repris qu'à sa création, vous pouvez ensuite le renommer ici, un scan ne l'écrasera plus (un site seul ne se renomme pas dans UniFi).
+-   **Nom de l’équipement** : nom de votre équipement. Il est repris du contrôleur à chaque scan (et chaque nuit) : renommez-le dans UniFi. Exception : le nom du **Site** n'est repris qu'à sa création, vous pouvez ensuite le renommer ici, un scan ne l'écrasera plus (un site seul ne se renomme pas dans UniFi).
 
 -   **Objet parent** : indique l’objet parent auquel appartient
     l’équipement
@@ -80,13 +80,13 @@ Onglet Equipement
 
 -   **Visible** : le rend visible sur le dashboard
 
--   **Hauteur du widget** (En Beta) : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
+-   **Hauteur du widget** : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
 
 -   **Catégorie** : catégorie (couleur) de l'équipement sur le dashboard
 
 -   **Commentaire** : permet d'écrire un commentaire sur l'équipement.
 
--   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client (En Beta) : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan.
+-   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan.
 
 
 Onglet Commandes
@@ -96,8 +96,8 @@ Onglet Commandes
 -   La valeur des commandes est maintenant affiché et modifié en temps réel sur cette page
 Vous pouvez aussi attribuer un widget au choix. Tout est standard.
 
-Widgets (En Beta)
-=================
+Widgets
+=======
 
 Chaque équipement s'affiche sur le dashboard et en mobile avec un widget du plugin, différent selon son type. Les valeurs se mettent à jour en direct, sans recharger la page.
 
