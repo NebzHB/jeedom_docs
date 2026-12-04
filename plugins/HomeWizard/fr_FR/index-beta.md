@@ -77,7 +77,7 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec le widget du plu
 -   en fond sous la mesure, le graphique des 10 dernières minutes : jaune au-dessus de zéro (soutirage, charge d'une batterie), vert en dessous (injection, décharge), bleu pour le débit d'eau, avec le minimum, la moyenne et le maximum. Si la commande est historisée, il est rempli dès l'ouverture avec l'historique ; un clic l'ouvre. Il se masque dans la configuration de l'équipement (**Masquer le graphique des 10 dernières minutes**)
 -   les totaux : import, export, gaz, eau, tarif en cours, et pour une Plug-In Battery sa charge et ses cycles
 -   pour un P1 en Belgique (tarif capacitaire) : la moyenne du quart d'heure en cours et le pic du mois avec sa date
--   le détail par phase (tension, courant, puissance) quand l'équipement a plusieurs phases
+-   quand l'équipement a plusieurs phases : la part de chaque phase dans la puissance totale (barre en pourcentages, jaune si la phase soutire, vert si elle injecte), et le détail par phase (tension, courant, puissance)
 -   pour une Energy Socket, un bouton pour l'allumer et l'éteindre
 -   les réglages en boutons compacts :
     -   **Verrouillée** (prise), **Cloud**, **API v1** : un bouton à deux états, vert quand le réglage est actif, un clic pour changer. Une prise verrouillée reste allumée : ni son bouton ni Jeedom ne peuvent l'éteindre, le bouton marche/arrêt du widget est alors inactif
