@@ -80,6 +80,8 @@ Onglet Equipement
 
 -   **Visible** : le rend visible sur le dashboard
 
+-   **Hauteur du widget** (En Beta) : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
+
 -   **Catégorie** : catégorie (couleur) de l'équipement sur le dashboard
 
 -   **Commentaire** : permet d'écrire un commentaire sur l'équipement.
@@ -112,6 +114,8 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec un widget du plu
 -   **Passerelle** : comme le switch, avec en plus l'IP WAN, les débits, la disponibilité et la latence de la connexion internet, les températures et les stockages.
 
 Une flèche orange dans l'entête indique qu'une mise à jour du firmware est disponible : un clic dessus lance la mise à jour.
+
+La hauteur suit le contenu du widget (sur le dashboard, dans les vues et les designs, sauf en mode édition). Pour garder la hauteur réglée en mode édition du dashboard, cochez **Hauteur du widget : Fixe (celle du mode édition)** dans la configuration de l'équipement.
 
 Les ports
 ---------
@@ -154,7 +158,7 @@ Si vous préférez l'ancien affichage (la liste des commandes, avec vos propres 
 Après la mise à jour
 --------------------
 
-La taille des tuiles que vous aviez réglée pour l'ancien affichage est conservée. Si une tuile est trop grande ou trop petite pour le nouveau widget, redimensionnez-la une fois en mode édition du dashboard.
+La largeur des tuiles que vous aviez réglée pour l'ancien affichage est conservée : si une tuile est trop large ou trop étroite pour le nouveau widget, redimensionnez-la une fois en mode édition du dashboard. La hauteur, elle, suit le contenu du widget, sauf si vous cochez **Hauteur du widget : Fixe**.
 
 Automatisations Évènements (En Beta)
 ====================================
