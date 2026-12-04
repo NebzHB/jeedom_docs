@@ -115,6 +115,8 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec un widget du plu
 
 Une flèche orange dans l'entête indique qu'une mise à jour du firmware est disponible : un clic dessus lance la mise à jour.
 
+Un clic sur une valeur historisée (y compris un état comme Présent ou Connecté, et dans les popups) ouvre son historique. En mobile, il ouvre la page Historique de la commande.
+
 La hauteur suit le contenu du widget (sur le dashboard, dans les vues et les designs, sauf en mode édition). Pour garder la hauteur réglée en mode édition du dashboard, cochez **Hauteur du widget : Fixe (celle du mode édition)** dans la configuration de l'équipement.
 
 Les ports
