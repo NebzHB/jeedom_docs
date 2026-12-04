@@ -12,6 +12,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Widget : réglages en boutons compacts (verrouillage de la prise, cloud, API v1 à deux états, luminosité de la led ou de l'anneau en %, Identifier, Redémarrer)
 - Widget : verrouiller ou déverrouiller la prise, activer ou désactiver le cloud et redémarrer demandent toujours confirmation
 - Widget : graphique des 10 dernières minutes en fond sous la mesure principale (jaune soutirage, vert injection, bleu pour l'eau), avec option pour le masquer
+- Widget : la hauteur suit le contenu (option pour garder une hauteur fixe)
 
 # 29-11-2026
 - Debian 12 minimum : le plugin ne s'active plus sur Debian 11 (Bullseye) ou plus ancienne
