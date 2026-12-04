@@ -78,10 +78,16 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec le widget du plu
 -   pour un P1 en Belgique (tarif capacitaire) : la moyenne du quart d'heure en cours et le pic du mois avec sa date
 -   le détail par phase (tension, courant, puissance) quand l'équipement a plusieurs phases
 -   pour une Energy Socket, un bouton pour l'allumer et l'éteindre
--   les commandes action visibles (réglages, Identifier, pilotage des batteries...) avec leur widget Jeedom habituel
+-   les réglages en boutons compacts :
+    -   **Verrouillée** (prise), **Cloud**, **API v1** : un bouton à deux états, vert quand le réglage est actif, un clic pour changer. Une prise verrouillée reste allumée : ni son bouton ni Jeedom ne peuvent l'éteindre, le bouton marche/arrêt du widget est alors inactif
+    -   la luminosité de la led (ou de l'anneau d'une prise) : un curseur en %
+    -   **Identifier** (fait clignoter la led) et **Redémarrer**
+-   les autres commandes action visibles (pilotage des batteries...) avec leur widget Jeedom habituel
 -   en bas : en ligne ou hors ligne, la qualité du wifi et l'API utilisée
 
 Les valeurs se mettent à jour en direct, et un clic sur une valeur historisée ouvre son historique. Toutes les autres commandes info visibles se consultent dans un petit popup, par l'icône liste <i class="fas fa-list-ul"></i> (**Autres valeurs**) en bas du widget (rendez une commande non visible pour l'en retirer).
+
+Un réglage n'apparaît que si sa commande action est visible : rendez-la non visible pour le retirer du widget.
 
 Les actions qui demandent une confirmation (Cloud désactiver, API v1 désactiver, Redémarrer, ou tout bouton d'action où vous avez coché « Confirmer l'action ») posent une question propre à chaque commande avant d'être envoyées : dans une fenêtre sur le dashboard, et dans un bandeau du widget en mobile (avec **Annuler** et **Confirmer**). Pour un curseur, une liste ou un message, c'est la question habituelle de Jeedom.
 
