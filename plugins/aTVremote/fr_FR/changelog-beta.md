@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 06-12-2026 - beta
+- Pochettes : la musique envoyée en AirPlay depuis l'app Musique d'un iPhone, d'un iPad ou d'un Mac affiche maintenant sa pochette (le HomePod ne la donne pas : elle est prise chez Apple d'après le morceau), au lieu de l'image par défaut au bout d'une vingtaine de secondes
+
 ## 02-12-2026 - beta
 Webradios (HomePod) :
 - Configuration du plugin : nouvelle section **Radios**, pour composer **sa liste de radios** en les cherchant dans l'annuaire libre Radio Browser, par pays (francophones en tête, puis par langue, puis tous les autres) et par nom, et les ranger dans son ordre (glisser-déposer). Chaque radio est **testée sans être jouée** quand on l'ajoute : flux qui répond, vrai format MP3, OGG ou FLAC (pas l'AAC), données qui arrivent. Adresses, noms et logos remis à jour chaque nuit
