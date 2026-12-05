@@ -9,6 +9,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+06-12-2026 - beta
+-----------------
+* Six nouveaux sons : **DingDong** (sonnette), **Confirm** (« c'est fait »), **Erreur** (échec), **NotifDouce** (notification discrète), **Bienvenue** (arrivée à la maison) et **Rappel** (rappel) : commandes son, jingles, et dans le widget (grille complète de 16 sons)
+* Option jingle= : les majuscules et minuscules ne comptent plus (jingle=dingdong comme jingle=DingDong) ; un nom mal écrit donnait le jingle notif
+
 05-12-2026 - beta
 -----------------
 * Nouveau widget pour les HomePod et les groupes (Dashboard et mobile, thèmes clair et sombre) :
