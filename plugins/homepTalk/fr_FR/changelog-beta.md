@@ -11,7 +11,7 @@ Changelog
 
 06-12-2026 - beta
 -----------------
-* Deux nouveaux sons, **Sonnette** (ding-dong) et **Confirmation** (deux notes montantes) : commandes son, jingles, et dans le widget (grille complète de 12 sons)
+* Deux nouveaux sons, **DingDong** (sonnette) et **Confirm** (deux notes montantes, pour dire « c'est fait ») : commandes son, jingles, et dans le widget (grille complète de 12 sons)
 
 05-12-2026 - beta
 -----------------
