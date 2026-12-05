@@ -20,6 +20,8 @@ Changelog
   * hauteur qui suit le contenu (option « Hauteur du widget : Fixe » sur l'équipement)
 * VoiceRSS : les voix de chaque langue proposées dans une liste (page de l'équipement et widget), plus besoin de les connaître
 * Stop : arrête aussi l'annonce en cours quand elle passe par aTVremote, et remet le volume d'avant
+* Six nouveaux sons : **DingDong** (sonnette), **Confirm** (« c'est fait »), **Erreur** (échec), **NotifDouce** (notification discrète), **Bienvenue** (arrivée à la maison) et **Rappel** (rappel) : commandes son, jingles, et dans le widget (grille complète de 16 sons)
+* Option jingle= : les majuscules et minuscules ne comptent plus (jingle=dingdong comme jingle=DingDong) ; un nom mal écrit donnait le jingle notif
 
 04-12-2026
 ----------
