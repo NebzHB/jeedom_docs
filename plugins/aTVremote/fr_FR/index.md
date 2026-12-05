@@ -46,7 +46,7 @@ Démon
 
 Le plugin utilise un démon Python, qui garde une connexion avec chaque appareil :
 - l'état (lecture, volume, veille, fonctions disponibles) est reçu **en temps réel**, sans que Jeedom ait besoin d'interroger les appareils ;
-- la **pochette** est récupérée dès le changement de morceau ;
+- la **pochette** est récupérée dès le changement de morceau. Quand l'appareil ne la donne pas, elle est cherchée ailleurs : chez Spotify pour un morceau Spotify, chez Apple pour un morceau Apple Music envoyé en AirPlay depuis l'app Musique d'un iPhone, d'un iPad ou d'un Mac. Un fichier personnel envoyé en AirPlay garde l'image par défaut ;
 - chaque commande renvoie son **vrai résultat** (voir la partie « Notifications ») ;
 - peu de ressources : un seul processus, environ 72 Mo pour un appareil et quelques Mo de plus par appareil (environ 100 Mo pour 13 appareils), et moins d'un demi pour cent de processeur.
 
