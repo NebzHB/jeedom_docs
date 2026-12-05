@@ -63,6 +63,8 @@ commandes.
 -   **Multiplicateur de vitesse** : Valeur pour accélérer ou ralentir le flux de la voix, valeur de 0.5 à 2 (avec décimale point). Utilisé si le champ Options ne donne pas d'autre information.
 -   **Jingle** : Jingle à jouer avant une commande "Parle", permet d'éviter que le son soit coupé si vous enchainez une commande son et puis parle par exemple. Utilisé si le champ Options ne donne pas d'autre information.
 -   **Système de TTS** : Edge-TTS est recommandé (voix naturelles, et avec le plugin aTVremote la voix est jouée pendant qu'elle est générée). Utilisé si le champ Options ne donne pas d'autre information.
+-   **Voix VoiceRSS** (avec *VoiceRSS*) : la liste propose les voix de la langue choisie plus haut. Une voix enregistrée d'une autre langue est gardée et signalée *(pas pour cette langue)* : choisissez-en une de la liste.
+-   **Hauteur du widget** : par défaut la hauteur du widget suit son contenu ; cochez *Fixe* pour garder celle réglée en mode édition du Dashboard.
 
 **Onglet Commandes** :
 ----------------------
@@ -83,10 +85,18 @@ Champ *Options* - choix valides :
 -	**tts=** choisir entre *edgetts* (Recommandé) ou *googletts* ou *picotts* (pas compatible mini+ ou rPI1/2) ou *jeedom* (Expérimental) ou *osx* (via SSH) ou *voicerss* (Besoin d'une clé API) ou *ttswebserver* (si vous avez le plugin).
 - **cache=** permet avec une valeur *non* ou *no* de ne pas sauvegarder le texte dans le cache du plugin (utile si vous utilisez des variables dans le texte ou des conditionnelles ou des alternatives.)
 - **stream=** avec *tts=edgetts* et le plugin aTVremote (voir « Avec le plugin aTVremote »), la voix commence à être jouée pendant qu'elle est encore générée : l'annonce démarre bien plus vite, surtout pour un long texte. Activé par défaut ; *stream=non* ou *stream=no* pour le désactiver (la voix est alors générée en entier avant d'être jouée).
--	**lang=** choisir parmi les langues suivantes : *fr_FR* ou *en_US* ou *en_GB* ou *de_DE* ou *es_ES* ou *it_IT*.
+-	**lang=** choisir parmi les langues suivantes : *fr_FR* ou *fr_CA* ou *en_US* ou *en_GB* ou *de_DE* ou *es_ES* ou *it_IT* ou *pt_PT*.
 - **voix=** si *tts=osx* alors choisir parmi les voix suivantes : *Thomas* ou *Aurelie* ou *Audrey* (si installées)  (testé sur Mojave)
 - **voix=** si *tts=ttswebserver* alors choisir parmi les voix listées dans l'interface (dépendant de ce que vous avez installé)
-- **voix=** si *tts=voicerss* alors vous pouvez aussi ajouter la voix choisie en option (sinon c\'est *Bette*) : *Bette* ou *Iva* ou *Zola* ou *Alex*
+- **voix=** si *tts=voicerss* alors vous pouvez aussi ajouter la voix choisie en option, une voix de la langue utilisée (sinon c'est la première de la liste) :
+  - *fr_FR* : *Bette*, *Iva*, *Zola*, *Axel*
+  - *fr_CA* : *Emile*, *Olivia*, *Logan*, *Felix*
+  - *en_US* : *Linda*, *Amy*, *Mary*, *John*, *Mike*
+  - *en_GB* : *Alice*, *Nancy*, *Lily*, *Harry*
+  - *de_DE* : *Hanna*, *Lina*, *Jonas*
+  - *es_ES* : *Camila*, *Sofia*, *Luna*, *Diego*
+  - *it_IT* : *Bria*, *Mia*, *Pietro*
+  - *pt_PT* : *Leonor*
 - **voix=** si *tts=edgetts* alors vous pouvez aussi ajouter la voix choisie en option : *fr-FR-YvetteNeural* ou *fr-BE-CharlineNeural* ou *fr-CA-AntoineNeural* etc, (n'importe quelle voix que vous trouvez dans le premier onglet, champ Voix Edge-TTS, sensible à la case)
 
 Champ *Message* : Ecrivez le texte qui doit être prononcé par votre HomePod.
@@ -111,7 +121,7 @@ Il existe des commandes **Son natif ---**. Permet de jouer les sons natifs (trou
 
 Il existe des commandes **Son ---**. Permet de jouer les sons ajoutés au plugin.
 
-Il existe une commande **Stop**. Elle joue en fait un son silencieux vide au volume par défaut de l'équipement.
+Il existe une commande **Stop**. Elle arrête ce que joue le HomePod (ou chaque HomePod du groupe). Avec le plugin aTVremote, elle arrête aussi l'annonce en cours et remet le volume d'avant, sans relancer ce qui jouait.
 
 Le widget
 =========
@@ -119,7 +129,7 @@ Le widget
 Sur le Dashboard et sur mobile, chaque HomePod (et chaque groupe) a son widget, dans les couleurs du thème Jeedom (clair ou sombre).
 
 - **En haut** : le modèle et la dernière annonce. Pour un HomePod, « via aTVremote » ou « AirPlay direct » si le plugin aTVremote est installé. Pour un groupe, le nombre d'enceintes : passez la souris dessus (ou touchez-le) pour voir la liste, avec pour chacune son passage par aTVremote.
-- **Options de la voix** : système TTS, voix, langue, vitesse, et les cases *Reprendre la musique* (pour un groupe : avec aTVremote), *Lecture immédiate* (avec Edge-TTS) et *Garder en cache*. Elles sont pré-remplies avec les réglages de l'équipement. Les changer dans le widget ne vaut que pour l'annonce que vous envoyez : l'équipement n'est pas modifié.
+- **Options de la voix** : système TTS, voix (celles de la langue choisie, avec Edge-TTS et VoiceRSS), langue, vitesse, et les cases *Reprendre la musique* (pour un groupe : avec aTVremote), *Lecture immédiate* (avec Edge-TTS) et *Garder en cache*. Elles sont pré-remplies avec les réglages de l'équipement. Les changer dans le widget ne vaut que pour l'annonce que vous envoyez : l'équipement n'est pas modifié.
 - **Le texte**, puis **Parle** (ou **Annoncer partout** pour un groupe) et **Stop**.
 - **Le volume**, pour la voix comme pour les sons.
 - **Les sons** : touchez un son, puis confirmez avec ✓ pour le jouer sur le HomePod (rien ne part sur une fausse manœuvre). Le petit ▶ dans le coin le pré-écoute dans le navigateur. En passant l'interrupteur sur **Jingle**, toucher un son le choisit comme jingle de l'annonce (le retoucher : pas de jingle).

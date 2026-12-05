@@ -18,6 +18,8 @@ Changelog
   * groupe : liste des enceintes au survol, avec leur passage par aTVremote
   * avec le système Jeedom, # en début de message propose les sons du plugin Sons (par leur ID)
   * hauteur qui suit le contenu (option « Hauteur du widget : Fixe » sur l'équipement)
+* VoiceRSS : les voix de chaque langue proposées dans une liste (page de l'équipement et widget), plus besoin de les connaître
+* Stop : arrête aussi l'annonce en cours quand elle passe par aTVremote, et remet le volume d'avant
 
 03-12-2026 - beta
 -----------------
