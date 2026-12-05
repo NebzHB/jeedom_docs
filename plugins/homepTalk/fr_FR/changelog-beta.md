@@ -11,7 +11,7 @@ Changelog
 
 06-12-2026 - beta
 -----------------
-* Deux nouveaux sons, **DingDong** (sonnette) et **Confirm** (deux notes montantes, pour dire « c'est fait ») : commandes son, jingles, et dans le widget (grille complète de 12 sons)
+* Six nouveaux sons : **DingDong** (sonnette), **Confirm** (« c'est fait »), **Error** (échec), **SoftNotif** (notification discrète), **Welcome** (arrivée à la maison) et **Reminder** (rappel) : commandes son, jingles, et dans le widget (grille complète de 16 sons)
 * Option jingle= : les majuscules et minuscules ne comptent plus (jingle=dingdong comme jingle=DingDong) ; un nom mal écrit donnait le jingle notif
 
 05-12-2026 - beta
