@@ -126,15 +126,38 @@ Il existe une commande **Stop**. Elle arrête ce que joue le HomePod (ou chaque 
 Le widget
 =========
 
-Sur le Dashboard et sur mobile, chaque HomePod (et chaque groupe) a son widget, dans les couleurs du thème Jeedom (clair ou sombre).
+Sur le Dashboard et sur mobile, chaque HomePod (et chaque groupe) a son widget. Il prend les couleurs du thème de Jeedom, clair ou sombre.
 
-- **En haut** : le modèle et la dernière annonce. Pour un HomePod, « via aTVremote » ou « AirPlay direct » si le plugin aTVremote est installé. Pour un groupe, le nombre d'enceintes : passez la souris dessus (ou touchez-le) pour voir la liste, avec pour chacune son passage par aTVremote.
-- **Options de la voix** : système TTS, voix (celles de la langue choisie, avec Edge-TTS et VoiceRSS), langue, vitesse, et les cases *Reprendre la musique* (pour un groupe : avec aTVremote), *Lecture immédiate* (avec Edge-TTS) et *Garder en cache*. Elles sont pré-remplies avec les réglages de l'équipement. Les changer dans le widget ne vaut que pour l'annonce que vous envoyez : l'équipement n'est pas modifié.
-- **Le texte**, puis **Parle** (ou **Annoncer partout** pour un groupe) et **Stop**.
+![Widget d'un HomePod, thème sombre](../images/homepTalk_screenshot1.png) ![Widget d'un HomePod, thème clair](../images/homepTalk_screenshot2.png) ![Widget d'un groupe, liste des enceintes au survol](../images/homepTalk_screenshot3.png)
+
+### De haut en bas
+
+- **L'en-tête** : le modèle et la date de la dernière annonce.
+  - Pour un HomePod, « via aTVremote » ou « AirPlay direct » (si le plugin aTVremote est installé) indique par où partiront les annonces.
+  - Pour un groupe, le bouton « 6 enceintes » : passez la souris dessus (ou touchez-le sur une tablette) pour voir la liste des enceintes, avec pour chacune « via aTVremote » ou « AirPlay direct ». La pastille est verte si toutes passent par aTVremote, orange sinon.
+- **Les options de la voix** : système TTS, voix, langue, vitesse, et trois cases :
+  - *Reprendre la musique* : relancer ce qui jouait avant l'annonce (pour un groupe, seulement avec aTVremote) ;
+  - *Lecture immédiate* : avec Edge-TTS et aTVremote, la voix est jouée pendant qu'elle est générée ;
+  - *Garder en cache* : garder la phrase pour la rejouer plus vite la prochaine fois (décochez-la pour un texte qui change à chaque fois).
+- **Le texte**, puis **Parle** (**Annoncer partout** pour un groupe) et **Stop**.
 - **Le volume**, pour la voix comme pour les sons.
-- **Les sons** : touchez un son, puis confirmez avec ✓ pour le jouer sur le HomePod (rien ne part sur une fausse manœuvre). Le petit ▶ dans le coin le pré-écoute dans le navigateur. En passant l'interrupteur sur **Jingle**, toucher un son le choisit comme jingle de l'annonce (le retoucher : pas de jingle).
+- **Les sons** du HomePod, et l'interrupteur **Jouer | Jingle**.
 
-Avec le système TTS *Jeedom* et le plugin officiel **Sons**, tapez `#` au début du message puis l'ID du son : une bulle propose vos sons, de plus en plus précisément au fil de la frappe (leur nom est rappelé à droite). Choisissez-en un (clic, ou flèches puis Entrée) : le message devient `#idDuSon#` et le son sera joué.
+### Comment il fonctionne
+
+- **Les réglages de l'équipement comme point de départ.** À l'ouverture, toutes les options sont celles de l'équipement (onglet Équipement). Vous pouvez les changer pour une annonce : seule cette annonce en tient compte, l'équipement n'est pas modifié. Au prochain affichage du Dashboard, le widget repart des réglages de l'équipement.
+- **Ce que le widget envoie.** Appuyer sur **Parle** lance la commande **Parle** de l'équipement avec votre texte, et en *Options* seulement ce que vous avez changé (par exemple *volume=40,voix=fr-BE-CharlineNeural*). C'est exactement ce que vous écririez dans un scénario. Si rien n'a changé, aucune option n'est envoyée.
+- **Les voix suivent la langue.** Avec Edge-TTS et VoiceRSS, la liste Voix propose les voix de la langue choisie. En changeant de langue, la première voix de cette langue est prise ; en revenant à la langue de l'équipement, sa voix revient.
+- **Jouer un son.** En mode **Jouer**, touchez un son : la tuile demande « Jouer ? ». Touchez ✓ pour l'envoyer au HomePod (ou au groupe), ✕ pour annuler ; sans réponse, la question disparaît après quelques secondes. Rien ne part donc sur une fausse manœuvre. Le son est joué au volume du curseur.
+- **Pré-écouter un son.** Le petit ▶ dans le coin d'une tuile joue le son sur l'appareil où vous regardez le widget (ordinateur, tablette, téléphone), pas sur le HomePod. Touchez-le à nouveau pour l'arrêter.
+- **Choisir le jingle.** En mode **Jingle**, toucher un son le choisit comme jingle de l'annonce : il est entouré de vert, et la ligne sous les sons le rappelle. Retouchez-le pour ne pas mettre de jingle. Comme les autres options, ce choix ne vaut que pour les annonces envoyées depuis le widget.
+- **Stop** arrête ce que joue le HomePod (ou chaque HomePod du groupe), y compris une annonce en cours quand elle passe par aTVremote.
+
+### Les sons du plugin Sons
+
+Avec le système TTS *Jeedom* et le plugin officiel **Sons**, tapez `#` au début du message puis l'ID du son : une bulle propose vos sons, de plus en plus précisément au fil de la frappe (leur nom est rappelé à droite). Choisissez-en un (clic, ou flèches puis Entrée) : le message devient `#idDuSon#` et le son sera joué. Le plugin Sons ne joue un son que si le message ne contient que lui : pas de texte autour.
+
+### Hauteur
 
 La hauteur du widget suit son contenu. Pour garder celle réglée en mode édition du Dashboard, cochez *Hauteur du widget : Fixe* sur l'équipement.
 
