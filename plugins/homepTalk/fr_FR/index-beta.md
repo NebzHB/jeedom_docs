@@ -79,7 +79,7 @@ Exemple d'options pour le champ *Options* : *volume=10,vitesse=1.2,tts=picotts,l
 
 Champ *Options* - choix valides :
 -	**volume=** pourcentage du volume, valeur comprise entre *0* et *100* (sans le signe %).
--	**jingle=** *jingle=oui* ou *jingle=non* pour utiliser le jingle par défaut *notif* (ou forcer sans jingle si la valeur par défaut en défini un) ou *jingle=sncf* ou un des autres jingles (sensible à la case) qu'on trouve dans la liste des valeurs par défaut.
+-	**jingle=** *jingle=oui* ou *jingle=non* pour utiliser le jingle par défaut *notif* (ou forcer sans jingle si la valeur par défaut en défini un) ou *jingle=sncf* ou *jingle=sonnette* ou *jingle=confirmation* ou un des autres jingles (sensible à la case) qu'on trouve dans la liste des valeurs par défaut.
 -	**norestart** sans signe égal, permet de **ne pas** relancer la musique après avoir joué le son (si elle devait se relancer, donc : s'il y en avait une qui jouait avant, si c'est pas un groupe et si le HomePod est pas en multi-room).
 -	**vitesse=** multiplicateur de vitesse, valeur comprise entre 0.5 et 2 (avec décimales possibles et un POINT !) pour parler plus vite ou plus lentement.
 -	**tts=** choisir entre *edgetts* (Recommandé) ou *googletts* ou *picotts* (pas compatible mini+ ou rPI1/2) ou *jeedom* (Expérimental) ou *osx* (via SSH) ou *voicerss* (Besoin d'une clé API) ou *ttswebserver* (si vous avez le plugin).
@@ -119,7 +119,7 @@ Vous pouvez utiliser ces quelques astuces :
 
 Il existe des commandes **Son natif ---**. Permet de jouer les sons natifs (trouvés dans le firmware HomePod par des Hackeurs).
 
-Il existe des commandes **Son ---**. Permet de jouer les sons ajoutés au plugin.
+Il existe des commandes **Son ---**. Permet de jouer les sons ajoutés au plugin : *sncf*, *cff*, et **Sonnette** (un « ding-dong », pour une sonnette ou un portail) et **Confirmation** (deux notes montantes, pour dire « c'est fait » après une action).
 
 Il existe une commande **Stop**. Elle arrête ce que joue le HomePod (ou chaque HomePod du groupe). Avec le plugin aTVremote, elle arrête aussi l'annonce en cours et remet le volume d'avant, sans relancer ce qui jouait.
 

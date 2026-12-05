@@ -9,6 +9,10 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+06-12-2026 - beta
+-----------------
+* Deux nouveaux sons, **Sonnette** (ding-dong) et **Confirmation** (deux notes montantes) : commandes son, jingles, et dans le widget (grille complète de 12 sons)
+
 05-12-2026 - beta
 -----------------
 * Nouveau widget pour les HomePod et les groupes (Dashboard et mobile, thèmes clair et sombre) :
