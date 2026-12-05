@@ -150,6 +150,9 @@ Sur le Dashboard et sur mobile, chaque HomePod (et chaque groupe) a son widget. 
 - **Les voix suivent la langue.** Avec Edge-TTS et VoiceRSS, la liste Voix propose les voix de la langue choisie. En changeant de langue, la première voix de cette langue est prise ; en revenant à la langue de l'équipement, sa voix revient.
 - **Jouer un son.** En mode **Jouer**, touchez un son : la tuile demande « Jouer ? ». Touchez ✓ pour l'envoyer au HomePod (ou au groupe), ✕ pour annuler ; sans réponse, la question disparaît après quelques secondes. Rien ne part donc sur une fausse manœuvre. Le son est joué au volume du curseur.
 - **Pré-écouter un son.** Le petit ▶ dans le coin d'une tuile joue le son sur l'appareil où vous regardez le widget (ordinateur, tablette, téléphone), pas sur le HomePod. Touchez-le à nouveau pour l'arrêter.
+
+  ![Pré-écoute d'un son dans le navigateur](../images/homepTalk_screenshot4.png)
+
 - **Choisir le jingle.** En mode **Jingle**, toucher un son le choisit comme jingle de l'annonce : il est entouré de vert, et la ligne sous les sons le rappelle. Retouchez-le pour ne pas mettre de jingle. Comme les autres options, ce choix ne vaut que pour les annonces envoyées depuis le widget.
 - **Stop** arrête ce que joue le HomePod (ou chaque HomePod du groupe), y compris une annonce en cours quand elle passe par aTVremote.
 
