@@ -9,6 +9,18 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+07-12-2026
+--------
+**Corrections**
+* Noms des commandes : un service propre au fabricant et sans nom (mise à jour du firmware d'une prise Satechi, par exemple) n'est plus préfixé par son identifiant technique (*151909D0-3802-… FW Upgrade URL*). Ces commandes gardent leur nom (*FW Upgrade URL*, *FW Upgrade URL_2*) et ne sont plus proposées par **Convertir les noms**.
+* Envoi des valeurs à Jeedom : un message perdu parce qu'Apache venait de fermer la connexion est renvoyé immédiatement, sans l'erreur « socket hang up [ECONNRESET] » ni les 2 s de retard qu'elle causait lors des rafales d'événements (capteurs de présence…). Pris en compte à la prochaine installation des dépendances : relancez-les pour en profiter tout de suite.
+
+**Maison (via Homebridge)**
+* Le code du pont est flouté une fois le pont appairé dans Maison, comme le PIN et le numéro de série (visible au survol).
+
+**Diagnostic**
+* Le démon signale dans son log (*Démon bloqué pendant X s*) quand il n'a rien pu traiter pendant plus de 2 s, pour aider à trouver la cause des démons qui ne répondent plus.
+
 04-12-2026
 --------
 **Noms des commandes traduits**
