@@ -56,6 +56,13 @@ commandes.
 
 -   **Adresse IP** (lecture seule) : L'adresse IP envoyée par votre équipement (non modifiable car les équipements sont découverts)
 
+-   **Tarifs HP / HC** (lecture seule, P1 seulement) : le compteur n'envoie que le numéro du tarif en cours, et la Belgique et les Pays-Bas l'ont inversé. En Belgique 1 = HP (jour) et 2 = HC (nuit), aux Pays-Bas 1 = HC (dal) et 2 = HP (normaal). Le plugin choisit le pays, dans l'ordre :
+    -   le pays indiqué dans Jeedom, **Configuration > Général > Coordonnées > Pays** (code comme `BE` ou `NL`, ou nom comme `Belgique`, `Pays-Bas`, `Nederland`...) ;
+    -   sinon, un compteur qui envoie la moyenne du quart d'heure et le pic du mois (tarif capacitaire) est belge ;
+    -   sinon la Belgique.
+
+    La ligne indique la convention utilisée et d'où elle vient. Aux Pays-Bas, indiquez `NL` dans le pays de Jeedom pour que la commande **Tarif en cours (Texte)** soit juste.
+
 -   **API utilisée** (lecture seule) : v1 ou v2. Un bouton **Migrer vers l'API v2** apparait quand la migration est possible pour cet équipement (pour une Plug-In Battery ou un nouvel équipement ajouté directement en API v2, le bouton s'appelle **Autoriser Jeedom**).
 
 **Onglet Commandes**

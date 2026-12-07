@@ -6,6 +6,9 @@ description: Changelog du plugin HomeWizard Energy
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
+# Beta
+- P1 : le tarif en cours (HP / HC) suit la convention du pays, inversée entre la Belgique et les Pays-Bas. Le pays vient de Configuration > Général > Coordonnées > Pays, sinon du compteur (tarif capacitaire belge), sinon Belgique ; la page de l'équipement indique d'où il vient
+
 # 04-12-2026
 - Widget : tension, courant, fréquence et facteur de puissance en haut à droite, à côté de la mesure principale (selon ce que donne l'équipement)
 - Widget P1 : moyenne du quart d'heure en cours et pic du mois avec sa date (tarif capacitaire belge)
