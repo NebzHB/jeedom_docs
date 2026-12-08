@@ -11,6 +11,7 @@ Changelog
 
 En Beta
 -------
+- **IMPORTANT – Sécurité** : l'authentification de l'interface Config-UI-X est maintenant toujours active (l'option pour la désactiver est retirée). Si vous l'aviez désactivée, l'interface vous demandera de vous connecter : par défaut admin / admin si vous n'avez jamais créé de compte. **Changez ce mot de passe** (Config-UI-X > menu trois points en haut à droite > Comptes Utilisateurs).
 - **Sécurité** : le petit serveur de Homebridge qui reçoit les réglages de Jeedom (niveau de log) n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait changer le niveau de log de Homebridge.
 - **Sécurité** : la clé API utilisée par Homebridge n'apparaît plus dans le log quand Jeedom est injoignable, ni dans la page d'informations du plugin (clés des équipements hkControl).
 - Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).

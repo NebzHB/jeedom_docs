@@ -154,7 +154,7 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 * *Lancer l'interface de configuration Config-UI-X (Local seulement)* : Permet de lancer l'interface de homebridge-config-ui-x qui est maintenant pré-installée et configurée. Les modifications effectuées dans cette interface sont maintenant prises en compte. Excepté : celles sur homebridge-jeedom, sur le bridge, sur homebridge-config-ui-x et la mise à jour de Homebridge qui est plus que déconseillée (en fait elle installe un second homebridge sur votre système !!!) (Si vous l'avez fait, relancez les dépendances, elles remettront tout en ordre). Si vous ne voyez pas l'interface, tentez avec http://votreIP:33221/
 
-* *Authentification Config-UI-X* : Active l'authentification dans Config-UI-X, si vous vous êtes déjà loggué dans cette interface avant, votre cookie reste valide tant que vous ne vous êtes pas déconnecté. Sinon par défaut, c'est : Utilisateur : admin et mot de passe : admin. Pour modifier, dans Config-UI-X, le menu trois points en haut à droite > Comptes Utilisateurs
+> **IMPORTANT** : l'interface Config-UI-X demande toujours de se connecter (l'option pour désactiver l'authentification a été retirée : cette interface est accessible depuis tout votre réseau et permet de modifier Homebridge). Si vous ne vous êtes jamais connecté, c'est par défaut : Utilisateur : admin et mot de passe : admin. **Changez ce mot de passe** dans Config-UI-X, le menu trois points en haut à droite > Comptes Utilisateurs. Si vous vous êtes déjà connecté avant, votre cookie reste valide tant que vous ne vous êtes pas déconnecté.
 
 >Réservé à un public averti. Il n'y aura aucun support pour ces configurations de plugins supplémentaires et imports.
 
