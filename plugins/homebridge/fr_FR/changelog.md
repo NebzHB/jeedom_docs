@@ -15,6 +15,7 @@ En Beta
 - **Sécurité** : le petit serveur de Homebridge qui reçoit les réglages de Jeedom (niveau de log) n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait changer le niveau de log de Homebridge.
 - **Sécurité** : la clé API utilisée par Homebridge n'apparaît plus dans le log quand Jeedom est injoignable, ni dans la page d'informations du plugin (clés des équipements hkControl).
 - Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
+- Homebridge joint maintenant Jeedom par 127.0.0.1 (même machine) au lieu de son adresse réseau : plus de souci si l'adresse IP de Jeedom change. Si vous avez modifié les IP blanches de Jeedom (Réglages > Système > Configuration > Sécurité), vérifiez que 127.0.0.1 y figure toujours (c'est le cas par défaut).
 
 04-12-2026
 ----------
