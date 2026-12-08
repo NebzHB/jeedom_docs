@@ -264,6 +264,8 @@ Astuces & FAQ
     -   « Identifiants refusés par le contrôleur » : l'utilisateur ou le mot de passe de la configuration du plugin est refusé par le contrôleur (mot de passe changé, compte bloqué, utilisateur non local…). Le démon s'arrête immédiatement pour ne pas faire bloquer le compte.
     -   « Contrôleur injoignable depuis 5 min » : le contrôleur ne répondait plus (éteint, en redémarrage, mauvaise IP ou mauvais port). Le démon réessaie pendant 5 minutes, au démarrage comme en cours de fonctionnement, avant de s'arrêter ; Jeedom le relance ensuite.
 
+-   **« Le démon refuse la clé API : redémarrez-le » dans le log ?** (En Beta) Le démon n'accepte que les demandes de Jeedom, depuis la même machine (127.0.0.1) et avec la clé API du plugin reçue à son lancement. Si cette clé a été régénérée depuis dans Jeedom (Réglages > Système > Configuration > API), redémarrez le démon.
+
 -   Pour la gestion des présences, assurez vous d'avoir coché ceci dans le contrôleur :
 
 ![image](https://user-images.githubusercontent.com/28622481/134291583-68965409-aa72-4086-9843-495b4e932c30.png)

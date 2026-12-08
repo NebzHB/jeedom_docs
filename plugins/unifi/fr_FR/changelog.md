@@ -8,6 +8,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## En Beta
+
+* **Sécurité** : le démon n'accepte plus que les demandes de Jeedom, depuis la même machine (127.0.0.1) et avec la clé API du plugin. La clé API était déjà exigée depuis la version du 04-12-2026 ; le démon n'est maintenant plus du tout joignable depuis le réseau. Avant le 04-12-2026, n'importe quel appareil du réseau pouvait piloter le contrôleur à travers lui (bloquer un client, couper le PoE, redémarrer un équipement…).
+* Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
+
 ## 04-12-2026
 
 **Nécessite Debian 12 (Bookworm) minimum** et Jeedom 4.6 minimum.
