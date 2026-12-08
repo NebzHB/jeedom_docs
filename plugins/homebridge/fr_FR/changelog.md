@@ -9,6 +9,12 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+En Beta
+-------
+- **Sécurité** : le petit serveur de Homebridge qui reçoit les réglages de Jeedom (niveau de log) n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait changer le niveau de log de Homebridge.
+- **Sécurité** : la clé API utilisée par Homebridge n'apparaît plus dans le log quand Jeedom est injoignable, ni dans la page d'informations du plugin (clés des équipements hkControl).
+- Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
+
 04-12-2026
 ----------
 - Mise à jour de Homebridge (2.5.1) : corrections de stabilité.
