@@ -9,6 +9,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+Beta
+--------
+* Sécurité : le démon n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (commander les accessoires importés, relire ou relancer la recherche des ponts...).
+* Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
+
 29-11-2026 (beta)
 --------
 **Première version (beta)**
