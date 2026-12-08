@@ -9,6 +9,12 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+Beta
+--------
+* Sécurité : le démon n'accepte plus que les demandes de Jeedom et de homebridge-hkcontrol, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (commander les équipements appairés, lancer un appairage ou un désappairage, lire leur état...).
+* Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
+* Équipements exposés dans Maison : homebridge-hkcontrol envoie maintenant la clé API ; les dépendances de hkControl se relancent toutes seules pour le mettre à jour.
+
 07-12-2026
 --------
 **Corrections**
