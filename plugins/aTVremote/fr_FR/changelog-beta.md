@@ -8,6 +8,10 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 08-12-2026 - beta
+- Sécurité : le démon n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (lancer une commande sur vos Apple TV et HomePod, une annonce, un appairage, ou l'arrêter)
+- Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log)
+
 ## 06-12-2026 - beta
 - Pochettes : la musique envoyée en AirPlay depuis l'app Musique d'un iPhone, d'un iPad ou d'un Mac affiche maintenant sa pochette (le HomePod ne la donne pas : elle est prise chez Apple d'après le morceau), au lieu de l'image par défaut au bout d'une vingtaine de secondes
 
