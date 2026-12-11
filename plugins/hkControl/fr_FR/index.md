@@ -79,8 +79,9 @@ Pour les Accessoires ou les Ponts :
 -   **Pin** : Le code pin Homekit que vous trouverez sur votre équipment ou sa boite.
 -   Bouton **Appairer**/**Désappairer** : permet de lier/délier jeedom avec votre équipement (un seul lien possible par équipement).
 -   **Oublier quand même** : proposé quand le désappairage échoue (équipement hors service, débranché définitivement ou déjà réinitialisé). Jeedom oublie alors ses clés ; si l'équipement est encore en marche, il faudra le réinitialiser pour l'appairer de nouveau.
--   Bouton **Rafraîchir les équipements liés** (dans le cas d'un Pont) : permet de vérifier si de nouveaux accessoires ont été ajoutés ou retirés au pont. En cas d'ajout, ils seront ajoutés aux équipements. En cas de suppression, ils apparaîtrons barrés et vous pourrez les supprimer manuellement si vous ne comptez pas les ré-ajouter plus tard.
--   Section **Maison (via Homebridge)** : voir [Exposer dans Maison](#exposer-dans-maison-via-homebridge).
+-   Encart **Informations** : bouton **Rafraîchir** (dans le cas d'un Pont, il vérifie aussi si des accessoires ont été ajoutés ou retirés : les nouveaux sont ajoutés aux équipements, ceux qui ont disparu apparaissent barrés et vous pouvez les supprimer si vous ne comptez pas les ré-ajouter), type, constructeur, modèle, numéro de série et version du firmware.
+-   Encart **Widget** : voir [Widget](#widget-beta).
+-   Encart **Maison (via Homebridge)** : voir [Exposer dans Maison](#exposer-dans-maison-via-homebridge).
 
 >Supprimer un équipement appairé le désappaire d'abord. S'il ne répond pas, ses clés sont oubliées et un message vous l'indique : réinitialisez-le si vous voulez l'appairer de nouveau.
 
@@ -103,8 +104,47 @@ La commande **En Ligne** indique si le démon est connecté à l'équipement :
 -   elle passe à 0 si la connexion est perdue depuis 60 s, après 10 s si l'équipement ne répond plus du tout sur le réseau, après 5 s s'il annonce lui-même son départ ;
 -   tous les équipements passent à 0 quand le démon est arrêté.
 
+Les accessoires d'un pont ont aussi leur commande **En Ligne** : à 0 avec le pont, ou quand le pont ne joint plus l'accessoire (débranché, pile vide…). Le pont le signale quand le démon relit les valeurs (à la connexion, puis toutes les heures) : un accessoire qui tombe peut donc mettre jusqu'à une heure à passer hors ligne, et repasse en ligne dès qu'il envoie une valeur. Certains ponts ne le signalent pas (ils renvoient la dernière valeur connue). La commande est créée au prochain **Rafraîchir** ou redémarrage du démon.
+
 Une coupure est détectée en 40 s environ. Le démon retente ensuite la connexion (après 30 s, 1 min, 2 min puis toutes les 5 min) et se reconnecte aussitôt que l'équipement s'annonce de nouveau sur le réseau. Les changements d'adresse IP sont suivis automatiquement.
 
+
+Widget (BETA)
+=============
+
+>**BETA** : vos retours sont les bienvenus sur Communauté.
+
+Sur le dashboard, le widget de l'équipement s'adapte à son type d'accessoire HomeKit :
+
+-   **Lampe** : luminosité en grand, ampoule qui allume / éteint (à la couleur ou à la température de couleur en cours, plus ou moins remplie selon la luminosité), curseurs de luminosité et de température, pastilles de couleur et **roue chromatique** (dernière pastille). La couleur n'est envoyée qu'au relâchement.
+-   **Prise**, **interrupteur** : icône marche/arrêt, verte quand c'est allumé ; puissance en grand si la prise la mesure. Une multiprise a une ligne par prise.
+-   **Thermostat** : température actuelle, consigne avec − / + (envoyée 1 s après la dernière pression), modes.
+-   **Volet**, **porte**, **fenêtre**, **porte de garage**, **serrure**, **alarme**, **purificateur** : état en grand et boutons d'action ; le bouton en surbrillance indique l'état ou le mode en cours.
+-   **Sonde**, **qualité de l'air**, **contact**, **mouvement**, **présence** (une pastille par zone pour les capteurs à zones comme le FP2), **fuite**, **fumée**, **CO**, **bouton programmable** : valeur ou état en grand, avec l'heure du dernier changement.
+-   **Pont** : nombre d'accessoires, ceux qui sont hors ligne, et la liste avec l'état de chacun.
+
+Les autres valeurs de l'équipement (humidité d'un thermostat, consommation d'une prise…) s'affichent en lignes en dessous ; la batterie et l'état **En Ligne** dans le pied. Toute valeur historisée ouvre son historique au clic, comme les widgets Jeedom. Hors ligne, le widget est grisé et ses commandes désactivées. La hauteur du widget suit son contenu.
+
+Les contacts sont affichés dans le même sens que le core et Homebridge : la valeur HomeKit (0 = fermé) est retournée par l'inversion de la commande, et pour un type générique **Ouverture** (convention Jeedom 1 = fermé), retournée sauf inversion.
+
+**Graphiques**
+
+-   **Automatique** : température et humidité d'une sonde (deux échelles), température et consigne d'un thermostat (avec ses périodes de chauffe), qualité de l'air (avec les seuils CO₂, particules, COV), frise des périodes allumées d'une lampe, ouvertes d'un contact, des mouvements, présences ou alertes (« Dernière ouverture : 12:13 »).
+-   **Fond** : la courbe d'une commande au choix, discrète derrière le widget.
+-   Au survol, l'heure et les valeurs ; au clic, l'historique Jeedom.
+
+>Pour voir plus que les dernières minutes, la commande doit être **historisée**. Sans historisation, le graphique part de la valeur actuelle et n'accumule que les valeurs reçues depuis l'affichage du widget, sur la période réglée (« direct » s'affiche alors sous le graphique).
+
+**Réglages** (encart **Widget** de l'équipement, seulement ceux utiles à son type)
+
+-   **Utiliser le widget Jeedom par défaut** : revient au widget standard pour cet équipement.
+-   **Graphique** : automatique, aucun, ou une commande en fond ; **Période affichée** : 1 h, 6 h, 24 h ou 7 jours.
+-   **Masquer la consigne sur le graphe** (thermostats), **Masquer les seuils** (CO₂, particules, COV).
+-   **Masquer les valeurs secondaires** : les lignes du bas ; l'aide (?) liste celles de l'équipement.
+-   **Afficher les valeurs du fabricant** : valeurs et réglages propres au fabricant (horodatages, compteurs internes, fuseau horaire…), masqués par défaut ; l'aide (?) les liste. Ils restent dans l'onglet Commandes.
+-   **Hauteur fixe** : garde la hauteur réglée en mode édition du dashboard.
+
+Sur mobile, le widget Jeedom par défaut est utilisé pour l'instant.
 
 **Appairage**
 =============
