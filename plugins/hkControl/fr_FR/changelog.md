@@ -11,9 +11,26 @@ Changelog
 
 Beta
 --------
-* Sécurité : le démon n'accepte plus que les demandes de Jeedom et de homebridge-hkcontrol, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (commander les équipements appairés, lancer un appairage ou un désappairage, lire leur état...).
+**Nouveau : widget selon le type d'accessoire (BETA)**
+* Le widget du dashboard s'adapte au type d'accessoire : lampe, prise, interrupteur, thermostat, volet, porte de garage, serrure, alarme, purificateur, sonde, qualité de l'air, contact, mouvement, présence (avec les zones des FP2), fuite, fumée, CO, bouton programmable. Les autres valeurs de l'équipement s'affichent en lignes en dessous, la batterie et l'état En Ligne dans le pied ; sa hauteur suit son contenu.
+* Lampes : ampoule à la couleur (ou à la température de couleur) et à la luminosité en cours, pastilles de couleur et roue chromatique. Prises et interrupteurs : icône marche/arrêt, verte quand c'est allumé.
+* Graphiques : température et humidité d'une sonde (deux échelles), température et consigne d'un thermostat avec ses périodes de chauffe, qualité de l'air avec ses seuils, frise des périodes allumées d'une lampe ou ouvertes d'un contact (mouvement, présence, alertes)… ou la courbe d'une commande au choix en fond du widget. Survol : l'heure et les valeurs ; clic sur une valeur historisée : son historique.
+* Contacts : affichés dans le même sens que le core et Homebridge, selon le type générique et l'inversion de la commande.
+* Hors ligne, le widget est grisé et ses commandes désactivées.
+* Réglages dans l'encart **Widget** de l'équipement, seulement ceux utiles à son type : graphique, période affichée, consigne, seuils, valeurs secondaires, valeurs du fabricant, hauteur fixe, ou retour au widget Jeedom par défaut. Mobile : widget Jeedom inchangé pour l'instant.
+* Page de l'équipement : encart **Informations** (rafraîchir, type, constructeur, modèle, numéro de série, firmware) avant les encarts Widget et Maison.
+
+**Accessoires d'un pont**
+* Chaque accessoire d'un pont a maintenant sa commande **En Ligne** : hors ligne avec le pont, ou quand le pont ne le joint plus (accessoire débranché, pile vide…). Créée au prochain **Rafraîchir** ou redémarrage du démon. Le widget du pont indique le nombre d'accessoires et ceux qui sont hors ligne.
+
+**Sécurité**
+* Le démon n'accepte plus que les demandes de Jeedom et de homebridge-hkcontrol, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (commander les équipements appairés, lancer un appairage ou un désappairage, lire leur état...).
 * Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
 * Équipements exposés dans Maison : homebridge-hkcontrol envoie maintenant la clé API ; les dépendances de hkControl se relancent toutes seules pour le mettre à jour, puis Homebridge est relancé pour charger la nouvelle version.
+
+**Démon**
+* Priorité du démon relevée (nice 10 au lieu de 19) : sur une box chargée, il n'est plus le premier à attendre le processeur.
+* Le démon n'est plus déclaré gelé à tort après deux courtes pauses espacées, et a 5 s (au lieu de 2) pour répondre au contrôle de Jeedom.
 
 07-12-2026
 --------
