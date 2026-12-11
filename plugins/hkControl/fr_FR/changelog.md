@@ -14,10 +14,12 @@ Beta
 **Nouveau : widget selon le type d'accessoire (BETA)**
 * Le widget du dashboard s'adapte au type d'accessoire : lampe, prise, interrupteur, thermostat, volet, porte de garage, serrure, alarme, purificateur, sonde, qualité de l'air, contact, mouvement, présence (avec les zones des FP2), fuite, fumée, CO, bouton programmable. Les autres valeurs de l'équipement s'affichent en lignes en dessous, la batterie et l'état En Ligne dans le pied ; sa hauteur suit son contenu.
 * Lampes : ampoule à la couleur (ou à la température de couleur) et à la luminosité en cours, pastilles de couleur et roue chromatique. Prises et interrupteurs : icône marche/arrêt, verte quand c'est allumé.
-* Graphiques : température et humidité d'une sonde (deux échelles), température et consigne d'un thermostat avec ses périodes de chauffe, qualité de l'air avec ses seuils, frise des périodes allumées d'une lampe ou ouvertes d'un contact (mouvement, présence, alertes)… ou la courbe d'une commande au choix en fond du widget. Survol : l'heure et les valeurs ; clic sur une valeur historisée : son historique.
+* Graphiques : température et humidité d'une sonde (deux échelles), température et consigne d'un thermostat avec ses périodes de chauffe, qualité de l'air avec ses seuils, frise des périodes allumées d'une lampe ou ouvertes d'un contact (mouvement, présence, alertes)… ou la courbe d'une commande au choix en fond du widget. Survol : l'heure et les valeurs ; clic sur une valeur historisée : son historique. Durée de 1 h par défaut, réglable directement sur le graphe (1 h, 6 h, 24 h, 7 j) et enregistrée dans l'équipement.
 * Contacts : affichés dans le même sens que le core et Homebridge, selon le type générique et l'inversion de la commande.
+* Ponts et hubs : nombre d'accessoires, ceux qui sont hors ligne et la liste avec l'état de chacun, aussi sous les commandes d'un hub qui a ses propres services (alarme et lumière d'un hub Aqara…).
+* Valeurs propres au fabricant et valeurs purement techniques (transport Thread / Wi-Fi, éclairage adaptatif, mises à jour…) masquées par défaut.
 * Hors ligne, le widget est grisé et ses commandes désactivées.
-* Réglages dans l'encart **Widget** de l'équipement, seulement ceux utiles à son type : graphique, période affichée, consigne, seuils, valeurs secondaires, valeurs du fabricant, hauteur fixe, ou retour au widget Jeedom par défaut. Mobile : widget Jeedom inchangé pour l'instant.
+* Réglages dans l'encart **Widget** de l'équipement, seulement ceux utiles à son type : graphique, période affichée, consigne, seuils, valeurs secondaires, valeurs du fabricant, hauteur fixe, ou retour au widget Jeedom par défaut (« Template de widget » de la configuration avancée aussi respecté). Mobile : widget Jeedom inchangé pour l'instant.
 * Page de l'équipement : encart **Informations** (rafraîchir, type, constructeur, modèle, numéro de série, firmware) avant les encarts Widget et Maison.
 
 **Accessoires d'un pont**

@@ -121,7 +121,7 @@ Sur le dashboard, le widget de l'équipement s'adapte à son type d'accessoire H
 -   **Thermostat** : température actuelle, consigne avec − / + (envoyée 1 s après la dernière pression), modes.
 -   **Volet**, **porte**, **fenêtre**, **porte de garage**, **serrure**, **alarme**, **purificateur** : état en grand et boutons d'action ; le bouton en surbrillance indique l'état ou le mode en cours.
 -   **Sonde**, **qualité de l'air**, **contact**, **mouvement**, **présence** (une pastille par zone pour les capteurs à zones comme le FP2), **fuite**, **fumée**, **CO**, **bouton programmable** : valeur ou état en grand, avec l'heure du dernier changement.
--   **Pont** : nombre d'accessoires, ceux qui sont hors ligne, et la liste avec l'état de chacun.
+-   **Pont** : nombre d'accessoires, ceux qui sont hors ligne, et la liste avec l'état de chacun. Un **hub** qui a aussi ses propres services (alarme et lumière d'un hub Aqara…) affiche d'abord ses valeurs, puis la liste de ses accessoires.
 
 Les autres valeurs de l'équipement (humidité d'un thermostat, consommation d'une prise…) s'affichent en lignes en dessous ; la batterie et l'état **En Ligne** dans le pied. Toute valeur historisée ouvre son historique au clic, comme les widgets Jeedom. Hors ligne, le widget est grisé et ses commandes désactivées. La hauteur du widget suit son contenu.
 
@@ -131,17 +131,18 @@ Les contacts sont affichés dans le même sens que le core et Homebridge : la va
 
 -   **Automatique** : température et humidité d'une sonde (deux échelles), température et consigne d'un thermostat (avec ses périodes de chauffe), qualité de l'air (avec les seuils CO₂, particules, COV), frise des périodes allumées d'une lampe, ouvertes d'un contact, des mouvements, présences ou alertes (« Dernière ouverture : 12:13 »).
 -   **Fond** : la courbe d'une commande au choix, discrète derrière le widget.
--   Au survol, l'heure et les valeurs ; au clic, l'historique Jeedom.
+-   Au survol, l'heure et les valeurs ; au clic, l'historique Jeedom. Un point marque la dernière valeur de chaque courbe.
+-   **Durée** : 1 h par défaut. Cliquez sur « −1 h » en bas à gauche du graphe pour choisir 1 h, 6 h, 24 h ou 7 jours : la durée est enregistrée dans l'équipement (**Période affichée** de l'encart Widget). Sans droit administrateur, le choix reste dans votre navigateur.
 
 >Pour voir plus que les dernières minutes, la commande doit être **historisée**. Sans historisation, le graphique part de la valeur actuelle et n'accumule que les valeurs reçues depuis l'affichage du widget, sur la période réglée (« direct » s'affiche alors sous le graphique).
 
 **Réglages** (encart **Widget** de l'équipement, seulement ceux utiles à son type)
 
--   **Utiliser le widget Jeedom par défaut** : revient au widget standard pour cet équipement.
+-   **Utiliser le widget Jeedom par défaut** : revient au widget standard pour cet équipement (comme « Template de widget » décoché dans la configuration avancée).
 -   **Graphique** : automatique, aucun, ou une commande en fond ; **Période affichée** : 1 h, 6 h, 24 h ou 7 jours.
 -   **Masquer la consigne sur le graphe** (thermostats), **Masquer les seuils** (CO₂, particules, COV).
 -   **Masquer les valeurs secondaires** : les lignes du bas ; l'aide (?) liste celles de l'équipement.
--   **Afficher les valeurs du fabricant** : valeurs et réglages propres au fabricant (horodatages, compteurs internes, fuseau horaire…), masqués par défaut ; l'aide (?) les liste. Ils restent dans l'onglet Commandes.
+-   **Afficher les valeurs du fabricant** : valeurs et réglages propres au fabricant (horodatages, compteurs internes, fuseau horaire…) ou purement techniques (transport Thread / Wi-Fi, éclairage adaptatif, mises à jour…), masqués par défaut ; l'aide (?) les liste. Ils restent dans l'onglet Commandes.
 -   **Hauteur fixe** : garde la hauteur réglée en mode édition du dashboard.
 
 Sur mobile, le widget Jeedom par défaut est utilisé pour l'instant.
