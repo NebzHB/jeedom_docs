@@ -24,7 +24,7 @@ Beta
 * Chaque accessoire d'un pont a maintenant sa commande **En Ligne** : hors ligne avec le pont, ou quand le pont ne le joint plus (accessoire débranché, pile vide…). Créée au prochain **Rafraîchir** ou redémarrage du démon. Le widget du pont indique le nombre d'accessoires et ceux qui sont hors ligne.
 
 **Sécurité**
-* Le démon n'accepte plus que les demandes de Jeedom et de homebridge-hkcontrol, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (commander les équipements appairés, lancer un appairage ou un désappairage, lire leur état...).
+* Le démon n'accepte plus que les demandes de Jeedom et de homebridge-hkcontrol, sur la même machine (127.0.0.1) et avec la clé API du plugin.
 * Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
 * Équipements exposés dans Maison : homebridge-hkcontrol envoie maintenant la clé API ; les dépendances de hkControl se relancent toutes seules pour le mettre à jour, puis Homebridge est relancé pour charger la nouvelle version.
 
