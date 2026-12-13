@@ -151,7 +151,7 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 * *Nom Homebridge* : Permet de nommer le pont Homebridge. Il doit être unique sur le réseau.
 
 
->Le changement de nom Homebridge obligera à reconfigurer les applications HomeKit.
+>Le changement de nom Homebridge peut obliger à retirer puis rajouter le pont dans l'application Maison (pièces, scènes et automatisations à refaire) : si le pont est déjà appairé, une confirmation le rappelle quand vous modifiez le nom.
 
 * Le bloc **HomeKit** affiche le *PIN Homebridge* et le *QR code* du pont : l'un ou l'autre se scanne avec l'iPhone depuis l'application Maison (+ > Ajouter un accessoire).
 
