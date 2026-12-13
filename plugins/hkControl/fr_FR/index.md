@@ -17,6 +17,9 @@ Ce plugin permet de connecter les périphériques Homekit réseaux à Jeedom et 
 
 >**Important** : les périphériques Homekit Bluetooth et ceux qui nécessitent NFC pour être appariés, ne sont pas compatibles. D'autres ne sont également pas compatibles pour différentes raisons (voir Compatibilités).
 
+>**Important** : ce plugin est compatible **Homekit uniquement**, **pas Matter**. Qu'un équipement s'ajoute dans l'app **Maison** d'Apple ne veut pas dire qu'il est Homekit : Maison n'est qu'une application, qui sait intégrer à la fois des équipements **Homekit** et des équipements **Matter**. Un équipement seulement Matter ne pourra pas être appairé dans hkControl.
+>Pour savoir ce qu'est le vôtre, regardez l'emballage ou l'étiquette : le logo et l'étiquette Homekit (maison stylisée avec un code à 8 chiffres `123-45-678`) indiquent un équipement Homekit ; le logo Matter (trois flèches convergentes) avec un code à 11 chiffres ou un QR code commençant par `MT:` indiquent un équipement Matter. Certains équipements proposent les deux (parfois selon le firmware) : seul le mode Homekit fonctionne avec hkControl.
+
 >**Important** : le protocole Homekit n'est pas un protocole routable, jeedom et votre équipement DOIVENT donc se retrouver sur le même réseau non routé !!!
 
 >Pour certains d'entre eux, il est toujours nécessaire de posséder un iPhone, mais pas pour tous ! (voir tableau)
