@@ -40,7 +40,7 @@ commands.
 
 -   **Parent object**: specifies the parent object to which the device belongs
 
--   **Widget Height** (Beta): By default, the widget's height adjusts to its content. Check **Fixed (as in edit mode)** to keep the height set in the dashboard's edit mode.
+-   **Widget height**: By default, the widget's height adjusts to fit its content. Check **Fixed (as in edit mode)** to keep the height set in the dashboard's edit mode.
 
 **For AdGuard only**
 
@@ -68,12 +68,12 @@ If you **remove a client** later, it will be **automatically deactivated overnig
 - **Online**: A binary value indicating whether AdGuard is responding correctly to requests
 - **AdGuard Update Available**: A binary value indicating whether an update is available
 - **Update AdGuard**: Action to update AdGuard (if an update is available)
-- **Clear DNS Cache** (Beta): An action that clears the AdGuard Home DNS cache
-- **Update Filters** (Beta): An action that forces the filter lists to be updated
+- **Clear the DNS cache**: An action that clears the AdGuard Home DNS cache
+- **Update Filters**: An action that forces the filter lists to be updated
 
 > Updating AdGuard and its filters may take some time: the plugin waits up to 120 seconds for a response from AdGuard Home.
 
-Widgets (Beta)
+Widgets
 -----------------------
 The AdGuard Home and Client applications have their own widgets (dashboard and mobile), inspired by the AdGuard Home dashboard and updated in real time.
 
@@ -101,6 +101,8 @@ The service selection list displays the icon for each service, offers a search f
 
 Confirmation is required before performing actions that reduce security or cannot be easily undone: disconnecting the internet (for a specific client or the entire network), disabling filtering or parental controls, blocking or unblocking all services, flushing the DNS cache, updating filters, resetting statistics, and updating AdGuard Home.
 
+These commands have Jeedom’s **Confirm Action** option checked by default when they are created (this also applies to views and designs): you can uncheck it in a command’s advanced settings, or check it for another command. In the widget, each action displays its own prompt (for example, “Clear the AdGuard Home DNS cache?”) in a window on the dashboard and in a banner at the bottom of the widget on mobile devices, with **Cancel** and **Confirm** options. If no response is given, the banner disappears after 30 seconds and nothing is sent.
+
 **Widget size**
 
 - On the dashboard, the widget is at least 320 px wide. If it is narrower, the switches are arranged in a single column and the buttons are arranged in rows.
@@ -114,7 +116,7 @@ Comprehensive Protection
 - **Protection Status**: A binary value indicating the status of overall protection
 - **Enable Protection**: Action to enable global protection
 - **Disable Protection**: Action to disable global protection
-- **Remaining Pause** (Beta): Time remaining (in seconds) before protection resumes, when it has been disabled for a specified duration
+- **Remaining Pause**: Time remaining (in seconds) before protection resumes, when it has been disabled for a specified duration
 
 > New: You can now change the duration for which protection is disabled (just like in the AdGuardHome interface)
 
@@ -171,8 +173,8 @@ Global Services
 - **Unlock a service**: An action that unlocks a service from the list
 - **Block All Services**: An action that blocks all services in the list
 - **Unlock all services**: An action that unlocks all services on the list
-- **Block a group of services** (Beta): An action that allows you to block all services in a group (drop-down list)
-- **Unlock a group of services** (Beta): Action that unlocks all services in a group (drop-down list)
+- **Block a group of services**: An action that blocks all services in a group (drop-down list)
+- **Unlock a group of services**: An action that unlocks all services in a group (drop-down list)
 
 > Service groups require AdGuard Home v0.107.68 or later.
 
@@ -201,10 +203,10 @@ See [here](https://github.com/AdguardTeam/AdGuardHome/wiki/Hosts-Blocklists){:ta
 
 **AdGuard Settings** (Filters > Custom Filter Rules > Add the given rule first)
 
-Test a domain (Beta)
+Test a domain
 -----------------------
-- **Test a Domain** (Beta): Action (message field) that allows you to check whether a domain is blocked or not based on the global settings
-- **Domain Test Result** (Beta): A string containing the result of the last test, for example, `example.com: Blocked by a filter (rule: ||example.com^)`
+- **Test a domain**: Action (message field) that allows you to check whether a domain is blocked or not based on the global settings
+- **Domain test result**: String containing the result of the last test, for example `example.com: Blocked by a filter (rule: ||example.com^)`
 
 Statistics
 -----------------------
@@ -292,8 +294,8 @@ Specific Services
 
 **AdGuard Settings** (Settings > Client Settings > Edit Client > Block Specific Services > Block All/Unblock All (3))
 
-- **Block a group of services** (Beta): An action that allows you to block all services in a specific group for this customer (drop-down list)
-- **Unlock a group of services** (Beta): Action that unlocks all services in a group specifically for this customer (drop-down list)
+- **Block a group of services**: An action that blocks all services in a specific group for this customer (drop-down list)
+- **Unlock a service group**: An action that unlocks all services in a group specifically for this customer (drop-down list)
 
 > Service groups require AdGuard Home v0.107.68 or later.
 
@@ -307,10 +309,10 @@ Internet Blocked via DNS
 
 ![image](https://user-images.githubusercontent.com/28622481/133222436-9e17578a-93e2-4be2-a96c-957131d5686a.png)
 
-Test a domain for this client (Beta)
+Test a domain for this client
 -----------------------
-- **Test a domain for this client** (Beta): Action (message field) that allows you to check whether a domain is blocked or not based on this client's settings
-- **Domain test results for this client** (Beta): String containing the results of the most recent test for this client
+- **Test a domain for this client**: Action (message field) that allows you to check whether a domain is blocked or not based on this client's settings
+- **Domain test results for this client**: String containing the results of the most recent test for this client
 
 > AdGuard Home can only test a domain using an IP address or a ClientID. The plugin uses the client's IP address first, then the address from its CIDR range, and finally its ClientID. A client that only has MAC addresses cannot be tested; a message will notify you of this.
 

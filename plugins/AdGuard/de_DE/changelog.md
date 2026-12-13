@@ -8,13 +8,13 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 
 # Änderungsprotokoll
 
-## In der Beta-Phase
+## 29-11-2026
 - Neues Widget für AdGuard Home (Dashboard und Mobilversion), inspiriert vom AdGuard Home-Dashboard: Schutz mit Menü für Pausenlängen und Countdown, Statistiken, anklickbare Kacheln (Filterung, sichere Navigation, Kindersicherung, sichere Suche, gesperrtes Internet)
 - Neues Widget für Client-Geräte (Dashboard und Mobilgeräte): Internetzugang freigegeben oder gesperrt mit Schaltfläche, anklickbare Kacheln (allgemeine Einstellungen, Filterung, Browsersicherheit, Kindersicherung, sichere Suche, allgemein gesperrte Dienste), gesperrte Anmeldedaten und Dienste
-- Widgets: Einstellungen über Schalter mit Tooltip, integrierte Aktionen in einer Zeile (Dienste, Gruppen, Regeln, Anmeldedaten, Domain-Test mit Ergebnis, Wartung), Aktualisierung von AdGuard Home über das Widget-Symbol. Siehe [Beta-Dokumentation](index-beta#widgets-en-beta)
+- Widgets: Einstellungen über Schalter mit Tooltip, integrierte Aktionen in einer Zeile (Dienste, Gruppen, Regeln, Anmeldedaten, Domain-Test mit Ergebnis, Wartung), Aktualisierung von AdGuard Home über das Widget-Symbol. Siehe [Dokumentation](index#widgets)
 - Widgets: Ausgefallene Dienste werden als Symbole angezeigt, sowohl auf dem Server als auch auf den Clients
 - Liste der Dienste mit Symbolen, Suchfunktion und nach Gruppen geordneten Diensten; durch Auswahl einer Gruppe wird die gesamte Gruppe gesperrt oder entsperrt
-- Widgets: Bestätigung vor dem Trennen der Internetverbindung, Deaktivieren der Filterung oder der Kindersicherung, Sperren oder Entsperren aller Dienste sowie vor Wartungsmaßnahmen (DNS-Cache, Filter, Statistiken)
+- Bestätigung vor dem Unterbrechen der Internetverbindung, dem Deaktivieren der Filterung oder der Kindersicherung, dem Sperren oder Entsperren aller Dienste sowie vor Wartungsmaßnahmen (DNS-Cache, Filter, Statistiken, Aktualisierung von AdGuard Home): Option „Aktion bestätigen“ von Jeedom, wobei im Widget für jede Aktion eine spezifische Frage angezeigt wird
 - Widgets: Mindestbreite von 320 px auf dem Dashboard mit responsivem Layout, volle Breite auf Mobilgeräten
 - Widgets: Automatische Anpassung der Höhe an den Inhalt, mit der Option „Widget-Höhe: Fest“ am Gerät, um die Höhe aus dem Bearbeitungsmodus beizubehalten
 - Neue Anzeige „Verbleibende Pause“: verbleibende Zeit (in Sekunden) bis zur Wiederaufnahme des Schutzes

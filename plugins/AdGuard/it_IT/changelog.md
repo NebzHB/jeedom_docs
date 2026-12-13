@@ -8,13 +8,13 @@ Se non è specificato nulla, probabilmente si tratta di un piccolo aggiornamento
 
 # Registro delle modifiche
 
-## In versione beta
+## 29-11-2026
 - Nuovo widget per il dispositivo AdGuard Home (dashboard e versione mobile), ispirato alla dashboard di AdGuard Home: protezione con menu delle durate di pausa e conto alla rovescia, statistiche, icone cliccabili (filtraggio, sicurezza di navigazione, controllo parentale, ricerca sicura, Internet bloccato)
 - Nuovo widget per i dispositivi dei clienti (dashboard e dispositivi mobili): Internet autorizzato o bloccato tramite pulsante, icone cliccabili (impostazioni generali, filtraggio, sicurezza di navigazione, controllo parentale, ricerca sicura, servizi bloccati in generale), credenziali e servizi bloccati
-- Widget: impostazioni tramite interruttori con tooltip, azioni integrate su una riga (servizi, gruppi, regole, credenziali, test di dominio con relativo risultato, manutenzione), aggiornamento di AdGuard Home dal badge del widget. Vedi la [documentazione beta](index-beta#widgets-en-beta)
+- Widget: impostazioni tramite interruttori con tooltip, azioni integrate su una riga (servizi, gruppi, regole, credenziali, test di dominio con relativo risultato, manutenzione), aggiornamento di AdGuard Home dal badge del widget. Vedi la [documentazione](index#widgets)
 - Widget: servizi bloccati visualizzati sotto forma di icone, sia sul server che sui client
 - Elenco dei servizi con icone, funzione di ricerca e servizi raggruppati per categoria; selezionando un gruppo si blocca o sblocca l'intero gruppo
-- Widget: conferma prima di disattivare la connessione a Internet, disattivare il filtro o il controllo parentale, bloccare o sbloccare tutti i servizi e prima delle operazioni di manutenzione (cache DNS, filtri, statistiche)
+- Conferma prima di disattivare la connessione a Internet, disattivare il filtro o il controllo parentale, bloccare o sbloccare tutti i servizi e prima delle operazioni di manutenzione (cache DNS, filtri, statistiche, aggiornamento di AdGuard Home): opzione «Conferma l'azione» di Jeedom, con una domanda specifica per ogni azione all'interno del widget
 - Widget: larghezza minima di 320 px sulla dashboard con layout adattivo, a tutta larghezza sui dispositivi mobili
 - Widget: altezza automatica in base al contenuto, con un'opzione «Altezza del widget: fissa» sul dispositivo per mantenere quella della modalità di modifica
 - Nuova informazione «Pausa rimanente»: tempo rimanente (in secondi) prima della ripresa della protezione

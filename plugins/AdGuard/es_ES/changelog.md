@@ -8,13 +8,13 @@ Si no se indica nada, probablemente se trate de una pequeña actualización orto
 
 # Registro de cambios
 
-## En fase beta
+## 29-11-2026
 - Nuevo widget para el dispositivo AdGuard Home (panel de control y móvil), inspirado en el panel de control de AdGuard Home: protección con menú de tiempos de pausa y cuenta atrás, estadísticas, iconos en los que se puede hacer clic (filtrado, seguridad en la navegación, control parental, búsqueda segura, Internet bloqueado)
 - Nuevo widget para los dispositivos de los clientes (panel de control y móvil): Internet autorizado o bloqueado con botón, iconos en los que se puede hacer clic (ajustes generales, filtrado, seguridad de navegación, control parental, búsqueda segura, servicios bloqueados en general), credenciales y servicios bloqueados
-- Widgets: ajustes mediante interruptores con información emergente, acciones integradas en una sola línea (servicios, grupos, reglas, credenciales, prueba de dominio con su resultado, mantenimiento), actualización de AdGuard Home desde el icono del widget. Consulta la [documentación beta](index-beta#widgets-en-beta)
+- Widgets: ajustes mediante interruptores con información emergente, acciones integradas en una sola línea (servicios, grupos, reglas, credenciales, prueba de dominio con su resultado, mantenimiento), actualización de AdGuard Home desde el icono del widget. Consulta la [documentación](index#widgets)
 - Widgets: servicios bloqueados mostrados como iconos, tanto en el servidor como en los dispositivos clientes
 - Lista de servicios con iconos, búsqueda y servicios ordenados por grupos; al seleccionar un grupo, se bloquea o desbloquea todo el grupo
-- Widgets: confirmación antes de desconectar de Internet, desactivar el filtrado o el control parental, bloquear o desbloquear todos los servicios, y antes de realizar acciones de mantenimiento (caché de DNS, filtros, estadísticas)
+- Confirmación antes de desconectar de Internet, desactivar el filtrado o el control parental, bloquear o desbloquear todos los servicios, y antes de realizar acciones de mantenimiento (caché de DNS, filtros, estadísticas, actualización de AdGuard Home): opción «Confirmar la acción» de Jeedom, con una pregunta específica para cada acción en el widget.
 - Widgets: ancho mínimo de 320 píxeles en el panel de control con diseño adaptativo; ancho completo en dispositivos móviles
 - Widgets: altura automática según el contenido, con una opción «Altura del widget: fija» en el dispositivo para mantener la misma altura que en el modo de edición
 - Nueva información «Tiempo restante de pausa»: tiempo restante (en segundos) antes de que se reanude la protección
