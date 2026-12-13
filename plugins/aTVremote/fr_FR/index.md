@@ -48,7 +48,7 @@ Le plugin utilise un démon Python, qui garde une connexion avec chaque appareil
 - l'état (lecture, volume, veille, fonctions disponibles) est reçu **en temps réel**, sans que Jeedom ait besoin d'interroger les appareils ;
 - la **pochette** est récupérée dès le changement de morceau. Quand l'appareil ne la donne pas, elle est cherchée ailleurs : chez Spotify pour un morceau Spotify, chez Apple pour un morceau Apple Music envoyé en AirPlay depuis l'app Musique d'un iPhone, d'un iPad ou d'un Mac. Un fichier personnel envoyé en AirPlay garde l'image par défaut ;
 - chaque commande renvoie son **vrai résultat** (voir la partie « Notifications ») ;
-- peu de ressources : un seul processus, environ 72 Mo pour un appareil et quelques Mo de plus par appareil (environ 100 Mo pour 13 appareils), et moins d'un demi pour cent de processeur.
+- peu de ressources : un seul processus, environ 72 Mo pour un appareil et quelques Mo de plus par appareil (environ 100 Mo pour 13 appareils), et moins d'un demi pour cent de processeur. Il tourne avec une priorité un peu réduite : il laisse passer Jeedom en premier, tout en restant réactif quand la machine est chargée.
 
 Son log est **aTVremote_deamon**. Au démarrage, il indique la date de son fichier et la version de pyatv, puis « Connecté avec succès ! » pour chaque appareil.
 
@@ -177,6 +177,7 @@ Avec le plugin **homepTalk**, ses annonces sur les HomePod (commande **Parle**, 
 - Pendant l'annonce, le widget affiche **Annonce** comme type de média, le texte annoncé en titre et l'**icône de homepTalk** en pochette.
 - Après l'annonce, le volume revient et **ce qui jouait reprend** : musique, radio, son envoyé par une Apple TV, film du Home Cinéma. Un HomePod qui faisait partie d'un groupe multiroom y est remis.
 - **Paire stéréo** : l'annonce sort du HomePod qui mène la paire. **Home Cinéma** : elle sort d'un HomePod de l'avant, et son volume s'applique à tout le Home Cinéma le temps de l'annonce ; le film se met en pause puis reprend.
+- **Plusieurs annonces à la suite** sont jouées l'une après l'autre, et ce qui jouait avant la première reprend après la dernière (une musique en pause reste en pause).
 - **Pause** ou **Bouton Stop** arrêtent l'annonce.
 - Annonce sur le seul HomePod qui mène un groupe multiroom pendant de la musique Apple Music : la musique peut reprendre sur une autre chanson.
 
