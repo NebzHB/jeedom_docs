@@ -40,6 +40,8 @@ comandi.
 
 -   **Oggetto padre**: indica l'oggetto padre a cui appartiene l'apparecchio
 
+-   **Altezza del widget**: per impostazione predefinita, l'altezza del widget segue il contenuto. Selezionare **Fissa (quella della modalità di modifica)** per mantenere l'altezza impostata nella modalità di modifica della dashboard.
+
 **Solo per AdGuard**
 
 -   **IP del server**: l'IP del server AdGuard Home.
@@ -66,12 +68,55 @@ Se in seguito **rimuovete un client**, questo verrà disattivato **automaticamen
 - **Online**: valore binario che indica se AdGuard risponde correttamente alle richieste
 - **Aggiornamento AdGuard disponibile**: file binario che indica se è disponibile un aggiornamento
 - **Aggiornamento AdGuard**: operazione che consente di aggiornare AdGuard (se è disponibile un aggiornamento)
+- **Svuotare la cache DNS**: operazione che consente di svuotare la cache DNS di AdGuard Home
+- **Aggiorna i filtri**: azione che consente di forzare l'aggiornamento degli elenchi dei filtri
+
+> L'aggiornamento di AdGuard e dei filtri può richiedere del tempo: il plugin attende fino a 120 s la risposta da AdGuard Home.
+
+Widget
+-----------------------
+I dispositivi AdGuard Home e Client dispongono di un proprio widget (dashboard e mobile), ispirato alla dashboard di AdGuard Home e aggiornato in tempo reale.
+
+**Widget dell'apparecchio AdGuard Home**
+
+- **Protezione**: stato e interruttore. Se la protezione è attiva, cliccando si apre il menu delle durate di pausa. Durante una pausa, viene visualizzato il tempo rimanente prima della ripresa.
+- **Statistiche**: richieste DNS, bloccate dai filtri, minacce e contenuti per adulti (con la percentuale sul totale), ricerche sicure forzate e tempo medio di elaborazione.
+- **Impostazioni** negli interruttori verde/grigio: filtraggio, sicurezza di navigazione, controllo parentale e ricerca sicura. Il tooltip indica l'azione che verrà eseguita cliccandoci sopra. Un pulsante rosso «Internet bloccato» consente di disattivare o ripristinare la connessione Internet per l'intera rete.
+- **Servizi bloccati** visualizzati sotto forma di icone (il nome completo è riportato nel tooltip).
+- **Azioni su una riga**: servizi e gruppi di servizi, regole di filtraggio personalizzate, test di dominio con relativo risultato e manutenzione (svuotamento della cache DNS, aggiornamento dei filtri, ripristino delle statistiche).
+- **Piè di pagina del widget**: online, versione, badge di aggiornamento (un clic avvia l'aggiornamento di AdGuard Home dopo la conferma), pulsante di aggiornamento e una finestra con gli altri valori visibili.
+
+**Widget delle apparecchiature del cliente**
+
+- **Internet**: «Autorizzato» o «Bloccato tramite DNS», con un interruttore che blocca o sblocca Internet per quel cliente.
+- **Impostazioni** negli interruttori: impostazioni generali, filtri, sicurezza di navigazione, controllo parentale, ricerca sicura e servizi generali. Quando l'utente segue le impostazioni generali (o i servizi bloccati in generale), le sue impostazioni personalizzate (o il suo elenco di servizi) vengono disattivate, con una nota che ne spiega il motivo.
+- **Identificativi** e **servizi bloccati** del cliente (rappresentati da icone).
+- **Azioni su una riga**: servizi e gruppi di servizi, identificativi, test di dominio con relativo risultato.
+
+**Elenco dei servizi**
+
+L'elenco dei servizi da selezionare mostra l'icona di ciascun servizio, offre una funzione di ricerca e raggruppa i servizi in base alla categoria (categoria nella barra superiore, servizi indentati sotto). Selezionando un gruppo («intero gruppo») si bloccano o sbloccano tutti i servizi in esso contenuti. I gruppi richiedono almeno AdGuard Home v0.107.68: nelle versioni precedenti, l'elenco non presenta gruppi.
+
+**Conferme**
+
+Viene richiesta una conferma prima di eseguire operazioni che riducono il livello di protezione o che non possono essere facilmente annullate: disattivare la connessione a Internet (per un singolo utente o per l'intera rete), disattivare il filtro o il controllo parentale, bloccare o sbloccare tutti i servizi, svuotare la cache DNS, aggiornare i filtri, azzerare le statistiche e aggiornare AdGuard Home.
+
+Questi comandi hanno l'opzione **Conferma l'azione** di Jeedom selezionata al momento della creazione (protegge anche le viste e i design): è possibile deselezionarla nelle impostazioni avanzate di un comando o selezionarla su un altro. Nel widget, ogni azione pone una propria domanda (ad esempio «Svuotare la cache DNS di AdGuard Home?»), in una finestra sulla dashboard e in un banner nella parte inferiore del widget sui dispositivi mobili, con i pulsanti **Annulla** e **Conferma**. In assenza di risposta, il banner scompare dopo 30 secondi e non viene inviato nulla.
+
+**Dimensioni del widget**
+
+- Nella dashboard, il widget ha una larghezza di almeno 320 px. Se è più stretto, gli interruttori vengono disposti su una colonna e i pulsanti su più righe.
+- Sui dispositivi mobili, il widget occupa l'intera larghezza dello schermo.
+- L'altezza segue il contenuto del widget. Per mantenere l'altezza impostata nella modalità di modifica della dashboard, selezionare **Altezza del widget: Fissa (quella della modalità di modifica)** nella configurazione del dispositivo.
+
+I comandi che il widget non riconosce mantengono il proprio widget Jeedom.
 
 Protezione globale
 -----------------------
 - **Stato protezione**: valore binario che indica lo stato della protezione globale
 - **Attiva protezione**: azione che consente di attivare la protezione globale
 - **Disattivare la protezione**: azione che consente di disattivare la protezione globale
+- **Tempo rimanente**: tempo rimanente (in secondi) prima che la protezione venga ripristinata, quando è stata disattivata per un determinato periodo di tempo
 
 > Novità: ora è possibile modificare la durata della disattivazione della protezione (come nell'interfaccia di AdGuardHome)
 
@@ -115,6 +160,8 @@ Ricerca globale sicura
 - **Attiva la Ricerca Sicura Globale**: azione che consente di attivare la Ricerca Sicura Globale
 - **Disattiva la Ricerca sicura globale**: azione che consente di disattivare la Ricerca sicura globale
 
+> Viene modificato solo lo stato (attivato/disattivato): i motori di ricerca selezionati in AdGuard Home vengono mantenuti. Se al momento dell'attivazione non è selezionato alcun motore, vengono selezionati tutti.
+
 **Impostazioni AdGuard** (Impostazioni > Impostazioni generali > Rafforzare la ricerca sicura):
 
 ![immagine](https://user-images.githubusercontent.com/28622481/133207585-41110514-75f3-4a13-8f73-f3aca3c93820.png)
@@ -126,6 +173,12 @@ Servizi globali
 - **Sbloccare un servizio**: azione che consente di sbloccare un servizio dall'elenco
 - **Blocca tutti i servizi**: azione che consente di bloccare tutti i servizi presenti nell'elenco
 - **Sblocca tutti i servizi**: azione che consente di sbloccare tutti i servizi presenti nell'elenco
+- **Blocca un gruppo di servizi**: azione che consente di bloccare tutti i servizi di un gruppo (elenco a discesa)
+- **Sbloccare un gruppo di servizi**: azione che consente di sbloccare tutti i servizi di un gruppo (elenco a discesa)
+
+> I gruppi di servizi richiedono almeno AdGuard Home v0.107.68.
+
+> La pianificazione dei servizi bloccati definita in AdGuard Home viene mantenuta quando si bloccano o sbloccano servizi da Jeedom.
 
 **Impostazioni AdGuard** (Filtri > Servizi bloccati):
 
@@ -149,6 +202,11 @@ Regola di filtraggio personalizzata
 Vedi [qui](https://github.com/AdguardTeam/AdGuardHome/wiki/Hosts-Blocklists){:target="_blank" rel="noopener"}
 
 **Impostazioni AdGuard** (Filtri > Regole di filtraggio personalizzate > aggiungere la regola indicata per prima)
+
+Provare un dominio
+-----------------------
+- **Verifica dominio**: azione (campo messaggio) che consente di verificare se un dominio è bloccato o meno in base alle impostazioni generali
+- **Risultato del test di dominio**: stringa contenente il risultato dell'ultimo test, ad esempio `example.com: Bloccato da un filtro (regola: ||example.com^)`
 
 Statistiche
 -----------------------
@@ -215,7 +273,7 @@ Ricerca sicura
 
 Utilizzo dei servizi globali bloccati
 --------------------------------
-- **Stato "Utilizza i servizi bloccati globalmente"**: valore binario che indica se è stata attivata l'opzione "Utilizza i servizi bloccati globalmente"
+- **Stato "Utilizza servizi bloccati globalmente"**: file binario che indica se è stata attivata l'opzione "Utilizza servizi bloccati globalmente"
 - **Attiva "Utilizza i servizi bloccati globalmente"**: azione che consente di attivare "Utilizza i servizi bloccati globalmente"
 - **Disattiva "Utilizza i servizi bloccati globalmente"**: azione che consente di disattivare "Utilizza i servizi bloccati globalmente"
 
@@ -236,6 +294,11 @@ Servizi specifici
 
 **Impostazioni AdGuard** (Impostazioni > Impostazioni client > Modifica client > Blocca servizi specifici > Blocca tutto/Sblocca tutto (3))
 
+- **Bloccare un gruppo di servizi**: azione che consente di bloccare tutti i servizi di un gruppo specificatamente per quel cliente (elenco a discesa)
+- **Sbloccare un gruppo di servizi**: azione che consente di sbloccare tutti i servizi di un gruppo specificatamente per quel cliente (elenco a discesa)
+
+> I gruppi di servizi richiedono almeno AdGuard Home v0.107.68.
+
 Internet bloccato tramite DNS
 -----------------------
 - **Stato "Internet bloccato tramite DNS"**: valore binario che indica se Internet è stato bloccato tramite il DNS per questo cliente
@@ -245,6 +308,13 @@ Internet bloccato tramite DNS
 **Configurazione AdGuard** (Filtri > Regole di filtraggio personalizzate > aggiungi la regola: `||*^$client='NomeCliente',importante` per prima)
 
 ![immagine](https://user-images.githubusercontent.com/28622481/133222436-9e17578a-93e2-4be2-a96c-957131d5686a.png)
+
+Testare un dominio per questo cliente
+-----------------------
+- **Verifica di un dominio per questo cliente**: Azione (campo messaggio) che consente di verificare se un dominio è bloccato o meno in base alle impostazioni di questo cliente
+- **Risultato del test di dominio per questo cliente**: stringa contenente il risultato dell'ultimo test effettuato per questo cliente
+
+> AdGuard Home può verificare un dominio solo tramite un indirizzo IP o un ClientID. Il plugin utilizza in via prioritaria l'indirizzo IP del client, altrimenti l'indirizzo del suo intervallo CIDR, altrimenti il suo ClientID. Un client che dispone solo di indirizzi MAC non può essere verificato: un messaggio lo segnalerà.
 
 Dati di accesso
 -----------------------

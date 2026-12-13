@@ -40,6 +40,8 @@ Steuerungen.
 
 -   **Übergeordnetes Objekt**: Gibt das übergeordnete Objekt an, zu dem das Gerät gehört
 
+-   **Höhe des Widgets**: Standardmäßig passt sich die Höhe des Widgets seinem Inhalt an. Aktivieren Sie **Fest (wie im Bearbeitungsmodus)**, um die im Bearbeitungsmodus des Dashboards eingestellte Höhe beizubehalten.
+
 **Nur für AdGuard**
 
 -   **IP-Adresse des Servers**: Die IP-Adresse des AdGuard Home-Servers.
@@ -66,12 +68,55 @@ Wenn Sie einen **Client** anschließend **entfernen**, wird dieser **automatisch
 - **Online**: Binärwert, der angibt, ob AdGuard korrekt auf Anfragen reagiert
 - **AdGuard-Update verfügbar**: Binärdatei, die angibt, ob ein Update verfügbar ist
 - **AdGuard aktualisieren**: Aktion zum Aktualisieren von AdGuard (sofern ein Update verfügbar ist)
+- **DNS-Cache leeren**: Aktion zum Leeren des DNS-Caches von AdGuard Home
+- **Filter aktualisieren**: Aktion, mit der die Aktualisierung der Filterlisten erzwungen wird
+
+> Die Aktualisierung von AdGuard und der Filter kann einige Zeit in Anspruch nehmen: Das Plugin wartet bis zu 120 Sekunden auf die Antwort von AdGuard Home.
+
+Widgets
+-----------------------
+Die AdGuard Home- und Client-Anwendungen verfügen über ein eigenes Widget (Dashboard und Mobilversion), das vom AdGuard Home-Dashboard inspiriert ist und in Echtzeit aktualisiert wird.
+
+**AdGuard Home-Geräte-Widget**
+
+- **Schutz**: Status und Schalter. Ist der Schutz aktiv, öffnet ein Klick das Menü für die Pausenzeiten. Während einer Pause wird die verbleibende Zeit bis zur Wiederaufnahme heruntergezählt.
+- **Statistiken**: DNS-Anfragen, durch Filter blockierte Anfragen, Bedrohungen und nicht jugendfreie Inhalte (mit prozentualem Anteil an der Gesamtzahl), erzwungene sichere Suchanfragen und durchschnittliche Bearbeitungszeit.
+- **Einstellungen** über die grün/grauen Schalter: Filterung, Internetsicherheit, Kindersicherung und sichere Suche. Der Tooltip zeigt an, was durch einen Klick ausgelöst wird. Über die rote Schaltfläche „Internet gesperrt“ kann die Internetverbindung für das gesamte Netzwerk unterbrochen oder wiederhergestellt werden.
+- **Gesperrte Dienste** werden als Symbole angezeigt (der vollständige Name ist im Tooltip zu finden).
+- **Aktionen in einer Zeile**: Dienste und Dienstgruppen, benutzerdefinierte Filterregeln, Domain-Test mit Ergebnis sowie Wartungsmaßnahmen (DNS-Cache leeren, Filter aktualisieren, Statistiken zurücksetzen).
+- **Fußzeile des Widgets**: Online-Status, Version, Update-Symbol (ein Klick startet das Update von AdGuard Home nach Bestätigung), Schaltfläche „Aktualisieren“ und ein Fenster mit den anderen sichtbaren Werten.
+
+**Widget für Kundengeräte**
+
+- **Internet**: „Zugelassen“ oder „Über DNS gesperrt“, mit einem Schalter, der das Internet für diesen Kunden sperrt oder freigibt.
+- **Einstellungen** in Schaltflächen: Allgemeine Einstellungen, Filterung, Browsersicherheit, Kindersicherung, sichere Suche und allgemeine Dienste. Wenn der Nutzer die allgemeinen Einstellungen (oder die allgemein gesperrten Dienste) befolgt, werden seine eigenen Einstellungen (oder seine Dienstliste) ausgegraut und mit einem entsprechenden Hinweis versehen.
+- **Anmeldedaten** und **gesperrte Dienste** des Kunden (als Symbole).
+- **Aktionen auf einer Leitung**: Dienste und Dienstgruppen, Kennungen, Domänentest mit Ergebnis.
+
+**Liste der Dienste**
+
+Die Auswahlliste der Dienste zeigt das Symbol jedes Dienstes an, bietet eine Suchfunktion und ordnet die Dienste nach Gruppen an (Kategorie im Kopfbereich, darunter eingerückte Dienste). Durch Auswahl einer Gruppe („gesamte Gruppe“) werden alle darin enthaltenen Dienste gesperrt oder entsperrt. Für Gruppen ist mindestens AdGuard Home v0.107.68 erforderlich: Bei einer älteren Version enthält die Liste keine Gruppen.
+
+**Bestätigungen**
+
+Vor Maßnahmen, die den Schutz verringern oder nicht ohne Weiteres rückgängig gemacht werden können, wird eine Bestätigung angefordert: Internetverbindung unterbrechen (für einen Client oder das gesamte Netzwerk), Filterung oder Kindersicherung deaktivieren, alle Dienste sperren oder entsperren, den DNS-Cache leeren, Filter aktualisieren, Statistiken zurücksetzen und AdGuard Home aktualisieren.
+
+Bei diesen Befehlen ist die Jeedom-Option **Aktion bestätigen** bei ihrer Erstellung aktiviert (sie schützt auch Ansichten und Designs): Sie können sie in den erweiterten Einstellungen eines Befehls deaktivieren oder bei einem anderen Befehl aktivieren. Im Widget stellt jede Aktion ihre eigene Frage (z. B. „DNS-Cache von AdGuard Home leeren?“) in einem Fenster auf dem Dashboard und in einem Banner am unteren Rand des Widgets auf Mobilgeräten, mit den Optionen **Abbrechen** und **Bestätigen**. Ohne Antwort verschwindet das Banner nach 30 Sekunden und es wird nichts gesendet.
+
+**Größe des Widgets**
+
+- Auf dem Dashboard ist das Widget mindestens 320 px breit. Ist es schmaler, werden die Schalter in einer Spalte und die Schaltflächen in einer Zeile angezeigt.
+- Auf Mobilgeräten nimmt das Widget die gesamte Bildschirmbreite ein.
+- Die Höhe richtet sich nach dem Inhalt des Widgets. Um die im Bearbeitungsmodus des Dashboards festgelegte Höhe beizubehalten, aktivieren Sie in den Geräteeinstellungen das Kontrollkästchen **Widget-Höhe: Fest (wie im Bearbeitungsmodus)**.
+
+Befehle, die das Widget nicht kennt, bleiben im Jeedom-Widget erhalten.
 
 Umfassender Schutz
 -----------------------
 - **Schutzstatus**: Binärwert, der den Status des globalen Schutzes angibt
 - **Schutz aktivieren**: Aktion zum Aktivieren des globalen Schutzes
 - **Schutz deaktivieren**: Aktion zum Deaktivieren des globalen Schutzes
+- **Verbleibende Pause**: Verbleibende Zeit (in Sekunden) bis zur Wiederaufnahme des Schutzes, wenn dieser für einen bestimmten Zeitraum deaktiviert wurde
 
 > Neu: Sie können nun die Dauer festlegen, für die der Schutz deaktiviert ist (wie in der AdGuardHome-Benutzeroberfläche).
 
@@ -115,6 +160,8 @@ Sichere globale Suche
 - **Globale sichere Suche aktivieren**: Aktion zum Aktivieren der globalen sicheren Suche
 - **Globale sichere Suche deaktivieren**: Aktion zum Deaktivieren der globalen sicheren Suche
 
+> Es wird lediglich der Status „aktiviert/deaktiviert“ geändert: Die in AdGuard Home ausgewählten Suchmaschinen bleiben erhalten. Ist zum Zeitpunkt der Aktivierung keine Suchmaschine ausgewählt, werden alle ausgewählt.
+
 **AdGuard-Einstellungen** (Einstellungen > Allgemeine Einstellungen > Sichere Suche verstärken):
 
 ![Bild](https://user-images.githubusercontent.com/28622481/133207585-41110514-75f3-4a13-8f73-f3aca3c93820.png)
@@ -126,6 +173,12 @@ Globale Dienstleistungen
 - **Einen Dienst freischalten**: Aktion zum Freischalten eines Dienstes aus der Liste
 - **Alle Dienste sperren**: Aktion zum Sperren aller Dienste in der Liste
 - **Alle Dienste freischalten**: Aktion zum Freischalten aller Dienste in der Liste
+- **Eine Dienstgruppe sperren**: Aktion zum Sperren aller Dienste einer Gruppe (Dropdown-Liste)
+- **Eine Dienstgruppe entsperren**: Aktion zum Entsperren aller Dienste einer Gruppe (Dropdown-Liste)
+
+> Für die Dienstgruppen ist mindestens AdGuard Home v0.107.68 erforderlich.
+
+> Der in AdGuard Home festgelegte Zeitplan für gesperrte Dienste bleibt erhalten, wenn Sie Dienste über Jeedom sperren oder entsperren.
 
 **AdGuard-Einstellungen** (Filter > Blockierte Dienste):
 
@@ -149,6 +202,11 @@ Benutzerdefinierte Filterregel
 Siehe [hier](https://github.com/AdguardTeam/AdGuardHome/wiki/Hosts-Blocklists){:target="_blank" rel="noopener"}
 
 **AdGuard-Einstellungen** (Filter > Benutzerdefinierte Filterregeln > die angegebene Regel an erster Stelle hinzufügen)
+
+Eine Domain testen
+-----------------------
+- **Domain testen**: Aktion (Eingabefeld), mit der überprüft werden kann, ob eine Domain gemäß den globalen Einstellungen gesperrt ist oder nicht
+- **Ergebnis des Domain-Tests**: Zeichenfolge mit dem Ergebnis des letzten Tests, zum Beispiel `example.com: Durch einen Filter blockiert (Regel: ||example.com^)`
 
 Statistiken
 -----------------------
@@ -215,9 +273,9 @@ Sichere Suche
 
 Globale gesperrte Dienste nutzen
 --------------------------------
-- **Status „Global gesperrte Dienste nutzen“**: Binärwert, der angibt, ob die Option „Global gesperrte Dienste nutzen“ aktiviert ist
+- **Status „Globale gesperrte Dienste verwenden“**: Binärwert, der angibt, ob „Globale gesperrte Dienste verwenden“ aktiviert ist
 - **„Globale gesperrte Dienste verwenden“ aktivieren**: Aktion zum Aktivieren der Option „Globale gesperrte Dienste verwenden“
-- **„Globale gesperrte Dienste verwenden“ deaktivieren**: Aktion zum Deaktivieren von „Globale gesperrte Dienste verwenden“
+- **„Globale gesperrte Dienste verwenden“ deaktivieren**: Aktion zum Deaktivieren der Option „Globale gesperrte Dienste verwenden“
 
 **AdGuard-Einstellungen** (Einstellungen > Client-Einstellungen > Client bearbeiten > Bestimmte Dienste blockieren > Globale Blockierliste verwenden (1)):
 
@@ -236,6 +294,11 @@ Spezifische Dienstleistungen
 
 **AdGuard-Einstellungen** (Einstellungen > Client-Einstellungen > Client bearbeiten > Bestimmte Dienste blockieren > Alles blockieren/Alles freigeben (3))
 
+- **Eine Dienstgruppe sperren**: Aktion, mit der alle Dienste einer Gruppe speziell für diesen Kunden gesperrt werden können (Dropdown-Liste)
+- **Eine Dienstgruppe freischalten**: Aktion, mit der alle Dienste einer Gruppe speziell für diesen Kunden freigeschaltet werden können (Dropdown-Liste)
+
+> Für die Dienstgruppen ist mindestens AdGuard Home v0.107.68 erforderlich.
+
 Internet über DNS gesperrt
 -----------------------
 - **Status „Internet über DNS gesperrt“**: Binärwert, der angibt, ob das Internet für diesen Kunden über das DNS gesperrt wurde
@@ -245,6 +308,13 @@ Internet über DNS gesperrt
 **AdGuard-Konfiguration** (Filter > Benutzerdefinierte Filterregeln > Hinzufügen der Regel: `||*^$client='Kundenname',wichtig` an erster Stelle)
 
 ![Bild](https://user-images.githubusercontent.com/28622481/133222436-9e17578a-93e2-4be2-a96c-957131d5686a.png)
+
+Eine Domain für diesen Kunden testen
+-----------------------
+- **Eine Domain für diesen Kunden testen**: Aktion (Feld „Nachricht“), mit der überprüft werden kann, ob eine Domain gemäß den Einstellungen dieses Kunden gesperrt ist oder nicht
+- **Ergebnis des Domain-Tests für diesen Kunden**: Zeichenkette mit dem Ergebnis des letzten Tests für diesen Kunden
+
+> AdGuard Home kann eine Domain nur anhand einer IP-Adresse oder einer Client-ID prüfen. Das Plugin verwendet vorrangig die IP-Adresse des Clients, andernfalls die Adresse aus dessen CIDR-Bereich und sonst seine Client-ID. Ein Client, der nur über MAC-Adressen verfügt, kann nicht geprüft werden: Eine Meldung weist Sie darauf hin.
 
 Anmeldedaten
 -----------------------

@@ -40,6 +40,8 @@ commands.
 
 -   **Parent object**: specifies the parent object to which the device belongs
 
+-   **Widget height**: By default, the widget's height adjusts to fit its content. Check **Fixed (as in edit mode)** to keep the height set in the dashboard's edit mode.
+
 **For AdGuard only**
 
 -   **Server IP**: The IP address of the AdGuard Home server.
@@ -66,12 +68,55 @@ If you **remove a client** later, it will be **automatically deactivated overnig
 - **Online**: A binary value indicating whether AdGuard is responding correctly to requests
 - **AdGuard Update Available**: A binary value indicating whether an update is available
 - **Update AdGuard**: Action to update AdGuard (if an update is available)
+- **Clear the DNS cache**: An action that clears the AdGuard Home DNS cache
+- **Update Filters**: An action that forces the filter lists to be updated
+
+> Updating AdGuard and its filters may take some time: the plugin waits up to 120 seconds for a response from AdGuard Home.
+
+Widgets
+-----------------------
+The AdGuard Home and Client applications have their own widgets (dashboard and mobile), inspired by the AdGuard Home dashboard and updated in real time.
+
+**AdGuard Home Device Widget**
+
+- **Protection**: status and toggle switch. If protection is active, clicking opens the pause duration menu. During a pause, the time remaining until resumption is counted down.
+- **Statistics**: DNS queries, queries blocked by filters, threats, and adult content (with the percentage of the total), forced secure searches, and average processing time.
+- **Settings** via the green/gray switches: filtering, browsing safety, parental controls, and safe search. The tooltip shows what clicking the switch will do. A red “Internet Blocked” button lets you disable or restore internet access for the entire network.
+- **Blocked services** displayed as icons (the full name is in the tooltip).
+- **Per-line actions**: services and service groups, custom filtering rules, domain lookup with results, and maintenance (flush the DNS cache, update filters, reset statistics).
+- **Widget footer**: online status, version, update badge (one click starts the AdGuard Home update after confirmation), refresh button, and a window displaying other values.
+
+**Customer Equipment Widget**
+
+- **Internet**: “Allowed” or “Blocked via DNS,” with a toggle that blocks or unblocks the Internet for this client.
+- **Settings** via toggles: general settings, filtering, browsing security, parental controls, safe search, and general services. When the user follows the general settings (or general blocked services), their own settings (or list of services) are grayed out, with a note explaining why.
+- **User IDs** and **blocked services** for the customer (shown as icons).
+- **Actions on a line**: services and service groups, identifiers, domain test and its result.
+
+**List of Services**
+
+The service selection list displays the icon for each service, offers a search function, and organizes services into groups (with the category shown in a banner and the services indented below it). Selecting a group (“entire group”) enables or disables all services within that group. Groups require AdGuard Home v0.107.68 or later; in earlier versions, the list does not include groups.
+
+**Confirmations**
+
+Confirmation is required before performing actions that reduce security or cannot be easily undone: disconnecting the internet (for a specific client or the entire network), disabling filtering or parental controls, blocking or unblocking all services, flushing the DNS cache, updating filters, resetting statistics, and updating AdGuard Home.
+
+These commands have Jeedom’s **Confirm Action** option checked by default when they are created (this also applies to views and designs): you can uncheck it in a command’s advanced settings, or check it for another command. In the widget, each action displays its own prompt (for example, “Clear the AdGuard Home DNS cache?”) in a window on the dashboard and in a banner at the bottom of the widget on mobile devices, with **Cancel** and **Confirm** options. If no response is given, the banner disappears after 30 seconds and nothing is sent.
+
+**Widget size**
+
+- On the dashboard, the widget is at least 320 px wide. If it is narrower, the switches are arranged in a single column and the buttons are arranged in rows.
+- On mobile devices, the widget takes up the entire width of the screen.
+- The height adjusts based on the widget's content. To keep the height set in dashboard edit mode, check **Widget Height: Fixed (as in edit mode)** in the device settings.
+
+Commands that the widget does not recognize retain their Jeedom widget.
 
 Comprehensive Protection
 -----------------------
 - **Protection Status**: A binary value indicating the status of overall protection
 - **Enable Protection**: Action to enable global protection
 - **Disable Protection**: Action to disable global protection
+- **Remaining Pause**: Time remaining (in seconds) before protection resumes, when it has been disabled for a specified duration
 
 > New: You can now change the duration for which protection is disabled (just like in the AdGuardHome interface)
 
@@ -115,6 +160,8 @@ Secure Global Search
 - **Enable Global Safe Search**: Action to enable Global Safe Search
 - **Disable Global Safe Search**: An action that disables Global Safe Search
 
+> Only the enabled/disabled status is changed: the search engines selected in AdGuard Home are retained. If no search engines are checked at the time of activation, all of them are checked.
+
 **AdGuard Settings** (Settings > General Settings > Enable Safe Search):
 
 ![image](https://user-images.githubusercontent.com/28622481/133207585-41110514-75f3-4a13-8f73-f3aca3c93820.png)
@@ -126,6 +173,12 @@ Global Services
 - **Unlock a service**: An action that unlocks a service from the list
 - **Block All Services**: An action that blocks all services in the list
 - **Unlock all services**: An action that unlocks all services on the list
+- **Block a group of services**: An action that blocks all services in a group (drop-down list)
+- **Unlock a group of services**: An action that unlocks all services in a group (drop-down list)
+
+> Service groups require AdGuard Home v0.107.68 or later.
+
+> The service blocking schedule defined in AdGuard Home is preserved when you block or unblock services from Jeedom.
 
 **AdGuard Settings** (Filters > Blocked Services):
 
@@ -149,6 +202,11 @@ Custom filtering rule
 See [here](https://github.com/AdguardTeam/AdGuardHome/wiki/Hosts-Blocklists){:target="_blank" rel="noopener"}
 
 **AdGuard Settings** (Filters > Custom Filter Rules > Add the given rule first)
+
+Test a domain
+-----------------------
+- **Test a domain**: Action (message field) that allows you to check whether a domain is blocked or not based on the global settings
+- **Domain test result**: String containing the result of the last test, for example `example.com: Blocked by a filter (rule: ||example.com^)`
 
 Statistics
 -----------------------
@@ -213,10 +271,10 @@ Secure Search
 
 **AdGuard Correspondence** (Settings > Client Settings > Edit Client > Settings > Enable Secure Search (5))
 
-Use globally blocked services
+Use global blocked services
 --------------------------------
 - **"Use Globally Blocked Services" status**: A binary value indicating whether "Use Globally Blocked Services" has been enabled
-- **Enable "Use Globally Blocked Services"**: Action to enable "Use Globally Blocked Services"
+- **Enable "Use Globally Blocked Services"**: An action that enables "Use Globally Blocked Services"
 - **Disable "Use Globally Blocked Services"**: An action that disables "Use Globally Blocked Services"
 
 **AdGuard Rules** (Settings > Client Settings > Edit Client > Block Specific Services > Use Global Blocked Services (1)):
@@ -236,6 +294,11 @@ Specific Services
 
 **AdGuard Settings** (Settings > Client Settings > Edit Client > Block Specific Services > Block All/Unblock All (3))
 
+- **Block a group of services**: An action that blocks all services in a specific group for this customer (drop-down list)
+- **Unlock a service group**: An action that unlocks all services in a group specifically for this customer (drop-down list)
+
+> Service groups require AdGuard Home v0.107.68 or later.
+
 Internet Blocked via DNS
 -----------------------
 - **Internet Blocked via DNS**: A binary value indicating whether the Internet has been blocked via DNS for this client
@@ -245,6 +308,13 @@ Internet Blocked via DNS
 **AdGuard Settings** (Filters > Custom Filter Rules > Add the rule: `||*^$client='ClientName',important` first)
 
 ![image](https://user-images.githubusercontent.com/28622481/133222436-9e17578a-93e2-4be2-a96c-957131d5686a.png)
+
+Test a domain for this client
+-----------------------
+- **Test a domain for this client**: Action (message field) that allows you to check whether a domain is blocked or not based on this client's settings
+- **Domain test results for this client**: String containing the results of the most recent test for this client
+
+> AdGuard Home can only test a domain using an IP address or a ClientID. The plugin uses the client's IP address first, then the address from its CIDR range, and finally its ClientID. A client that only has MAC addresses cannot be tested; a message will notify you of this.
 
 Login credentials
 -----------------------

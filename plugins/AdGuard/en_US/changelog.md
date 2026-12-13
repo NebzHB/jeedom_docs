@@ -8,13 +8,13 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 
 # Changelog
 
-## In Beta
+## 29-11-2026
 - New widget for AdGuard Home (dashboard and mobile), inspired by the AdGuard Home dashboard: protection with a menu for pause durations and a countdown, statistics, and clickable tiles (filtering, safe browsing, parental controls, secure search, blocked websites)
 - New widget for customer devices (dashboard and mobile): Internet access allowed or blocked via a button, clickable tiles (general settings, filtering, browsing security, parental controls, safe search, generally blocked services), blocked usernames and services
-- Widgets: switch-based settings with tooltips, built-in actions on a single line (services, groups, rules, credentials, domain test with results, maintenance), and AdGuard Home updates via the widget badge. See the [beta documentation](index-beta#widgets-en-beta)
+- Widgets: switch-based settings with tooltips, built-in actions on a single line (services, groups, rules, credentials, domain test with results, maintenance), and AdGuard Home updates via the widget badge. See the [documentation](index#widgets)
 - Widgets: blocked services displayed as icons, both on the server and on client devices
 - List of services with icons, search, and services organized by group; selecting a group locks or unlocks the entire group
-- Widgets: confirmation before disconnecting from the internet, disabling filtering or parental controls, blocking or unblocking all services, and before performing maintenance actions (DNS cache, filters, statistics)
+- Confirmation before disconnecting from the internet, disabling filtering or parental controls, blocking or unblocking all services, and before maintenance actions (DNS cache, filters, statistics, AdGuard Home update): Jeedom’s “Confirm Action” option, with a question specific to each action displayed in the widget
 - Widgets: minimum width of 320 px on the dashboard with a responsive layout; full width on mobile
 - Widgets: automatic height adjustment based on content, with a “Widget Height: Fixed” option on the device to maintain the height set in edit mode
 - New "Remaining Pause" information: time remaining (in seconds) before protection resumes

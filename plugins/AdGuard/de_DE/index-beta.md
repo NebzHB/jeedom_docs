@@ -40,7 +40,7 @@ Steuerungen.
 
 -   **Übergeordnetes Objekt**: Gibt das übergeordnete Objekt an, zu dem das Gerät gehört
 
--   **Widget-Höhe** (in der Beta-Version): Standardmäßig passt sich die Höhe des Widgets seinem Inhalt an. Aktivieren Sie **Fest (wie im Bearbeitungsmodus)**, um die im Bearbeitungsmodus des Dashboards eingestellte Höhe beizubehalten.
+-   **Höhe des Widgets**: Standardmäßig passt sich die Höhe des Widgets seinem Inhalt an. Aktivieren Sie **Fest (wie im Bearbeitungsmodus)**, um die im Bearbeitungsmodus des Dashboards eingestellte Höhe beizubehalten.
 
 **Nur für AdGuard**
 
@@ -68,12 +68,12 @@ Wenn Sie einen **Client** anschließend **entfernen**, wird dieser **automatisch
 - **Online**: Binärwert, der angibt, ob AdGuard korrekt auf Anfragen reagiert
 - **AdGuard-Update verfügbar**: Binärdatei, die angibt, ob ein Update verfügbar ist
 - **AdGuard aktualisieren**: Aktion zum Aktualisieren von AdGuard (sofern ein Update verfügbar ist)
-- **DNS-Cache leeren** (Beta): Aktion zum Leeren des DNS-Caches von AdGuard Home
-- **Filter aktualisieren** (Beta): Aktion, mit der die Aktualisierung der Filterlisten erzwungen werden kann
+- **DNS-Cache leeren**: Aktion zum Leeren des DNS-Caches von AdGuard Home
+- **Filter aktualisieren**: Aktion, mit der die Aktualisierung der Filterlisten erzwungen wird
 
 > Die Aktualisierung von AdGuard und der Filter kann einige Zeit in Anspruch nehmen: Das Plugin wartet bis zu 120 Sekunden auf die Antwort von AdGuard Home.
 
-Widgets (in der Beta-Phase)
+Widgets
 -----------------------
 Die AdGuard Home- und Client-Anwendungen verfügen über ein eigenes Widget (Dashboard und Mobilversion), das vom AdGuard Home-Dashboard inspiriert ist und in Echtzeit aktualisiert wird.
 
@@ -101,6 +101,8 @@ Die Auswahlliste der Dienste zeigt das Symbol jedes Dienstes an, bietet eine Suc
 
 Vor Maßnahmen, die den Schutz verringern oder nicht ohne Weiteres rückgängig gemacht werden können, wird eine Bestätigung angefordert: Internetverbindung unterbrechen (für einen Client oder das gesamte Netzwerk), Filterung oder Kindersicherung deaktivieren, alle Dienste sperren oder entsperren, den DNS-Cache leeren, Filter aktualisieren, Statistiken zurücksetzen und AdGuard Home aktualisieren.
 
+Bei diesen Befehlen ist die Jeedom-Option **Aktion bestätigen** bei ihrer Erstellung aktiviert (sie schützt auch Ansichten und Designs): Sie können sie in den erweiterten Einstellungen eines Befehls deaktivieren oder bei einem anderen Befehl aktivieren. Im Widget stellt jede Aktion ihre eigene Frage (z. B. „DNS-Cache von AdGuard Home leeren?“) in einem Fenster auf dem Dashboard und in einem Banner am unteren Rand des Widgets auf Mobilgeräten, mit den Optionen **Abbrechen** und **Bestätigen**. Ohne Antwort verschwindet das Banner nach 30 Sekunden und es wird nichts gesendet.
+
 **Größe des Widgets**
 
 - Auf dem Dashboard ist das Widget mindestens 320 px breit. Ist es schmaler, werden die Schalter in einer Spalte und die Schaltflächen in einer Zeile angezeigt.
@@ -114,7 +116,7 @@ Umfassender Schutz
 - **Schutzstatus**: Binärwert, der den Status des globalen Schutzes angibt
 - **Schutz aktivieren**: Aktion zum Aktivieren des globalen Schutzes
 - **Schutz deaktivieren**: Aktion zum Deaktivieren des globalen Schutzes
-- **Verbleibende Pause** (in der Beta-Phase): Verbleibende Zeit (in Sekunden) bis zur Wiederaufnahme des Schutzes, wenn dieser für einen bestimmten Zeitraum deaktiviert wurde
+- **Verbleibende Pause**: Verbleibende Zeit (in Sekunden) bis zur Wiederaufnahme des Schutzes, wenn dieser für einen bestimmten Zeitraum deaktiviert wurde
 
 > Neu: Sie können nun die Dauer festlegen, für die der Schutz deaktiviert ist (wie in der AdGuardHome-Benutzeroberfläche).
 
@@ -171,8 +173,8 @@ Globale Dienstleistungen
 - **Einen Dienst freischalten**: Aktion zum Freischalten eines Dienstes aus der Liste
 - **Alle Dienste sperren**: Aktion zum Sperren aller Dienste in der Liste
 - **Alle Dienste freischalten**: Aktion zum Freischalten aller Dienste in der Liste
-- **Eine Dienstgruppe sperren** (in der Beta-Phase): Aktion zum Sperren aller Dienste einer Gruppe (Dropdown-Liste)
-- **Eine Dienstgruppe freischalten** (in der Beta-Phase): Aktion zum Freischalten aller Dienste einer Gruppe (Dropdown-Liste)
+- **Eine Dienstgruppe sperren**: Aktion zum Sperren aller Dienste einer Gruppe (Dropdown-Liste)
+- **Eine Dienstgruppe entsperren**: Aktion zum Entsperren aller Dienste einer Gruppe (Dropdown-Liste)
 
 > Für die Dienstgruppen ist mindestens AdGuard Home v0.107.68 erforderlich.
 
@@ -201,10 +203,10 @@ Siehe [hier](https://github.com/AdguardTeam/AdGuardHome/wiki/Hosts-Blocklists){:
 
 **AdGuard-Einstellungen** (Filter > Benutzerdefinierte Filterregeln > die angegebene Regel an erster Stelle hinzufügen)
 
-Eine Domain testen (in der Beta-Phase)
+Eine Domain testen
 -----------------------
-- **Domain testen** (in der Beta-Phase): Aktion (Eingabefeld), mit der überprüft werden kann, ob eine Domain gemäß den globalen Einstellungen gesperrt ist oder nicht
-- **Ergebnis des Domain-Tests** (in der Beta-Phase): Zeichenfolge mit dem Ergebnis des letzten Tests, zum Beispiel `example.com: Durch einen Filter blockiert (Regel: ||example.com^)`
+- **Domain testen**: Aktion (Eingabefeld), mit der überprüft werden kann, ob eine Domain gemäß den globalen Einstellungen gesperrt ist oder nicht
+- **Ergebnis des Domain-Tests**: Zeichenfolge mit dem Ergebnis des letzten Tests, zum Beispiel `example.com: Durch einen Filter blockiert (Regel: ||example.com^)`
 
 Statistiken
 -----------------------
@@ -292,8 +294,8 @@ Spezifische Dienstleistungen
 
 **AdGuard-Einstellungen** (Einstellungen > Client-Einstellungen > Client bearbeiten > Bestimmte Dienste blockieren > Alles blockieren/Alles freigeben (3))
 
-- **Eine Dienstgruppe sperren** (in der Beta-Phase): Aktion, mit der alle Dienste einer Gruppe speziell für diesen Kunden gesperrt werden können (Dropdown-Liste)
-- **Eine Dienstgruppe freischalten** (in der Beta-Phase): Aktion, mit der alle Dienste einer Gruppe speziell für diesen Kunden freigeschaltet werden können (Dropdown-Liste)
+- **Eine Dienstgruppe sperren**: Aktion, mit der alle Dienste einer Gruppe speziell für diesen Kunden gesperrt werden können (Dropdown-Liste)
+- **Eine Dienstgruppe freischalten**: Aktion, mit der alle Dienste einer Gruppe speziell für diesen Kunden freigeschaltet werden können (Dropdown-Liste)
 
 > Für die Dienstgruppen ist mindestens AdGuard Home v0.107.68 erforderlich.
 
@@ -307,10 +309,10 @@ Internet über DNS gesperrt
 
 ![Bild](https://user-images.githubusercontent.com/28622481/133222436-9e17578a-93e2-4be2-a96c-957131d5686a.png)
 
-Eine Domain für diesen Kunden testen (in der Beta-Phase)
+Eine Domain für diesen Kunden testen
 -----------------------
-- **Eine Domain für diesen Client testen** (in der Beta-Phase): Aktion (Eingabefeld), mit der überprüft werden kann, ob eine Domain gemäß den Einstellungen dieses Clients gesperrt ist oder nicht
-- **Ergebnis des Domain-Tests für diesen Kunden** (in der Beta-Phase): Zeichenfolge, die das Ergebnis des letzten Tests für diesen Kunden enthält
+- **Eine Domain für diesen Kunden testen**: Aktion (Feld „Nachricht“), mit der überprüft werden kann, ob eine Domain gemäß den Einstellungen dieses Kunden gesperrt ist oder nicht
+- **Ergebnis des Domain-Tests für diesen Kunden**: Zeichenkette mit dem Ergebnis des letzten Tests für diesen Kunden
 
 > AdGuard Home kann eine Domain nur anhand einer IP-Adresse oder einer Client-ID prüfen. Das Plugin verwendet vorrangig die IP-Adresse des Clients, andernfalls die Adresse aus dessen CIDR-Bereich und sonst seine Client-ID. Ein Client, der nur über MAC-Adressen verfügt, kann nicht geprüft werden: Eine Meldung weist Sie darauf hin.
 
