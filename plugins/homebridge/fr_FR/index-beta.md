@@ -172,13 +172,14 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 * *Plugins pour Homebridge* : Permet d'installer et gérer d'autres plugins Homebridge (modules npm homebridge-xxx). Lisez la documentation de chaque plugin avant de l'ajouter. La fenêtre affiche les versions de Node.js et de Homebridge utilisées, puis :
   * *Installer un plugin* : tapez son nom (`xxx`, `homebridge-xxx` ou `@auteur/homebridge-xxx`) puis *Rechercher*. Une fiche indique sa dernière version, sa description, des liens vers sa page npm et son GitHub, et s'il annonce être compatible avec votre Node.js et votre Homebridge. Cliquez ensuite sur *Installer* ;
-  * *Plugins installés* : un tableau avec, pour chaque plugin, sa version et ses liens npm / GitHub, et les boutons *Mettre à jour* et *Désinstaller*. *Vérifier les mises à jour* indique ceux qui ont une nouvelle version (npm est lent, c'est normal) ;
+  * *Plugins installés* : un tableau avec, pour chaque plugin, sa version, ses liens npm / GitHub et le bouton *Désinstaller*. Les mises à jour sont vérifiées automatiquement à l'ouverture (« vérification… » dans la colonne Version, npm est lent) : le bouton *Mettre à jour* n'apparaît que si une nouvelle version existe. *Vérifier les mises à jour* relance la vérification ;
+  * pendant une installation, une mise à jour ou une désinstallation, un encadré « Installation de … » l'indique : ne fermez pas la fenêtre, cela peut prendre plusieurs minutes ;
   * à la désinstallation, si une plateforme ou un accessoire supplémentaire utilise ce plugin, la confirmation le signale et propose de supprimer aussi sa configuration (sans son plugin, Homebridge l'ignore ou refuse de démarrer) ;
   * en bas, en petit : les plugins gérés par le plugin Jeedom (homebridge-jeedom, Config-UI-X…), mis à jour avec les dépendances.
 
   Après une installation ou une désinstallation, la fenêtre propose de redémarrer le démon.
 
-* *Plateforme supplémentaire* et *Accessoire supplémentaire* : ouvrent la même fenêtre, sur l'onglet *Plateformes* ou *Accessoires*. Chaque configuration (fournie par la documentation de son plugin : homebridge-camera-ffmpeg ou homebridge-nest pour une plateforme, homebridge-freemote pour un accessoire par exemple) est dans son propre bloc :
+* *Plateformes et accessoires* : ouvre une fenêtre à deux onglets, *Plateformes* et *Accessoires*. Chaque configuration (fournie par la documentation de son plugin : homebridge-camera-ffmpeg ou homebridge-nest pour une plateforme, homebridge-freemote pour un accessoire par exemple) est dans son propre bloc :
   * le titre du bloc reprend son nom, avec le plugin qui la gère quand il est reconnu (« probable » s'il est seulement deviné d'après le nom) ;
   * chaque bloc est vérifié pendant la saisie : JSON invalide, tableau `"platforms"` collé en entier au lieu de l'objet qu'il contient, plateforme collée dans l'onglet Accessoires (ou l'inverse)… ;
   * *Mettre en forme* réindente le JSON, la flèche replie ou déplie le bloc, la corbeille le supprime ;
@@ -186,7 +187,7 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
   *Sauvegarder* enregistre les deux onglets (impossible tant qu'un bloc est en erreur), puis propose de redémarrer le démon.
 
->Ces trois outils sont des fonctions avancées, sans support : une confirmation est demandée avant de les ouvrir.
+>Ces deux outils sont des fonctions avancées, sans support : une confirmation est demandée avant de les ouvrir.
 
 * *Importer des caméras* (affiché seulement si l'un de ces plugins est installé) : importe automatiquement les caméras dans les plateformes supplémentaires (BETA, à vérifier) :
   * *Du plugin Camera* : la caméra doit avoir le champ "URL de flux" rempli ;
@@ -658,7 +659,7 @@ Première étape effectuée ;-) sur la page github du *plugin pour homebridge* q
 
 ![noNPM](../images/noNPM.png)
 
-Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, il faut la recopier dans un nouveau bloc de l'onglet **Plateformes** ou **Accessoires** (boutons *Plateforme supplémentaire* / *Accessoire supplémentaire* de la configuration du plugin homebridge, puis *Ajouter une plateforme* ou *Ajouter un accessoire*).
+Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, il faut la recopier dans un nouveau bloc de l'onglet **Plateformes** ou **Accessoires** (bouton *Plateformes et accessoires* de la configuration du plugin homebridge, puis *Ajouter une plateforme* ou *Ajouter un accessoire*).
 
 ![platformAccessories](../images/platformsAccessories.png)
 
