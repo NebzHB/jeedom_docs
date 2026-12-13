@@ -206,9 +206,7 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 ### Dépannage
 
-Les boutons de réparation ne sont pas visibles d'emblée : la section est repliée en bas de la page, **cliquez sur *Dépannage* pour la déplier** et faire apparaître les boutons.
-
-![depannage](../images/hb2-depannage.png)
+Les boutons de réparation ne sont pas visibles d'emblée : la section est repliée en bas de la page, **cliquez sur *Dépannage* pour la déplier** et faire apparaître les boutons (voir le bas de la capture de la page de configuration, au début de ce chapitre).
 
 * *Réparer* : Recrée le pont HomeKit : nouvel identifiant, nouveau nom (« Jeedom Repaired xx »), cache des accessoires effacé. Le PIN ne change pas. Une confirmation explique ce qui va se passer.
 
