@@ -129,7 +129,7 @@ Le bandeau et l'état d'appairage se mettent à jour tout seuls toutes les 5 sec
 
 Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
-![image](https://user-images.githubusercontent.com/28622481/181233386-861da5db-d0e8-47d3-b7e7-c341fe309e3b.png)
+![homekit-non-appaire](../images/hb2-homekit-non-appaire.png)
 
 * *Nom Homebridge* : Permet de nommer le pont Homebridge. Il doit être unique sur le réseau.
 
@@ -141,6 +141,8 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 * *PIN Homebridge* : Permet de personnaliser le code PIN Homebridge (format XXX-XX-XXX). Il n'est pas nécessaire de le modifier, cela n'ajoute aucune sécurité.
 
 * À côté du titre HomeKit, une étiquette indique si le pont est déjà ajouté dans l'application Maison : verte *Appairé* ou grise *Pas encore appairé*. Une fois appairé, un rappel s'affiche sous le PIN et le QR code : les caméras, plateformes et accessoires supplémentaires s'ajoutent avec le PIN, pas avec le QR code.
+
+![homekit-appaire](../images/hb2-homekit-appaire.png)
 
 
 >Les PIN suivants ne sont pas acceptés par Apple : 000-00-000, 111-11-111 -> 999-99-999, 123-45-678, 876-54-321. Son changement obligera la reconfiguration des applications HomeKit.
@@ -651,11 +653,11 @@ Première Méthode (Via la config du plugin)
 Pour ajouter un *plugin pour homebridge*, il faut d'abord trouver le plugin qui vous convient... pour ce faire il faut faire une recherche dans cette liste : [http://www.homebridge.io](http://www.homebridge.io){:target="_blank" rel="noopener"} puis dans "Find a plugin" ( il y en a des centaines !!). Vous en trouverez peut être plusieurs, comparez les et regardez ceux qui ont été mis à jour récemment, ceux qui sont toujours actifs, ceux qui ont les fonctionnalités que vous désirez. 
 ![findAPlugin.png](../images/findAPlugin.png)
 
-Une fois que vous avez trouvé celui qui vous convient, il faut aller dans la configuration du *plugin homebridge* et cliquer sur le bouton "*Plugins pour Homebridge*". ![manageHomebridgePlugins](../images/manageHomebridgePlugins.png) 
+Une fois que vous avez trouvé celui qui vous convient, il faut aller dans la configuration du *plugin homebridge* et cliquer sur le bouton "*Plugins pour Homebridge*". ![bouton-plugins](../images/hb2-bouton-plugins.png) 
 
 Tapez le nom du plugin (avec ou sans le début homebridge-, ou @auteur/homebridge-xxx pour un plugin publié sous le nom de son auteur), cliquez sur "Rechercher", vérifiez sur la fiche qu'il annonce être compatible avec votre installation, puis cliquez sur "Installer".
 
-![installPlugin](../images/installPlugin.png)
+![fenetre-plugins](../images/hb2-fenetre-plugins.png)
 
 Première étape effectuée ;-) sur la page github du *plugin pour homebridge* que vous avez trouvé, il indique probablement une commande de type npm install ... **ne la faite pas !**, cette première étape l'a faite pour vous :-) (certains indiquent aussi comment installer homebridge, vous vous doutez que c'est déjà fait aussi...)
 
@@ -663,7 +665,9 @@ Première étape effectuée ;-) sur la page github du *plugin pour homebridge* q
 
 Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, si le plugin propose un formulaire dans Config-UI-X (bouton *Configurer* dans *Plugins pour Homebridge*), c'est le plus simple, à faire depuis votre réseau local. Sinon, il faut la recopier dans un nouveau bloc de l'onglet **Plateformes** ou **Accessoires** (bouton *Plateformes et accessoires* de la configuration du plugin homebridge, puis *Ajouter une plateforme* ou *Ajouter un accessoire*).
 
-![platformAccessories](../images/platformsAccessories.png)
+![bouton-plateformes](../images/hb2-bouton-plateformes.png)
+
+![fenetre-plateformes](../images/hb2-fenetre-plateformes.png)
 
 Il est possible que le *plugin pour homebridge* ne soit pas une plateforme mais un accessoire
 
@@ -679,7 +683,7 @@ Dans ce cas là, il faut l'ajouter dans les **Accessoires supplémentaires**
 
 >Attention, le format json est assez difficile à écrire, recopiez bien les " et les , à la fin des lignes etc !!! Chaque bloc est vérifié pendant la saisie et indique l'erreur.
 
-![notValid](../images/notValid.png)
+![bloc-erreur](../images/hb2-bloc-erreur.png)
 
 Une fois copié, il faut l'adapter à votre système... modifier des logins/pass ou des clés ou des ip's etc... (je ne peux pas vous aider pour cette partie... chaque *plugin pour homebridge* a sa propre spécificité... il faut bien lire la marche à suivre sur le github du plugin en question...). 
 
@@ -698,7 +702,7 @@ Seconde Méthode (Via l'interface Config-UI-X)
 
 Depuis peu, l'interface **Config-UI-X** a été ajoutée au *plugin homebridge*, celle-ci est accessible via le bouton suivant :
 
-![configuixButton](../images/configuixButton.png)
+![bouton-configuix](../images/hb2-bouton-configuix.png)
 
 Le plugin peut aussi s'installer via l'onglet "Plugins" de cette interface, vous recherchez dans la barre supérieure :
 
