@@ -10,6 +10,8 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 ## 13-12-2026 - beta
 - Annonces homepTalk envoyées coup sur coup : la deuxième ne relance plus à sa fin une musique qui était en pause
+- Démon : priorité un peu moins réduite sur la machine (nice 10 au lieu de 19), pour rester réactif quand Jeedom est chargé (commandes, annonces)
+- Traductions mises à jour (anglais, allemand, espagnol, italien, portugais)
 
 ## 08-12-2026 - beta
 - Sécurité : le démon n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (lancer une commande sur vos Apple TV et HomePod, une annonce, un appairage, ou l'arrêter)
