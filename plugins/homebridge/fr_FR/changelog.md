@@ -18,6 +18,7 @@ En Beta
 - Homebridge joint maintenant Jeedom par 127.0.0.1 (même machine) au lieu de son adresse réseau : plus de souci si l'adresse IP de Jeedom change. Si vous avez modifié les IP blanches de Jeedom (Réglages > Système > Configuration > Sécurité), vérifiez que 127.0.0.1 y figure toujours (c'est le cas par défaut).
 - Si Homebridge n'arrive pas à joindre Jeedom par 127.0.0.1, le log explique pourquoi : 127.0.0.1 absent des IP blanches, ou accès interne de Jeedom en https (non supporté : repassez-le en http).
 - Correction : en ouvrant une deuxième pièce dans le plugin, sa fenêtre de configuration ne fonctionnait plus correctement (erreur JavaScript).
+- Page de configuration du plugin réorganisée : état de la connexion en haut, appairage, options, outils, et les actions de dépannage regroupées dans une section repliable.
 
 04-12-2026
 ----------

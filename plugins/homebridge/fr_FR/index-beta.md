@@ -111,6 +111,12 @@ Pour créer le pont Homebridge, il faut aller dans la rubrique "Gestion", et cli
 
 ![gestion](../images/gestion.png)
 
+La page de configuration est organisée en sections : l'état de la connexion en haut, puis **Appairage**, **Options**, **Outils** et **Dépannage** (repliée, cliquez sur son titre pour l'ouvrir).
+
+En haut, le bandeau indique l'adresse par laquelle Homebridge joint Jeedom (http://127.0.0.1, sur la même machine) : vert si tout va bien, orange ou rouge avec le problème à corriger sinon.
+
+### Appairage
+
 Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 ![image](https://user-images.githubusercontent.com/28622481/181233386-861da5db-d0e8-47d3-b7e7-c341fe309e3b.png)
@@ -120,10 +126,45 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 >Le changement de nom Homebridge obligera à reconfigurer les applications HomeKit.
 
-* *PIN Homebridge* : Permet de personnaliser le code PIN Homebridge.
+* *PIN Homebridge* : Permet de personnaliser le code PIN Homebridge. Le PIN et le QR code peuvent être scannés avec l'iPhone depuis l'application Maison.
 
 
 >Les PIN suivants ne sont pas acceptés par Apple : 000-00-000, 111-11-111 -> 999-99-999, 123-45-678, 876-54-321. Son changement obligera la reconfiguration des applications HomeKit.
+
+### Options
+
+* *Interface(s) Homebridge* : Affiché seulement si Jeedom a plusieurs interfaces réseau : interface(s) sur lesquelles Homebridge écoute. Si vous n'en sélectionnez pas, Homebridge décide pour vous. Si vous en sélectionnez plusieurs, attention aux boucles.
+
+* *Envoyer les nouveaux équipements Jeedom dans Homebridge par défaut* : Nouveau comportement, en décochant cette case, tout nouvel équipement ajouté à Jeedom ne sera pas ajouté à Homebridge au prochain redémarrage du démon. Il faudra cocher manuellement la case devant le nom de l'équipement (voir chapitre suivant). Coché par défaut pour coller au précédent comportement.
+
+* *Activer les graphiques dans Eve (Alpha)* : Permet de relever les données pour être utilisées dans Eve en tant que graphiques. (Aucun Support) Fonctionne seulement pour Température, Humidité, Pression, Porte/Fenêtre, Présence.  Les graphiques ont été développés par ingénierie inversée des composants Elgato Eve et il peut y avoir des incohérences. Les données des graphiques sont les données collectées lorsque le démon Homebridge est démarré, il peut donc manquer certaines informations. Les graphiques sont uniquement à titre informatif.
+
+* *Activer le debug intégré de homebridge (très verbeux) et de ses plugins* : Permet d'activer le mode de debug complet de Homebridge et des autres plugins, rarement nécessaire donc il est maintenant séparé pour augmenter la lisibilité du log, même en débug. (Il s'agit du mode DEBUG=* de Homebridge, un redémarrage du démon est nécessaire)
+
+* *Activer Terminal dans Config-UI-X* : Donne accès à un terminal (shell) depuis l'interface Config-UI-X. Risque de sécurité : à ne cocher qu'en cas de besoin.
+
+### Outils
+
+* *Ouvrir Config-UI-X* : Permet de lancer l'interface de homebridge-config-ui-x qui est maintenant pré-installée et configurée. Les modifications effectuées dans cette interface sont maintenant prises en compte. Excepté : celles sur homebridge-jeedom, sur le bridge, sur homebridge-config-ui-x et la mise à jour de Homebridge qui est plus que déconseillée (en fait elle installe un second homebridge sur votre système !!!) (Si vous l'avez fait, relancez les dépendances, elles remettront tout en ordre). Si vous ne voyez pas l'interface, tentez avec http://votreIP:33221/
+
+> **IMPORTANT** : l'interface Config-UI-X demande toujours de se connecter (l'option pour désactiver l'authentification a été retirée : cette interface est accessible depuis tout votre réseau et permet de modifier Homebridge). Si vous ne vous êtes jamais connecté, c'est par défaut : Utilisateur : admin et mot de passe : admin. **Changez ce mot de passe** dans Config-UI-X, le menu trois points en haut à droite > Comptes Utilisateurs. Si vous vous êtes déjà connecté avant, votre cookie reste valide tant que vous ne vous êtes pas déconnecté.
+
+* *Plugins pour Homebridge* : Permet de gérer les modules npm homebridge-xxx installés sur le système.
+
+* *Plateforme supplémentaire* : Permet de rajouter manuellement un plugin Homebridge de type plateforme (homebridge-camera-ffmpeg ou homebridge-nest par exemple).
+
+* *Accessoire supplémentaire* : Permet de rajouter manuellement un plugin Homebridge de type accessoire (homebridge-freemote par exemple).
+
+* *Importer des caméras* (affiché seulement si l'un de ces plugins est installé) : importe automatiquement les caméras dans les plateformes supplémentaires (BETA, à vérifier) :
+  * *Du plugin Camera* : la caméra doit avoir le champ "URL de flux" rempli ;
+  * *Du plugin Hikvision* ;
+  * *De Synology Surveillance Station*.
+
+>L'importation risque de vous faire un doublon si vous avez déjà inclu votre caméra précédemment, une fois importée, une caméra ne sera plus modifiée par cet import. (grace au "serialNumber").
+
+>Réservé à un public averti. Il n'y aura aucun support pour ces configurations de plugins supplémentaires et imports.
+
+### Dépannage
 
 * *Réparer* :  Permet une réparation de Homebridge en modifiant les identifiants. 
 
@@ -137,32 +178,6 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 * *Réinstaller* : Supprime et réinstalle complètement Homebridge SANS modifier les identifiants et SANS supprimer le cache.
 
 >A n'effectuer que sur conseil d'un membre du forum
-
-* *Gérer les plugins pour Homebridge* : Permet de gérer les modules npm homebridge-xxx installés sur le système.
-
-* *Importer Cameras du plugin Hikvision (BETA)* : Permet d'importer automatiquement les caméras du plugin Hikvision dans les plateformes supplémentaires (En test, à vérifier).
-
-* *Importer Cameras de Synology Surveillance Station (BETA)* : Permet d'importer automatiquement les caméras du plugin Synology Surveillance Station dans les plateformes supplémentaires (En test, à vérifier).
-
-* *Importer Cameras du plugin Camera (BETA)* : Permet d'importer automatiquement les caméras du plugin Camera dans les plateformes supplémentaires (En test, à vérifier).
-
->L'importation risque de vous faire un doublon si vous avez déjà inclu votre caméra précédemment, une fois importée, une caméra ne sera plus modifiée par cet import. (grace au "serialNumber"). Pour le plugin Camera, la caméra doit avoir le champ "URL de flux" rempli.
-
-* *Plateforme Homebridge supplémentaire* : Permet de rajouter manuellement un plugin Homebridge de type plateforme (homebridge-camera-ffmpeg ou homebridge-nest par exemple).
-
-* *Accessoire Homebridge supplémentaire* : Permet de rajouter manuellement un plugin Homebridge de type accessoire (homebridge-freemote par exemple).
-
-* *Lancer l'interface de configuration Config-UI-X (Local seulement)* : Permet de lancer l'interface de homebridge-config-ui-x qui est maintenant pré-installée et configurée. Les modifications effectuées dans cette interface sont maintenant prises en compte. Excepté : celles sur homebridge-jeedom, sur le bridge, sur homebridge-config-ui-x et la mise à jour de Homebridge qui est plus que déconseillée (en fait elle installe un second homebridge sur votre système !!!) (Si vous l'avez fait, relancez les dépendances, elles remettront tout en ordre). Si vous ne voyez pas l'interface, tentez avec http://votreIP:33221/
-
-> **IMPORTANT** : l'interface Config-UI-X demande toujours de se connecter (l'option pour désactiver l'authentification a été retirée : cette interface est accessible depuis tout votre réseau et permet de modifier Homebridge). Si vous ne vous êtes jamais connecté, c'est par défaut : Utilisateur : admin et mot de passe : admin. **Changez ce mot de passe** dans Config-UI-X, le menu trois points en haut à droite > Comptes Utilisateurs. Si vous vous êtes déjà connecté avant, votre cookie reste valide tant que vous ne vous êtes pas déconnecté.
-
->Réservé à un public averti. Il n'y aura aucun support pour ces configurations de plugins supplémentaires et imports.
-
-* *Activer le debug intégré de homebridge (très verbeux) et de ses plugins* : Permet d'activer le mode de debug complet de Homebridge et des autres plugins, rarement nécessaire donc il est maintenant séparé pour augmenter la lisibilité du log, même en débug. (Il s'agit du mode DEBUG=* de Homebridge, un redémarrage du démon est nécessaire)
-
-* *Envoyer les nouveaux équipements Jeedom dans Homebridge par défaut* : Nouveau comportement, en décochant cette case, tout nouvel équipement ajouté à Jeedom ne sera pas ajouté à Homebridge au prochain redémarrage du démon. Il faudra cocher manuellement la case devant le nom de l'équipement (voir chapitre suivant). Coché par défaut pour coller au précédent comportement.
-
-* *Activer les graphiques dans Eve (Alpha)* : Permet de relever les données pour être utilisées dans Eve en tant que graphiques. (Aucun Support) Fonctionne seulement pour Température, Humidité, Pression, Porte/Fenêtre, Présence.  Les graphiques ont été développés par ingénierie inversée des composants Elgato Eve et il peut y avoir des incohérences. Les données des graphiques sont les données collectées lorsque le démon Homebridge est démarré, il peut donc manquer certaines informations. Les graphiques sont uniquement à titre informatif.
 
 
 Une fois les cases *nom Homebridge et PIN Homebridge* correctement renseignées, la configuration se finalise en cliquant sur **Sauvegarder**. Le démon redémarre.
