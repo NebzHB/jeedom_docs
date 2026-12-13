@@ -11,6 +11,9 @@ Changelog
 
 En Beta
 -------
+- Plugins pour Homebridge : nouvelle fenêtre. On recherche un plugin avant de l'installer (version, description, liens npm et GitHub, compatibilité avec votre installation), les plugins installés sont dans un tableau avec *Mettre à jour* et *Désinstaller*, et un bouton vérifie les mises à jour disponibles. À la désinstallation, la configuration qui utilisait le plugin peut être supprimée en même temps.
+- **Sécurité** : le nom d'un plugin à installer est maintenant vérifié avant d'être transmis à npm.
+- Plateformes et accessoires supplémentaires : une seule fenêtre avec deux onglets, et chaque configuration dans son propre bloc, vérifié pendant la saisie (plus besoin de les séparer par « | », et un « | » dans un mot de passe ou une adresse ne pose plus de problème). Vos configurations actuelles sont reprises automatiquement.
 - Boutons de dépannage (Réparer, Réinstaller…) : la confirmation explique ce qui va se passer et quoi faire avant et après. Après une réparation, gardez le nouveau nom du pont (« … Repaired xx ») : il évite que l'iPhone confonde le nouveau pont avec l'ancien.
 - **IMPORTANT – Sécurité** : l'authentification de l'interface Config-UI-X est maintenant toujours active (l'option pour la désactiver est retirée). Si vous l'aviez désactivée, l'interface vous demandera de vous connecter : par défaut admin / admin si vous n'avez jamais créé de compte. **Changez ce mot de passe** (Config-UI-X > menu trois points en haut à droite > Comptes Utilisateurs).
 - **Sécurité** : le petit serveur de Homebridge qui reçoit les réglages de Jeedom (niveau de log) n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait changer le niveau de log de Homebridge.
