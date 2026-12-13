@@ -10,6 +10,8 @@ Si no se indica nada, probablemente se trate de una pequeña actualización orto
 
 ## 13-12-2026
 - Notificaciones de homepTalk enviadas una tras otra: la segunda ya no vuelve a reproducir al finalizar una canción que estaba en pausa
+- Demonio: prioridad ligeramente menor en el equipo (nice 10 en lugar de 19), para mantener la capacidad de respuesta cuando Jeedom está en funcionamiento (comandos, avisos)
+- Traducciones actualizadas (inglés, alemán, español, italiano, portugués)
 
 ## 08-12-2026
 - Seguridad: el demonio ya solo acepta solicitudes de Jeedom, en el mismo equipo (127.0.0.1) y con la clave API del complemento. Antes, cualquier dispositivo de la red podía controlarlo (ejecutar un comando en tu Apple TV y HomePod, un aviso, un emparejamiento o detenerlo).

@@ -10,6 +10,8 @@ Se non è specificato nulla, probabilmente si tratta di un piccolo aggiornamento
 
 ## 13-12-2026 - beta
 - Notifiche homepTalk inviate in rapida successione: la seconda non riavvia più, al termine, un brano musicale che era stato messo in pausa
+- Demonio: priorità leggermente meno ridotta sul dispositivo (nice 10 invece di 19), per garantire una buona reattività quando Jeedom è in esecuzione (comandi, notifiche)
+- Traduzioni aggiornate (inglese, tedesco, spagnolo, italiano, portoghese)
 
 ## 08-12-2026 - beta
 - Sicurezza: il demone ora accetta solo le richieste provenienti da Jeedom, sulla stessa macchina (127.0.0.1) e con la chiave API del plugin. In precedenza, qualsiasi dispositivo della rete poteva controllarlo (eseguire un comando su Apple TV e HomePod, un annuncio, un accoppiamento o spegnerlo)

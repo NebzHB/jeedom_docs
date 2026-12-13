@@ -48,7 +48,7 @@ Il plugin utilizza un demone Python, che mantiene una connessione con ciascun di
 - lo stato (riproduzione, volume, modalità standby, funzioni disponibili) viene ricevuto **in tempo reale**, senza che Jeedom debba interrogare i dispositivi;
 - la **copertina** viene recuperata non appena cambia il brano. Se il dispositivo non la fornisce, viene cercata altrove: su Spotify per un brano Spotify, su Apple per un brano Apple Music trasmesso tramite AirPlay dall'app Musica di un iPhone, iPad o Mac. Un file personale trasmesso tramite AirPlay mantiene l'immagine predefinita;
 - ogni comando restituisce il proprio **risultato effettivo** (vedere la sezione «Notifiche»);
-- risorse ridotte: un unico processo, circa 72 MB per dispositivo e qualche MB in più per ogni dispositivo aggiuntivo (circa 100 MB per 13 dispositivi), e meno dello 0,5% della potenza di elaborazione.
+- risorse minime: un unico processo, circa 72 MB per dispositivo e qualche MB in più per ogni dispositivo aggiuntivo (circa 100 MB per 13 dispositivi), e meno dello 0,5% della potenza del processore. Funziona con una priorità leggermente ridotta: dà la precedenza a Jeedom, pur rimanendo reattivo anche quando il sistema è sotto carico.
 
 Il suo log è **aTVremote_daemon**. All'avvio, mostra la data del file e la versione di pyatv, quindi «Connessione riuscita!» per ogni dispositivo.
 
@@ -177,6 +177,7 @@ Con il plugin **homepTalk**, i suoi comandi sugli HomePod (comando **Parla**, su
 - Durante la riproduzione dell'annuncio, il widget mostra **Annuncio** come tipo di contenuto multimediale, il testo dell'annuncio come titolo e l'**icona di homepTalk** come copertina.
 - Dopo l'annuncio, il volume torna normale e **la riproduzione riprende**: musica, radio, audio trasmesso da una Apple TV, film dall'Home Cinema. Un HomePod che faceva parte di un gruppo multiroom viene reinserito nel gruppo.
 - **Coppia stereo**: l'annuncio proviene dall'HomePod che funge da capofila della coppia. **Home Cinema**: l'annuncio proviene da un HomePod in primo piano e il suo volume viene applicato all'intero sistema Home Cinema per tutta la durata dell'annuncio; il film viene messo in pausa e poi riprende.
+- **Più annunci consecutivi** vengono riprodotti uno dopo l'altro, e ciò che era in riproduzione prima del primo riprende dopo l'ultimo (un brano in pausa rimane in pausa).
 - **Pausa** o **Pulsante Stop** interrompono l'annuncio.
 - Annuncio relativo all'unico HomePod in grado di gestire un gruppo multiroom durante la riproduzione di Apple Music: la musica può passare a un altro brano.
 

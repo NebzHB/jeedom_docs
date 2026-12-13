@@ -10,6 +10,8 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 
 ## 13-12-2026
 - homepTalk notifications sent in quick succession: the second one no longer resumes a song that was on pause when it ends
+- Daemon: slightly lower priority on the machine (nice 10 instead of 19), to remain responsive when Jeedom is loaded (commands, announcements)
+- Updated translations (English, German, Spanish, Italian, Portuguese)
 
 ## 08-12-2026
 - Security: The daemon now only accepts requests from Jeedom, on the same machine (127.0.0.1) and using the plugin's API key. Previously, any device on the network could control it (issue a command on your Apple TV and HomePod, play an announcement, pair a device, or stop it).

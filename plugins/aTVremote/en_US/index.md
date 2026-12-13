@@ -48,7 +48,7 @@ The plugin uses a Python daemon, which maintains a connection with each device:
 - The status (playback, volume, standby, available functions) is received **in real time**, without Jeedom needing to query the devices;
 - The **cover art** is retrieved as soon as the song changes. If the device doesn't provide it, it's fetched from elsewhere: from Spotify for a Spotify song, from Apple for an Apple Music song streamed via AirPlay from the Music app on an iPhone, iPad, or Mac. A personal file streamed via AirPlay retains the default image;
 - Each command returns its **true result** (see the “Notifications” section);
-- Low resource usage: a single process, about 72 MB per device, plus a few more MB per device (about 100 MB for 13 devices), and less than half a percent of CPU usage.
+- Low resource usage: a single process, about 72 MB per device plus a few more MB per device (about 100 MB for 13 devices), and less than half a percent of CPU usage. It runs with a slightly reduced priority: it lets Jeedom take precedence, while remaining responsive even when the machine is under load.
 
 Its log is **aTVremote_daemon**. Upon startup, it displays the date of its file and the version of pyatv, followed by “Connected successfully!” for each device.
 
@@ -177,6 +177,7 @@ With the **homepTalk** plugin, its announcements on HomePods (**Speak** commands
 - During the ad, the widget displays **Ad** as the media type, the ad text as the title, and the **homepTalk icon** as the thumbnail.
 - After the announcement, the volume returns and **whatever was playing resumes**: music, radio, audio streamed from an Apple TV, or a movie from the home theater. A HomePod that was part of a multiroom group is added back to it.
 - **Stereo Pair**: The announcement comes from the HomePod that’s leading the pair. **Home Theater**: It comes from a front HomePod, and its volume applies to the entire home theater system for the duration of the announcement; the movie pauses and then resumes.
+- **Multiple announcements in a row** are played one after another, and whatever was playing before the first one resumes after the last one (music that was paused remains paused).
 - **Pause** or **Stop** stops the announcement.
 - Announcement regarding the only HomePod that can control a multiroom group while playing Apple Music: the music can skip to another song.
 
