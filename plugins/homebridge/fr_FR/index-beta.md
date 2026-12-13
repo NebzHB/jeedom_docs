@@ -113,6 +113,8 @@ Pour créer le pont Homebridge, il faut aller dans la rubrique "Gestion", et cli
 
 La page de configuration est organisée en sections : le bandeau d'état en haut, puis **Appairage**, **Options**, **Outils** et **Dépannage** (repliée, cliquez sur son titre pour l'ouvrir).
 
+![page-configuration](../images/hb2-page-configuration.png)
+
 ### Bandeau d'état
 
 En haut de la page, le bandeau indique si Homebridge peut fonctionner :
@@ -204,7 +206,9 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 ### Dépannage
 
-Section repliée : cliquez sur *Dépannage* pour l'ouvrir.
+Les boutons de réparation ne sont pas visibles d'emblée : la section est repliée en bas de la page, **cliquez sur *Dépannage* pour la déplier** et faire apparaître les boutons.
+
+![depannage](../images/hb2-depannage.png)
 
 * *Réparer* : Recrée le pont HomeKit : nouvel identifiant, nouveau nom (« Jeedom Repaired xx »), cache des accessoires effacé. Le PIN ne change pas. Une confirmation explique ce qui va se passer.
 
@@ -761,11 +765,11 @@ FAQ
 
 >Pour inclure votre Jeedom dans HomeKit, via une application compatible (par exemple Maison ou Eve), vérifiez que votre appareil iOS est connecté au même réseau que votre Jeedom. (Il ne peut y avoir **aucun routage** entre jeedom et votre appareil iOS)
 
-![config-pluginhb](../images/config-pluginhb.png)
+![page-configuration](../images/hb2-page-configuration.png)
 
 **-> Le démon Homebridge ne veut pas démarrer !**
 
->Vérifiez que vous disposez de la dernière version des dépendances. En cas de doute, il est possible de les réinstaller en cliquant sur "Relancer". Si la réinstallation des dépendances ne fonctionne pas ou indique une erreur dans le log des dépendances, cliquez sur "Réparer et Réinstaller".
+>Vérifiez que vous disposez de la dernière version des dépendances. En cas de doute, il est possible de les réinstaller en cliquant sur "Relancer". Si la réinstallation des dépendances ne fonctionne pas ou indique une erreur dans le log des dépendances, dépliez la section *Dépannage* en bas de la page de configuration du plugin et cliquez sur *Réparer & réinstaller*.
 
 ![dependances-homebridge](../images/dependances-homebridge.png)
 
@@ -800,7 +804,7 @@ FAQ
 3. Si vous n'avez pas de concentrateur HomeKit (iPad(si ancienne infra homekit)/AppleTV/HomePod), vérifiez que vous êtes connecté au même réseau que votre Jeedom. (Pas de routage supporté par le protocol HomeKit)
 4. Si ce n'est pas réglé, relancez votre box/routeur.
 5. Si ce n'est pas réglé, vérifiez que le démon est activé. Si ce n'est pas le cas, redémarrez le. Vérifiez qu'il n'y a aucune erreur dans le log.
-6. Si ce n'est pas réglé, lancez une réparation dans la configuration du plugin (il faut retirer le pont dans Maison).
+6. Si ce n'est pas réglé, lancez une réparation : bouton *Réparer* de la section *Dépannage* (à déplier) en bas de la configuration du plugin (il faut retirer le pont dans Maison).
 7. Si ce n'est pas réglé, vous avez un problème réseau, veillez à activer le multicast/multicast DNS/mDNS sur tout le trajet entre Jeedom et votre iPhone/iPad/... et votre concentrateur HomeKit (iPad(si ancienne infra homekit)/AppleTV/HomePod). Aucun routage entre ces trois périphériques n'est supporté. Testez aussi le paramètre IGMP Snooping, s'il est activé, désactivez-le et inversément (mais gardez une cohérence entre vos périphériques). 
 
 >Beaucoup d'informations se trouvent dans les logs, le prochain chapitre vous expliquera comment les analyser.
