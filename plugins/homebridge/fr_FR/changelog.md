@@ -19,6 +19,7 @@ En Beta
 - Si Homebridge n'arrive pas à joindre Jeedom par 127.0.0.1, le log explique pourquoi : 127.0.0.1 absent des IP blanches, ou accès interne de Jeedom en https (non supporté : repassez-le en http).
 - Correction : en ouvrant une deuxième pièce dans le plugin, sa fenêtre de configuration ne fonctionnait plus correctement (erreur JavaScript).
 - Page de configuration du plugin réorganisée : état de la connexion en haut, appairage, options, outils, et les actions de dépannage regroupées dans une section repliable.
+- Page de configuration : on voit maintenant si le pont est ajouté dans l'application Maison, et l'état en haut de page se met à jour tout seul (plus besoin de rafraîchir).
 
 04-12-2026
 ----------

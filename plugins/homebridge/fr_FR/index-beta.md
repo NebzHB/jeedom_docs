@@ -115,6 +115,8 @@ La page de configuration est organisée en sections : l'état de la connexion en
 
 En haut, le bandeau indique l'adresse par laquelle Homebridge joint Jeedom (http://127.0.0.1, sur la même machine) : vert si tout va bien, orange ou rouge avec le problème à corriger sinon.
 
+Ce bandeau et l'état d'appairage se mettent à jour tout seuls toutes les 5 secondes : après une correction (adresse, IP blanches, dépendances…) ou un appairage depuis l'iPhone, inutile de rafraîchir la page.
+
 ### Appairage
 
 Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
@@ -127,6 +129,8 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 >Le changement de nom Homebridge obligera à reconfigurer les applications HomeKit.
 
 * *PIN Homebridge* : Permet de personnaliser le code PIN Homebridge. Le PIN et le QR code peuvent être scannés avec l'iPhone depuis l'application Maison.
+
+* À côté du titre, une étiquette indique si le pont est déjà ajouté dans l'application Maison : verte *Appairé* ou grise *Pas encore appairé*. Une fois appairé, le QR code n'est plus affiché (il ne sert plus) ; le PIN reste visible pour ajouter les plateformes et accessoires supplémentaires.
 
 
 >Les PIN suivants ne sont pas acceptés par Apple : 000-00-000, 111-11-111 -> 999-99-999, 123-45-678, 876-54-321. Son changement obligera la reconfiguration des applications HomeKit.
