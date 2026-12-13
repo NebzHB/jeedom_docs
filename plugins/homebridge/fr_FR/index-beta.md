@@ -170,11 +170,21 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 > **IMPORTANT** : l'interface Config-UI-X demande toujours de se connecter (l'option pour désactiver l'authentification a été retirée : cette interface est accessible depuis tout votre réseau et permet de modifier Homebridge). Si vous ne vous êtes jamais connecté, c'est par défaut : Utilisateur : admin et mot de passe : admin. **Changez ce mot de passe** dans Config-UI-X, le menu trois points en haut à droite > Comptes Utilisateurs. Si vous vous êtes déjà connecté avant, votre cookie reste valide tant que vous ne vous êtes pas déconnecté.
 
-* *Plugins pour Homebridge* : Permet d'installer et gérer d'autres plugins Homebridge (modules npm homebridge-xxx). Lisez la documentation de chaque plugin avant de l'ajouter.
+* *Plugins pour Homebridge* : Permet d'installer et gérer d'autres plugins Homebridge (modules npm homebridge-xxx). Lisez la documentation de chaque plugin avant de l'ajouter. La fenêtre affiche les versions de Node.js et de Homebridge utilisées, puis :
+  * *Installer un plugin* : tapez son nom (`xxx`, `homebridge-xxx` ou `@auteur/homebridge-xxx`) puis *Rechercher*. Une fiche indique sa dernière version, sa description, des liens vers sa page npm et son GitHub, et s'il annonce être compatible avec votre Node.js et votre Homebridge. Cliquez ensuite sur *Installer* ;
+  * *Plugins installés* : un tableau avec, pour chaque plugin, sa version et ses liens npm / GitHub, et les boutons *Mettre à jour* et *Désinstaller*. *Vérifier les mises à jour* indique ceux qui ont une nouvelle version (npm est lent, c'est normal) ;
+  * à la désinstallation, si une plateforme ou un accessoire supplémentaire utilise ce plugin, la confirmation le signale et propose de supprimer aussi sa configuration (sans son plugin, Homebridge l'ignore ou refuse de démarrer) ;
+  * en bas, en petit : les plugins gérés par le plugin Jeedom (homebridge-jeedom, Config-UI-X…), mis à jour avec les dépendances.
 
-* *Plateforme supplémentaire* : Permet d'ajouter une plateforme Homebridge en collant sa configuration, fournie par la documentation de son plugin (homebridge-camera-ffmpeg ou homebridge-nest par exemple).
+  Après une installation ou une désinstallation, la fenêtre propose de redémarrer le démon.
 
-* *Accessoire supplémentaire* : Permet d'ajouter un accessoire Homebridge en collant sa configuration, fournie par la documentation de son plugin (homebridge-freemote par exemple).
+* *Plateforme supplémentaire* et *Accessoire supplémentaire* : ouvrent la même fenêtre, sur l'onglet *Plateformes* ou *Accessoires*. Chaque configuration (fournie par la documentation de son plugin : homebridge-camera-ffmpeg ou homebridge-nest pour une plateforme, homebridge-freemote pour un accessoire par exemple) est dans son propre bloc :
+  * le titre du bloc reprend son nom, avec le plugin qui la gère quand il est reconnu (« probable » s'il est seulement deviné d'après le nom) ;
+  * chaque bloc est vérifié pendant la saisie : JSON invalide, tableau `"platforms"` collé en entier au lieu de l'objet qu'il contient, plateforme collée dans l'onglet Accessoires (ou l'inverse)… ;
+  * *Mettre en forme* réindente le JSON, la flèche replie ou déplie le bloc, la corbeille le supprime ;
+  * *Ajouter une plateforme* (ou *un accessoire*) crée un nouveau bloc vide.
+
+  *Sauvegarder* enregistre les deux onglets (impossible tant qu'un bloc est en erreur), puis propose de redémarrer le démon.
 
 >Ces trois outils sont des fonctions avancées, sans support : une confirmation est demandée avant de les ouvrir.
 
@@ -638,9 +648,9 @@ Première Méthode (Via la config du plugin)
 Pour ajouter un *plugin pour homebridge*, il faut d'abord trouver le plugin qui vous convient... pour ce faire il faut faire une recherche dans cette liste : [http://www.homebridge.io](http://www.homebridge.io){:target="_blank" rel="noopener"} puis dans "Find a plugin" ( il y en a des centaines !!). Vous en trouverez peut être plusieurs, comparez les et regardez ceux qui ont été mis à jour récemment, ceux qui sont toujours actifs, ceux qui ont les fonctionnalités que vous désirez. 
 ![findAPlugin.png](../images/findAPlugin.png)
 
-Une fois que vous avez trouvé celui qui vous convient, il faut aller dans la configuration du *plugin homebridge* et cliquer sur le bouton "Gérer les *plugins pour Homebridge*". ![manageHomebridgePlugins](../images/manageHomebridgePlugins.png) 
+Une fois que vous avez trouvé celui qui vous convient, il faut aller dans la configuration du *plugin homebridge* et cliquer sur le bouton "*Plugins pour Homebridge*". ![manageHomebridgePlugins](../images/manageHomebridgePlugins.png) 
 
-Le début est déjà noté (puisque tous les *plugins pour homebridge* commencent par le mot homebridge-), ajoutez donc le reste du nom du plugin derrière le homebridge- deja existant et cliquer sur "Installer".
+Tapez le nom du plugin (avec ou sans le début homebridge-, ou @auteur/homebridge-xxx pour un plugin publié sous le nom de son auteur), cliquez sur "Rechercher", vérifiez sur la fiche qu'il annonce être compatible avec votre installation, puis cliquez sur "Installer".
 
 ![installPlugin](../images/installPlugin.png)
 
@@ -648,7 +658,7 @@ Première étape effectuée ;-) sur la page github du *plugin pour homebridge* q
 
 ![noNPM](../images/noNPM.png)
 
-Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, il faut la recopier dans les **Plateformes supplémentaires** ou **Accessoires supplémentaires** que vous trouverez dans la configuration du plugin homebridge.
+Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, il faut la recopier dans un nouveau bloc de l'onglet **Plateformes** ou **Accessoires** (boutons *Plateforme supplémentaire* / *Accessoire supplémentaire* de la configuration du plugin homebridge, puis *Ajouter une plateforme* ou *Ajouter un accessoire*).
 
 ![platformAccessories](../images/platformsAccessories.png)
 
@@ -662,11 +672,9 @@ Dans ce cas là, il faut l'ajouter dans les **Accessoires supplémentaires**
 
 ![onlyPlatform](../images/onlyPlatform.png)![onlyAccessory](../images/onlyAccessory.png)
 
->Attention, si vous avez déjà d'autres plateformes (ou accessoires), il faut les séparer par le caractère \| (qui s'appelle pipe).
+>Chaque plateforme (ou accessoire) a son propre bloc : pour en ajouter une autre, cliquez sur *Ajouter une plateforme*, il n'y a plus de séparateur à mettre.
 
-![pipe](../images/pipe.png)
-
->Attention, le format json est assez difficile à écrire, recopiez bien les " et les , à la fin des lignes etc !!! Un validateur vous aidera.
+>Attention, le format json est assez difficile à écrire, recopiez bien les " et les , à la fin des lignes etc !!! Chaque bloc est vérifié pendant la saisie et indique l'erreur.
 
 ![notValid](../images/notValid.png)
 
@@ -1296,7 +1304,7 @@ Remplacer les valeurs xxx.xxx.xxx.xxx par l'adresse IP la caméra et Local_Acces
 
 ### Configurer plusieurs caméras (ou plateformes) #
 
-Pour configurer plusieurs plateformes, il suffit de mettre une barre &#124; entre les deux configurations.
+Pour configurer plusieurs plateformes, il suffit de mettre chaque configuration dans son propre bloc (*Ajouter une plateforme*).
 Pour configurer plusieurs caméras, il faut les placer toutes les deux dans le tableau "**cameras**" séparées par une virgule (ou par simplicité, dans une nouvelle platform: "Camera-ffmpeg", elles seront fusionnées automatiquement.
 
 <pre><code>{
@@ -1325,9 +1333,11 @@ Pour configurer plusieurs caméras, il faut les placer toutes les deux dans le t
 	  }
 	}
   ]
-}
-|
-{
+}</code></pre>
+
+Et, dans un autre bloc :
+
+<pre><code>{
     "platform": "Alexa",
     "name": "Alexa",
     "username": "....",
@@ -1335,8 +1345,6 @@ Pour configurer plusieurs caméras, il faut les placer toutes les deux dans le t
 }</code></pre>
 
 **Cela est également valable pour toute autre plateforme comme le thermostat NEST, alexa ou google smarthome par exemple.**
-
-**Si vous avez un &#124; quelque part dans votre plateforme, celui-ci peut être donc confondu avec une séparation de plateforme, dans ce cas, il faut le remplacer par [pipe]**
 
 ### Migration des caméras dans homebridge-camera-ffmpeg > 2.0.0 #
 
