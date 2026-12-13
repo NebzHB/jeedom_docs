@@ -48,7 +48,7 @@ El complemento utiliza un demonio de Python, que mantiene una conexión con cada
 - el estado (reproducción, volumen, modo de espera, funciones disponibles) se recibe **en tiempo real**, sin que Jeedom tenga que consultar los dispositivos;
 - la **carátula** se recupera en cuanto cambia la canción. Cuando el dispositivo no la proporciona, se busca en otro sitio: en Spotify para una canción de Spotify, en Apple para una canción de Apple Music enviada por AirPlay desde la app Música de un iPhone, un iPad o un Mac. Un archivo personal enviado por AirPlay mantiene la imagen por defecto;
 - cada comando devuelve su **resultado real** (véase la sección «Notificaciones»);
-- Pocos recursos: un único proceso, unos 72 MB por dispositivo y unos pocos MB más por cada dispositivo adicional (unos 100 MB para 13 dispositivos), y menos del 0,5 % de la capacidad del procesador.
+- Pocos recursos: un único proceso, unos 72 MB por dispositivo y unos pocos MB más por cada dispositivo adicional (unos 100 MB para 13 dispositivos), y menos del 0,5 % de la CPU. Funciona con una prioridad ligeramente reducida: da prioridad a Jeedom, pero sigue respondiendo con rapidez incluso cuando el equipo está muy cargado.
 
 Su registro es **aTVremote_daemon**. Al iniciarse, muestra la fecha de su archivo y la versión de pyatv, y a continuación «¡Conectado con éxito!» para cada dispositivo.
 
@@ -177,6 +177,7 @@ Con el complemento **homepTalk**, sus avisos en los HomePod (comando **Habla**, 
 - Durante el anuncio, el widget muestra **Anuncio** como tipo de contenido, el texto del anuncio como título y el **icono de homepTalk** como portada.
 - Tras el aviso, vuelve el volumen y **se reanuda lo que se estaba reproduciendo**: música, radio, sonido enviado desde un Apple TV, película del Home Cinema. Se vuelve a incorporar un HomePod que formaba parte de un grupo multiroom.
 - **Pareja estéreo**: el anuncio sale del HomePod que lidera la pareja. **Home Cinema**: sale de un HomePod situado en la parte delantera, y su volumen se aplica a todo el Home Cinema mientras dura el anuncio; la película se pone en pausa y luego se reanuda.
+- **Varios anuncios consecutivos** se reproducen uno tras otro, y lo que se estaba reproduciendo antes del primero se reanuda tras el último (la música que estaba en pausa permanece en pausa).
 - **Pausa** o **Botón de parada** detienen el anuncio.
 - Anuncio sobre el único HomePod que controla un grupo multiroom mientras se reproduce música de Apple Music: la música puede continuar con otra canción.
 

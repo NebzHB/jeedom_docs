@@ -10,6 +10,8 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 
 ## 13.12.2026 – Beta
 - Hintereinander gesendete homepTalk-Meldungen: Die zweite Meldung startet am Ende nicht mehr die Musik, die zuvor pausiert war
+- Dämon: Etwas geringere Priorität auf dem Rechner (Nice-Wert 10 statt 19), um auch beim Laden von Jeedom reaktionsfähig zu bleiben (Befehle, Ansagen)
+- Aktualisierte Übersetzungen (Englisch, Deutsch, Spanisch, Italienisch, Portugiesisch)
 
 ## 08.12.2026 – Beta
 - Sicherheit: Der Daemon akzeptiert nun nur noch Anfragen von Jeedom, die vom selben Rechner (127.0.0.1) stammen und den API-Schlüssel des Plugins enthalten. Zuvor konnte jedes Gerät im Netzwerk ihn steuern (einen Befehl auf Ihrem Apple TV und HomePod auslösen, eine Ansage abspielen, eine Kopplung durchführen oder ihn stoppen).

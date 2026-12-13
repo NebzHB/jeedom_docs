@@ -10,6 +10,8 @@ Se não for indicado nada, trata-se provavelmente de uma pequena atualização o
 
 ## 13-12-2026
 - Notificações do homepTalk enviadas em rápida sucessão: a segunda já não reinicia, ao terminar, uma música que estava em pausa
+- Demon: prioridade ligeiramente menos reduzida na máquina (nice 10 em vez de 19), para manter a capacidade de resposta quando o Jeedom está a ser carregado (comandos, notificações)
+- Traduções atualizadas (inglês, alemão, espanhol, italiano, português)
 
 ## 08-12-2026
 - Segurança: o daemon agora só aceita pedidos do Jeedom, na mesma máquina (127.0.0.1) e com a chave API do plugin. Antes, qualquer dispositivo da rede podia controlá-lo (executar um comando na sua Apple TV e no HomePod, um anúncio, um emparelhamento ou desligá-lo)

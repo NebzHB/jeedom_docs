@@ -48,7 +48,7 @@ Das Plugin verwendet einen Python-Daemon, der eine Verbindung zu jedem Gerät au
 - Der Status (Wiedergabe, Lautstärke, Standby, verfügbare Funktionen) wird **in Echtzeit** empfangen, ohne dass Jeedom die Geräte abfragen muss;
 - Das **Cover** wird beim Wechseln des Titels abgerufen. Wenn das Gerät es nicht bereitstellt, wird es an anderer Stelle gesucht: bei Spotify für einen Spotify-Titel, bei Apple für einen Apple-Music-Titel, der per AirPlay aus der Musik-App eines iPhones, iPads oder Macs gesendet wird. Eine per AirPlay gesendete eigene Datei behält das Standardbild bei;
 - Jeder Befehl gibt sein **tatsächliches Ergebnis** zurück (siehe Abschnitt „Benachrichtigungen“);
-- Geringer Ressourcenbedarf: ein einziger Prozess, etwa 72 MB pro Gerät und einige MB zusätzlich pro Gerät (etwa 100 MB für 13 Geräte) sowie weniger als ein halbes Prozent der Prozessorleistung.
+- Geringer Ressourcenbedarf: ein einziger Prozess, etwa 72 MB pro Gerät und einige MB zusätzlich pro Gerät (etwa 100 MB für 13 Geräte) sowie weniger als ein halbes Prozent der Prozessorleistung. Er läuft mit etwas reduzierter Priorität: Jeedom hat Vorrang, dennoch bleibt er auch bei hoher Auslastung des Rechners reaktionsschnell.
 
 Sein Log ist **aTVremote_daemon**. Beim Start zeigt er das Datum seiner Datei und die Version von pyatv an, gefolgt von „Erfolgreich verbunden!“ für jedes Gerät.
 
@@ -177,6 +177,7 @@ Mit dem Plugin **homepTalk** werden seine Ansagen auf den HomePods (Befehl **Spr
 - Während der Ansage zeigt das Widget **Ansage** als Medientyp, den angesagten Text als Titel und das **homepTalk-Symbol** als Miniaturbild an.
 - Nach der Ansage kehrt die Lautstärke zurück und **die Wiedergabe wird fortgesetzt**: Musik, Radio, Tonübertragung über Apple TV, Film aus dem Heimkino. Ein HomePod, der Teil einer Multiroom-Gruppe war, wird wieder in diese integriert.
 - **Stereopaar**: Die Ansage kommt vom HomePod, der das Paar anführt. **Heimkino**: Die Ansage kommt von einem vorderen HomePod, und die Lautstärke gilt für das gesamte Heimkino, solange die Ansage läuft; der Film wird angehalten und anschließend fortgesetzt.
+- **Mehrere aufeinanderfolgende Ansagen** werden nacheinander abgespielt, und das, was vor der ersten Ansage lief, wird nach der letzten wieder fortgesetzt (eine angehaltene Musik bleibt angehalten).
 - **Pause** oder **Stopp-Taste** unterbrechen die Ansage.
 - Ankündigung zum einzigen HomePod, der eine Multiroom-Gruppe bei der Wiedergabe von Apple Music-Musik anführt: Die Musikwiedergabe kann mit einem anderen Titel fortgesetzt werden.
 
