@@ -11,7 +11,7 @@ Changelog
 
 En Beta
 -------
-- Plugins pour Homebridge : nouvelle fenêtre. On recherche un plugin avant de l'installer (version, description, liens npm et GitHub, compatibilité avec votre installation), les plugins installés sont dans un tableau avec *Mettre à jour* et *Désinstaller*, et les mises à jour disponibles sont vérifiées à l'ouverture de la fenêtre. À la désinstallation, la configuration qui utilisait le plugin peut être supprimée en même temps.
+- Plugins pour Homebridge : nouvelle fenêtre. On recherche un plugin avant de l'installer (version, description, liens npm et GitHub, compatibilité avec votre installation), les plugins installés sont dans un tableau avec *Mettre à jour* et *Désinstaller*, et les mises à jour disponibles sont vérifiées à l'ouverture de la fenêtre. À la désinstallation, la configuration qui utilisait le plugin peut être supprimée en même temps. Les plugins qui proposent un formulaire peuvent être configurés directement dans Config-UI-X (bouton *Configurer*).
 - **Sécurité** : le nom d'un plugin à installer est maintenant vérifié avant d'être transmis à npm.
 - Plateformes et accessoires supplémentaires : un seul bouton *Plateformes et accessoires* et une fenêtre avec deux onglets, et chaque configuration dans son propre bloc, vérifié pendant la saisie (plus besoin de les séparer par « | », et un « | » dans un mot de passe ou une adresse ne pose plus de problème). Vos configurations actuelles sont reprises automatiquement.
 - Boutons de dépannage (Réparer, Réinstaller…) : la confirmation explique ce qui va se passer et quoi faire avant et après. Après une réparation, gardez le nouveau nom du pont (« … Repaired xx ») : il évite que l'iPhone confonde le nouveau pont avec l'ancien.

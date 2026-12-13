@@ -173,6 +173,7 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 * *Plugins pour Homebridge* : Permet d'installer et gérer d'autres plugins Homebridge (modules npm homebridge-xxx). Lisez la documentation de chaque plugin avant de l'ajouter. La fenêtre affiche les versions de Node.js et de Homebridge utilisées, puis :
   * *Installer un plugin* : tapez son nom (`xxx`, `homebridge-xxx` ou `@auteur/homebridge-xxx`) puis *Rechercher*. Une fiche indique sa dernière version, sa description, des liens vers sa page npm et son GitHub, et s'il annonce être compatible avec votre Node.js et votre Homebridge. Cliquez ensuite sur *Installer* ;
   * *Plugins installés* : un tableau avec, pour chaque plugin, sa version, ses liens npm / GitHub et le bouton *Désinstaller*. Les mises à jour sont vérifiées automatiquement à l'ouverture (« vérification… » dans la colonne Version, npm est lent) : le bouton *Mettre à jour* n'apparaît que si une nouvelle version existe. *Vérifier les mises à jour* relance la vérification ;
+  * *Configurer* (sur les plugins qui proposent un formulaire, la plupart) : ouvre la page Plugins de Config-UI-X, où le plugin se configure avec un formulaire, plus simple que de coller du JSON (réseau local seulement). Après l'installation d'un tel plugin, la fenêtre propose directement d'ouvrir Config-UI-X ; une fois le plugin configuré, redémarrez le démon. Coller sa configuration dans *Plateformes et accessoires* reste possible ;
   * pendant une installation, une mise à jour ou une désinstallation, un encadré « Installation de … » l'indique : ne fermez pas la fenêtre, cela peut prendre plusieurs minutes ;
   * à la désinstallation, si une plateforme ou un accessoire supplémentaire utilise ce plugin, la confirmation le signale et propose de supprimer aussi sa configuration (sans son plugin, Homebridge l'ignore ou refuse de démarrer) ;
   * en bas, en petit : les plugins gérés par le plugin Jeedom (homebridge-jeedom, Config-UI-X…), mis à jour avec les dépendances.
@@ -183,7 +184,8 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
   * le titre du bloc reprend son nom, avec le plugin qui la gère quand il est reconnu (« probable » s'il est seulement deviné d'après le nom) ;
   * chaque bloc est vérifié pendant la saisie : JSON invalide, tableau `"platforms"` collé en entier au lieu de l'objet qu'il contient, plateforme collée dans l'onglet Accessoires (ou l'inverse)… ;
   * *Mettre en forme* réindente le JSON, la flèche replie ou déplie le bloc, la corbeille le supprime ;
-  * *Ajouter une plateforme* (ou *un accessoire*) crée un nouveau bloc vide.
+  * *Ajouter une plateforme* (ou *un accessoire*) crée un nouveau bloc vide ;
+  * si le plugin propose un formulaire, le bouton *Configurer dans Config-UI-X* du bloc l'ouvre : c'est souvent plus simple. Ce qui est enregistré dans Config-UI-X est repris ici au redémarrage du démon.
 
   *Sauvegarder* enregistre les deux onglets (impossible tant qu'un bloc est en erreur), puis propose de redémarrer le démon.
 
@@ -659,7 +661,7 @@ Première étape effectuée ;-) sur la page github du *plugin pour homebridge* q
 
 ![noNPM](../images/noNPM.png)
 
-Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, il faut la recopier dans un nouveau bloc de l'onglet **Plateformes** ou **Accessoires** (bouton *Plateformes et accessoires* de la configuration du plugin homebridge, puis *Ajouter une plateforme* ou *Ajouter un accessoire*).
+Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, si le plugin propose un formulaire dans Config-UI-X (bouton *Configurer* dans *Plugins pour Homebridge*), c'est le plus simple, à faire depuis votre réseau local. Sinon, il faut la recopier dans un nouveau bloc de l'onglet **Plateformes** ou **Accessoires** (bouton *Plateformes et accessoires* de la configuration du plugin homebridge, puis *Ajouter une plateforme* ou *Ajouter un accessoire*).
 
 ![platformAccessories](../images/platformsAccessories.png)
 
