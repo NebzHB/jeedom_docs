@@ -6,9 +6,10 @@ description: Changelog du plugin HomeWizard Energy
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
-# Beta
+# 13-12-2026
 - Sécurité : le démon n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait le piloter (redémarrer un compteur, couper une prise...)
 - Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log)
+- Démon : priorité un peu plus haute (nice 10 au lieu de 19)
 
 # 07-12-2026
 - P1 : le tarif en cours (HP / HC) suit la convention du pays, inversée entre la Belgique et les Pays-Bas. Le pays vient de Configuration > Général > Coordonnées > Pays, sinon du compteur (tarif capacitaire belge), sinon Belgique ; la page de l'équipement indique d'où il vient
