@@ -130,7 +130,7 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 * *PIN Homebridge* : Permet de personnaliser le code PIN Homebridge. Le PIN et le QR code peuvent être scannés avec l'iPhone depuis l'application Maison.
 
-* À côté du titre, une étiquette indique si le pont est déjà ajouté dans l'application Maison : verte *Appairé* ou grise *Pas encore appairé*. Une fois appairé, le QR code n'est plus affiché (il ne sert plus) ; le PIN reste visible pour ajouter les plateformes et accessoires supplémentaires.
+* À côté du titre, une étiquette indique si le pont est déjà ajouté dans l'application Maison : verte *Appairé* ou grise *Pas encore appairé*. Une fois appairé, un rappel s'affiche sous le QR code : les caméras, plateformes et accessoires supplémentaires s'ajoutent avec le PIN, pas avec le QR code.
 
 
 >Les PIN suivants ne sont pas acceptés par Apple : 000-00-000, 111-11-111 -> 999-99-999, 123-45-678, 876-54-321. Son changement obligera la reconfiguration des applications HomeKit.
