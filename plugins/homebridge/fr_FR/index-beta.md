@@ -191,12 +191,14 @@ Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
 Section repliée : cliquez sur *Dépannage* pour l'ouvrir.
 
-* *Réparer* : Recrée le pont HomeKit (nouveaux identifiants).
+* *Réparer* : Recrée le pont HomeKit : nouvel identifiant, nouveau nom (« Jeedom Repaired xx »), cache des accessoires effacé. Le PIN ne change pas. Une confirmation explique ce qui va se passer.
 
 
->Il est préférable de retirer le pont de l'application Maison avant, puis de le rajouter.
+>Retirez d'abord le pont de l'application Maison (Réglages de la maison > Ponts). Après la réparation, ajoutez-le à nouveau (QR code ou PIN) et replacez vos accessoires dans leurs pièces : les scènes et automatisations HomeKit qui les utilisaient sont à refaire.
 
-* *Réparer & réinstaller* : Répare (nouveaux identifiants, cache supprimé), puis réinstalle complètement Homebridge et ses dépendances.
+>**Gardez le nouveau nom du pont** donné par la réparation, ne remettez pas l'ancien nom dans *Nom Homebridge*. Sur le réseau, le pont s'annonce par son nom (Bonjour/mDNS) et l'iPhone garde un moment cette annonce en mémoire. Si le nouveau pont reprend l'ancien nom, l'application Maison peut le confondre avec l'ancien : l'ajout échoue ou le pont reste introuvable. Un nom nouveau oblige tous les appareils à prendre la nouvelle annonce. Vous pouvez ensuite renommer le pont dans l'application Maison sans risque : ça ne change rien sur le réseau.
+
+* *Réparer & réinstaller* : Répare comme *Réparer* (nouvel identifiant, nouveau nom à garder, cache supprimé), puis réinstalle complètement Homebridge et ses dépendances.
 
 >A n'effectuer que sur conseil d'un membre du forum et il faut retirer le pont de l'application "Maison".
 
