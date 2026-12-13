@@ -117,15 +117,30 @@ La page de configuration est organisée en sections : le bandeau d'état en haut
 
 ### Bandeau d'état
 
-En haut de la page, le bandeau indique si Homebridge peut fonctionner :
+En haut de la page, le bandeau indique si Homebridge peut fonctionner. Sa couleur suit le problème le plus grave :
 
 * vert, *Tout est en ordre* ;
-* orange, *À vérifier* : par exemple de nouvelles dépendances disponibles ;
-* rouge, *Problème* : le problème à corriger est indiqué juste en dessous (adresse interne invalide ou en https, Jeedom qui ne répond pas, manque de mémoire…).
+* orange, *À vérifier* ;
+* rouge, *Problème*.
 
-En petit, il rappelle l'adresse par laquelle Homebridge joint Jeedom (http://127.0.0.1, sur la même machine) et la version de homebridge-jeedom.
+Tous les problèmes trouvés sont listés en dessous, du plus grave au moins grave, avec une icône rouge, orange, ou bleue pour une simple information. Quand c'est possible, un bouton permet de corriger directement (*Redémarrer le démon*, *Relancer avahi*). Le bandeau vérifie notamment :
 
-Le bandeau et l'état d'appairage se mettent à jour tout seuls toutes les 5 secondes : après une correction (adresse, IP blanches, dépendances…) ou un appairage depuis l'iPhone, inutile de rafraîchir la page.
+* l'adresse interne de Jeedom (invalide ou en https) et que Jeedom répond à Homebridge (IP blanches) ;
+* que le démon tourne, qu'il ne redémarre pas en boucle et que Homebridge ne plante pas ;
+* que homebridge-jeedom répond, et en combien de temps ;
+* le **nombre d'accessoires** du pont : HomeKit en accepte 149 au maximum, au-delà le pont est refusé ;
+* les **modifications pas encore prises en compte** (options, plateformes, équipements, types génériques, pièces, équipements envoyés ou non à Homebridge…) : redémarrez le démon pour les appliquer ;
+* qu'avahi et D-Bus tournent : sans eux, le pont n'est pas annoncé sur le réseau et l'application Maison ne le trouve pas ;
+* les erreurs de la dernière heure dans les logs homebridge et homebridge_daemon, et l'échec éventuel de la dernière installation des dépendances (log homebridge_dep) ;
+* que Config-UI-X répond ;
+* les nouvelles dépendances disponibles, GMP, la mémoire ;
+* pour information : le debug intégré de Homebridge, le terminal de Config-UI-X ou le log du plugin en debug laissés actifs.
+
+En petit, il rappelle l'adresse par laquelle Homebridge joint Jeedom (http://127.0.0.1, sur la même machine), la version de homebridge-jeedom, son temps de réponse et le nombre d'accessoires du pont.
+
+Le bandeau et l'état d'appairage se mettent à jour tout seuls toutes les 5 secondes (les contrôles les plus lourds, toutes les minutes) : après une correction ou un appairage depuis l'iPhone, inutile de rafraîchir la page.
+
+Ces contrôles sont aussi repris dans la page **Santé** de Jeedom et dans les informations de debug (page d'infos du plugin et message préparé par le bouton *Communauté*).
 
 ### Appairage
 
