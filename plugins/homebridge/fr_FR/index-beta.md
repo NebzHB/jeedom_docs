@@ -121,9 +121,9 @@ En haut de la page, le bandeau indique si Homebridge peut fonctionner. Sa couleu
 
 * vert, *Tout est en ordre* ;
 * orange, *À vérifier* ;
-* rouge, *Problème*.
+* rouge, *Problème* (ou *Problèmes* s'il y en a plusieurs).
 
-Tous les problèmes trouvés sont listés en dessous, du plus grave au moins grave, avec une icône rouge, orange, ou bleue pour une simple information. Quand c'est possible, un bouton permet de corriger directement (*Redémarrer le démon*, *Relancer avahi*). Le bandeau vérifie notamment :
+Tous les problèmes trouvés sont listés en dessous, du plus grave au moins grave, avec une icône rouge ou orange. Quand c'est possible, un bouton permet de corriger directement (*Redémarrer le démon*, *Relancer avahi*). Si le démon est arrêté, démarrez-le avec le bouton du cadre **Démon** de Jeedom, juste au-dessus. Le bandeau vérifie notamment :
 
 * l'adresse interne de Jeedom (invalide ou en https) et que Jeedom répond à Homebridge (IP blanches) ;
 * que le démon tourne, qu'il ne redémarre pas en boucle et que Homebridge ne plante pas ;
@@ -145,7 +145,7 @@ Les simples informations (log en debug, terminal Config-UI-X actif…) apparaiss
 
 Le bandeau et l'état d'appairage se mettent à jour tout seuls toutes les 5 secondes (les contrôles les plus lourds, toutes les minutes) : après une correction ou un appairage depuis l'iPhone, inutile de rafraîchir la page.
 
-Ces contrôles sont aussi repris dans la page **Santé** de Jeedom et dans les informations de debug (page d'infos du plugin et message préparé par le bouton *Communauté*).
+Ces contrôles sont aussi repris dans la page **Santé** de Jeedom (lignes *Accès interne de Jeedom*, *Accessoires sur le pont HomeKit* et *Contrôle Homebridge*, sans les simples informations) et dans les informations de debug (page d'infos du plugin et message préparé par le bouton *Communauté*).
 
 ### Appairage
 
