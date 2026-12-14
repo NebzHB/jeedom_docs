@@ -136,7 +136,12 @@ Tous les problèmes trouvés sont listés en dessous, du plus grave au moins gra
 * les nouvelles dépendances disponibles, GMP, la mémoire ;
 * pour information : le debug intégré de Homebridge, le terminal de Config-UI-X ou le log du plugin en debug laissés actifs.
 
-En petit, il rappelle l'adresse par laquelle Homebridge joint Jeedom (http://127.0.0.1, sur la même machine), la version de homebridge-jeedom, son temps de réponse et le nombre d'accessoires du pont.
+Sous les messages, des pastilles résument l'état (survolez-les pour le détail) :
+
+* l'adresse par laquelle Homebridge joint Jeedom (127.0.0.1, sur la même machine), le temps de réponse de homebridge-jeedom et le nombre d'accessoires du pont avec une jauge (verte, orange à l'approche de 149, rouge au-delà) ;
+* les versions de Homebridge, Config-UI-X, Node.js (celui intégré à Homebridge) et homebridge-jeedom, cette dernière en orange quand une nouvelle version est disponible.
+
+Les simples informations (log en debug, terminal Config-UI-X actif…) apparaissent en pastilles bleues à droite du titre.
 
 Le bandeau et l'état d'appairage se mettent à jour tout seuls toutes les 5 secondes (les contrôles les plus lourds, toutes les minutes) : après une correction ou un appairage depuis l'iPhone, inutile de rafraîchir la page.
 
