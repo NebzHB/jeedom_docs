@@ -11,7 +11,7 @@ Changelog
 
 En Beta
 -------
-- Infos de debug : résumé en haut, catégories dépliables, filtre par équipement et bouton « Copier pour le forum ». Les mots de passe, le PIN et les clés ne sont plus affichés.
+- DebugInfo : résumé en haut, catégories dépliables et colorées, filtre par équipement et bouton « Copier pour le forum ». Les mots de passe, le PIN et les clés ne sont plus affichés.
 - Le bandeau en haut de la configuration du plugin affiche maintenant tous les problèmes détectés, avec un bouton pour corriger quand c'est possible : trop d'accessoires pour HomeKit (149 au maximum), démon qui redémarre en boucle, modifications pas encore prises en compte (il faut redémarrer le démon), avahi arrêté, erreurs récentes dans les logs… Ces contrôles apparaissent aussi dans la page Santé de Jeedom (avec une nouvelle ligne « Accès interne de Jeedom ») et dans les informations de debug. Des pastilles résument l'état (temps de réponse, nombre d'accessoires avec une jauge) et les versions de Homebridge, Config-UI-X, Node.js et homebridge-jeedom.
 - Plugins pour Homebridge : nouvelle fenêtre. On recherche un plugin avant de l'installer (version, description, liens npm et GitHub, compatibilité avec votre installation), les plugins installés sont présentés en cartes avec *Mettre à jour* et *Désinstaller*, et les mises à jour disponibles sont vérifiées à l'ouverture de la fenêtre. À la désinstallation, la configuration qui utilisait le plugin peut être supprimée en même temps. Les plugins qui proposent un formulaire peuvent être configurés directement dans Config-UI-X (bouton *Configurer*).
 - **Sécurité** : le nom d'un plugin à installer est maintenant vérifié avant d'être transmis à npm.
