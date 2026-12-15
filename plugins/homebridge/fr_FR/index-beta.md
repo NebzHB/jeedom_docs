@@ -100,9 +100,10 @@ Ces fichiers peuvent être nécessaires en cas de dysfonctionnement du plugin.
 * DebugInfo : Il ne s'agit pas vraiment d'un Log mais plutôt d'informations de debuggage qui peuvent aider à diagnostiquer votre problème.  Pour avoir ces informations, il faut passer les logs du démon en "Debug" ou en "Info" puis actualiser la fenêtre (F5). A côté de "Configuration" dans le plugin Homebridge, vous avez l'icône DebugInfo qui est apparue. Il vous suffit de cliquer dessus.
   * En haut, un résumé reprend l'état du bandeau de la page de configuration (problèmes, versions, nombre d'accessoires).
   * Chaque catégorie se déplie d'un clic et a son propre bouton de copie ; les plus lentes (Avahi, cache Homebridge…) se remplissent quelques secondes après l'ouverture.
-  * Le champ *Filtrer les équipements* (nom ou id) ne garde que l'équipement concerné, ses commandes et sa pièce.
+  * Le champ *Filtrer les équipements* (nom ou id) ne garde que l'équipement concerné, ses commandes, sa pièce et son accessoire dans le cache Homebridge.
+  * Le *Cache Homebridge* est résumé (une ligne par accessoire) ; filtrez pour voir un accessoire en entier, ou *Télécharger* pour le fichier complet.
   * *Copier pour le forum* prépare un message à coller tel quel sur le forum, une catégorie par bloc dépliable ; avec un filtre, seules les données de l'équipement filtré sont copiées.
-  * Les mots de passe, jetons, clés et le PIN sont masqués, et les codes d'appairage (en bas de la page) ne sont jamais copiés pour le forum.
+  * Les mots de passe, jetons, clés et le PIN sont masqués, et les codes d'appairage (dernière section) ne sont jamais copiés pour le forum.
 
 ![ExempleDebugInfo](../images/debugInfo.png)
 
