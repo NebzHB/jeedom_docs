@@ -71,6 +71,8 @@ Les dépendances sont installées automatiquement par Jeedom dans les 5 min. Ell
 
 Une fois les dépendances installées, le démon se lance (dans les 5 min). Si le statut n'est pas sur "OK", il faut cliquer sur "(Re)Démarrer".
 
+>**Jeedom en container Docker** : le container doit être en réseau *host*, sinon l'application Maison ne trouve pas le pont. Si le container ne fait pas tourner systemd, le plugin lance et surveille Homebridge lui-même (ainsi que D-Bus et avahi) : il n'y a rien à configurer.
+
 ![demon-homebridge](../images/demon-homebridge.png)
 
 Mise à jour manuelle des dépendances

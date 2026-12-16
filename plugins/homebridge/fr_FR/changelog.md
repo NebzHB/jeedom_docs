@@ -11,6 +11,7 @@ Changelog
 
 En Beta
 -------
+- Jeedom en container Docker sans systemd (NAS notamment) : les dépendances s'installent de nouveau et le démon démarre, s'arrête et affiche son état correctement.
 - Équipement avec plusieurs interrupteurs : quand une action On ou Off n'est liée à aucun état, l'avertissement au démarrage le dit clairement (au lieu de « Pas de type générique ») et la fenêtre de la pièce le signale.
 - Page du plugin : une pastille rouge (erreur) ou orange (avertissement) sur les pièces qui ont des équipements à vérifier après le dernier démarrage du démon. Dans la fenêtre d'une pièce, les équipements en erreur sont maintenant en rouge.
 - Équipement renommé : le bandeau de la configuration du plugin prévient avant le redémarrage du démon que l'accessoire sera recréé dans Maison (à replacer dans sa pièce, automatisations à vérifier), et propose de mettre l'ancien nom en pseudo pour l'éviter. Le log de création le signale aussi. L'alerte de la fenêtre d'une pièce ne s'affiche plus que si on change vraiment le nom dans Maison.
