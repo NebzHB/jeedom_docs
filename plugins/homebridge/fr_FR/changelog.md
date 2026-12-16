@@ -11,6 +11,7 @@ Changelog
 
 En Beta
 -------
+- Équipement renommé : le bandeau de la configuration du plugin prévient avant le redémarrage du démon que l'accessoire sera recréé dans Maison (à replacer dans sa pièce, automatisations à vérifier), et propose de mettre l'ancien nom en pseudo pour l'éviter. Le log de création le signale aussi. L'alerte de la fenêtre d'une pièce ne s'affiche plus que si on change vraiment le nom dans Maison.
 - Qualité d'air (Indice Personnalisable) : les seuils sont aussi pris en compte quand la commande est du texte qui contient un nombre, et l'avertissement au démarrage explique mieux ce qui manque.
 - Fenêtre d'une pièce redessinée : une carte par équipement avec ses familles de types génériques et les avertissements du dernier démarrage, recherche et filtre, menu des types génériques qui propose d'abord ceux qui correspondent à la commande, un seul bouton Sauvegarder, puis Redémarrer le démon pour voir les nouveaux avertissements, et un conseil quand une action et son état n'ont pas des types de la même famille.
 - DebugInfo : résumé en haut, catégories dépliables et colorées, filtre par équipement et bouton « Copier pour le forum ». Les mots de passe, le PIN et les clés ne sont plus affichés.
