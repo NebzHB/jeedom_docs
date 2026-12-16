@@ -268,9 +268,9 @@ Chaque équipement a sa carte. Pliée, elle montre l'essentiel :
 
 * l'interrupteur **Envoyer à Homebridge** ;
 * les familles des types génériques choisis (Lumière, Volet, Prise…) et le nombre de commandes qui ont un type générique ;
-* les avertissements de Homebridge au dernier démarrage du démon, par exemple « Pas de type générique "Info/Lumière Etat" » : la carte passe alors en orange. Si vous avez modifié l'équipement depuis, redémarrez le démon pour vérifier que l'avertissement a disparu.
+* les avertissements de Homebridge au dernier démarrage du démon, par exemple « Pas de type générique "Info/Lumière Etat" » : la carte passe alors en orange (en rouge s'il y a une erreur). Le survol de la pastille d'avertissements indique la date de ce démarrage. Si vous avez modifié l'équipement depuis, redémarrez le démon pour vérifier que l'avertissement a disparu.
 
-Le liseré de la carte est vert si l'équipement est envoyé, orange s'il a des avertissements, gris s'il n'a aucun type générique, et bleu s'il est géré par hkControl ou provient de reverseHomebridge.
+Le liseré de la carte est vert si l'équipement est envoyé, orange s'il a des avertissements, rouge s'il a une erreur, gris s'il n'a aucun type générique, et bleu s'il est géré par hkControl ou provient de reverseHomebridge. Tant qu'une carte a des modifications non sauvegardées, tout son cadre est orange. Les familles, le nombre de commandes typées et la mention *Non envoyé* suivent vos choix sans attendre la sauvegarde.
 
 Le menu **⋮** de la carte permet de **renommer l'équipement dans Maison** (pseudo : le nom devient modifiable directement dans l'en-tête de la carte, Entrée pour valider, Échap pour annuler ; on peut aussi cliquer sur le pseudo affiché à côté du nom), d'ouvrir l'équipement dans Jeedom ou de copier ses informations de debug. Si l'équipement est déjà dans Maison sous l'ancien nom, il y est supprimé et recréé : il apparaîtra dans la pièce où se trouve le pont. C'est pareil si l'équipement est renommé dans Jeedom alors qu'il n'a pas de pseudo. Dans ce cas, le bandeau en haut de la configuration du plugin le signale avant le redémarrage du démon (il suffit de mettre l'ancien nom en pseudo pour garder l'accessoire tel quel), et le log de création l'indique au démarrage.
 
@@ -286,9 +286,9 @@ Configuration des types génériques
 Généralités
 ----------
 
-En cliquant sur la carte d'un équipement, ses commandes apparaissent avec leur valeur actuelle et leur type générique, utilisé pour la communication entre votre Jeedom et Homebridge.
+En cliquant sur la carte d'un équipement, ses commandes apparaissent avec leur valeur actuelle et leur type générique, utilisé pour la communication entre votre Jeedom et Homebridge. Pour une commande action liée à un état (champ *Valeur* de l'action dans Jeedom), la colonne de la valeur affiche le nom de cet état, précédé d'une petite chaîne.
 
-Le menu des types génériques propose d'abord ceux qui correspondent à la commande (info ou action, binaire, numérique…), en commençant par ceux de la famille déjà choisie sur l'équipement, puis tous les autres classés par famille. Tapez quelques lettres pour chercher un type. Les types propres à Homebridge portent l'étiquette *Homebridge*.
+Le menu des types génériques propose en **Suggérés** ceux qui correspondent à la commande (info ou action, binaire, numérique…) dans les familles déjà choisies sur l'équipement, avec leur famille en étiquette. Viennent ensuite tous les types classés par famille, celles de l'équipement en premier ; dans chaque famille, ceux qui correspondent à la commande sont en tête et les autres sont grisés (mais restent choisissables). Tapez quelques lettres pour chercher un type. Les types propres à Homebridge portent l'étiquette *Homebridge*.
 
 Si une commande action est liée à son état (champ *Valeur* de l'action dans Jeedom) et que leurs types génériques ne sont pas de la même famille (une action *Interrupteur* sur un état *Prise*, par exemple), un conseil s'affiche sous le tableau. Seule chaque action est comparée à son propre état : un relais multiple avec une lumière et une prise reste cohérent.
 
