@@ -258,22 +258,23 @@ Une fois les champs *Nom Homebridge* et *PIN Homebridge* correctement renseigné
 Ajout des accessoires et scénarios dans Homebridge
 ------------------------------------
 
-Les équipements seront à ajouter manuellement. 
+Les équipements seront à ajouter manuellement : cliquez sur une pièce dans la page du plugin.
 
-![config-piece](../images/config-piece.png)
+En haut de la fenêtre, l'interrupteur **Pièce envoyée à Homebridge** doit être activé. À côté, un résumé indique le nombre d'équipements, ceux envoyés à Homebridge, ceux avec des avertissements et ceux sans type générique. Le champ de recherche (nom d'équipement, pseudo ou nom de commande) et le filtre (*Tous*, *Envoyés*, *Non envoyés*, *Avec avertissements*, *Sans type générique*) aident à s'y retrouver dans une grande pièce.
 
-Assurez-vous que la pièce soit bien activée. (Cocher la case activer la pièce case en haut)
+Chaque équipement a sa carte. Pliée, elle montre l'essentiel :
 
-![choix-acc](../images/choix-acc.png)
+* l'interrupteur **Envoyer à Homebridge** ;
+* les familles des types génériques choisis (Lumière, Volet, Prise…) et le nombre de commandes qui ont un type générique ;
+* les avertissements de Homebridge au dernier démarrage du démon, par exemple « Pas de type générique "Info/Lumière Etat" » : la carte passe alors en orange. Si vous avez modifié l'équipement depuis, redémarrez le démon pour vérifier que l'avertissement a disparu.
 
-![scenario](../images/scenario.png)
+Le liseré de la carte est vert si l'équipement est envoyé, orange s'il a des avertissements, gris s'il n'a aucun type générique, et bleu s'il est géré par hkControl ou provient de reverseHomebridge.
 
-Afin d'ajouter un équipement ou un scénario à Homebridge, il suffit de cocher la case "Envoyer à Homebridge" se trouvant en face de l'équipement. Ensuite, Pour sauvegarder, il suffit de cliquer sur la petite disquette verte ou le bouton Sauvegarder.
-Les scénarios seront créés sous forme d'interrupteurs. En l'activant, vous lancerez le scénario. En le désactivant, vous le stopperez (s'il tournait toujours). L'interrupteur reste activé tant que le scénario tourne.
+Le menu **⋮** de la carte permet de **renommer l'équipement dans Maison** (pseudo), d'ouvrir l'équipement dans Jeedom ou de copier ses informations de debug. Si l'équipement est déjà dans Maison sous l'ancien nom, il y est supprimé et recréé : il apparaîtra dans la pièce où se trouve le pont.
 
-Il est possible de modifier le nom de l'équipement dans Homekit. Si celui-ci est déja installé sous l'ancien nom, il sera supprimé. Un nouvelle accessoire sera alors crée. Il apparaîtra dans la pièce où se situe le pont.
+Les scénarios sont en bas de la fenêtre, chacun avec son interrupteur. Ils deviennent des interrupteurs dans Maison : en l'activant, vous lancez le scénario ; en le désactivant, vous l'arrêtez (s'il tournait toujours). L'interrupteur reste activé tant que le scénario tourne. Chaque scénario compte pour un accessoire (149 au maximum par pont).
 
-![newid](../images/newid.png)
+Le bouton **Sauvegarder** est toujours visible en bas de la fenêtre, avec le nombre de modifications en attente. Si vous fermez la fenêtre avec des modifications non sauvegardées, une confirmation vous le rappelle.
 
 >Si des modifications ont été faites, comme le changement du type générique, la modification d'un paramètre, l'ajout d'un accessoire, il faut impérativement redémarrer le Démon pour la prise en compte dans Homebridge.
 
@@ -283,9 +284,11 @@ Configuration des types génériques
 Généralités
 ----------
 
-En cliquant sur l'équipement, les types génériques utilisés pour la communication entre votre Jeedom et Homebridge apparaissent.
+En cliquant sur la carte d'un équipement, ses commandes apparaissent avec leur valeur actuelle et leur type générique, utilisé pour la communication entre votre Jeedom et Homebridge.
 
-![typegen-1](../images/typegen-1.png)
+Le menu des types génériques propose d'abord ceux qui correspondent à la commande (info ou action, binaire, numérique…), en commençant par ceux de la famille déjà choisie sur l'équipement, puis tous les autres classés par famille. Tapez quelques lettres pour chercher un type. Les types propres à Homebridge portent l'étiquette *Homebridge*.
+
+Certains types génériques ont des réglages en plus (modes d'alarme ou de thermostat, états d'un portail ou d'un garage, seuils de qualité d'air, boutons d'un interrupteur programmable, éclairage adaptatif) : ils apparaissent sous le tableau dès que le type concerné est choisi.
 
 La majorité des types génériques est déjà renseignée. Dans certains cas, une configuration manuelle sera nécessaire (pour le plugin Virtuel ou si le développeur du plugin ne les a pas renseignés).
 
