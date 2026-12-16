@@ -11,6 +11,7 @@ Changelog
 
 En Beta
 -------
+- Thermostat : les modes Éteint et Auto proposés automatiquement dans la fenêtre de la pièce sont maintenant appliqués même sans sauvegarder.
 - Alarme et thermostat : un mode laissé sur « Aucun » (Domicile, Nuit, Climatisation…) n'est plus signalé comme un avertissement, il n'est simplement pas proposé dans Maison.
 - Jeedom en container Docker sans systemd (NAS notamment) : les dépendances s'installent de nouveau et le démon démarre, s'arrête et affiche son état correctement.
 - Équipement avec plusieurs interrupteurs : quand une action On ou Off n'est liée à aucun état, l'avertissement au démarrage le dit clairement (au lieu de « Pas de type générique ») et la fenêtre de la pièce le signale.
