@@ -260,6 +260,8 @@ Ajout des accessoires et scénarios dans Homebridge
 
 Les équipements seront à ajouter manuellement : cliquez sur une pièce dans la page du plugin.
 
+Une pastille sur l'icône d'une pièce signale des équipements à vérifier d'après le dernier démarrage du démon : **rouge** s'il y a une erreur, **orange** s'il n'y a que des avertissements. Le survol de la pièce indique combien d'équipements sont concernés, et le détail est dans la pièce. Pendant un démarrage du démon, la mention « Démarrage du démon en cours… » s'affiche à côté du titre et les pastilles apparaissent à la fin.
+
 En haut de la fenêtre, l'interrupteur **Pièce envoyée à Homebridge** doit être activé. À côté, un résumé indique le nombre d'équipements, ceux envoyés à Homebridge, ceux avec des avertissements et ceux sans type générique. Le champ de recherche (nom d'équipement, pseudo ou nom de commande) et le filtre (*Tous*, *Envoyés*, *Non envoyés*, *Avec avertissements*, *Sans type générique*) aident à s'y retrouver dans une grande pièce.
 
 Chaque équipement a sa carte. Pliée, elle montre l'essentiel :
