@@ -292,6 +292,8 @@ Le menu des types génériques propose en **Suggérés** ceux qui correspondent 
 
 Si une commande action est liée à son état (champ *Valeur* de l'action dans Jeedom) et que leurs types génériques ne sont pas de la même famille (une action *Interrupteur* sur un état *Prise*, par exemple), un conseil s'affiche sous le tableau. Seule chaque action est comparée à son propre état : un relais multiple avec une lumière et une prise reste cohérent.
 
+Si un équipement a plusieurs *Interrupteur Etat*, chaque action *Interrupteur Bouton On/Off* doit avoir son état dans son champ *Valeur* : c'est ainsi que Homebridge sait quel interrupteur elle commande (l'ordre des commandes ne compte pas). Une action sans état lié affiche « Aucun état lié » en orange et un conseil le rappelle sous le tableau.
+
 Certains types génériques ont des réglages en plus (modes d'alarme ou de thermostat, états d'un portail ou d'un garage, seuils de qualité d'air, boutons d'un interrupteur programmable, éclairage adaptatif) : ils apparaissent sous le tableau dès que le type concerné est choisi.
 
 La majorité des types génériques est déjà renseignée. Dans certains cas, une configuration manuelle sera nécessaire (pour le plugin Virtuel ou si le développeur du plugin ne les a pas renseignés).
