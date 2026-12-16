@@ -8,6 +8,9 @@ Se não for indicado nada, trata-se provavelmente de uma pequena atualização o
 
 # Registo de alterações
 
+## 16-12-2026
+- Um dispositivo desligado, desconectado ou que esteja a reiniciar (atualização de um HomePod ou de uma Apple TV…) já não é considerado abandonado se não for detetado imediatamente: o plugin volta a ligar-se automaticamente assim que o dispositivo regressa à rede. Antes, era necessário reiniciar o daemon
+
 ## 13-12-2026
 - Notificações do homepTalk enviadas em rápida sucessão: a segunda já não reinicia, ao terminar, uma música que estava em pausa
 - Demon: prioridade ligeiramente menos reduzida na máquina (nice 10 em vez de 19), para manter a capacidade de resposta quando o Jeedom está a ser carregado (comandos, notificações)

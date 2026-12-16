@@ -26,6 +26,7 @@ Requisitos previos
 - No compatible con: Debian 11 y versiones anteriores, Docker, Jeedom Mini+, Raspberry Pi 1 y 2, Raspberry Zero (armv6) y sistemas de 32 bits (i386).
 - El dispositivo debe estar **en la misma red que Jeedom** (sin enrutamiento: se detecta mediante Bonjour / mDNS).
 - Se recomienda utilizar una **dirección IP fija** para tus Apple TV y HomePod (reserva DHCP). Si cambia, el complemento la sigue automáticamente y se vuelve a conectar a la nueva dirección.
+- Un dispositivo apagado o que se reinicia (por una actualización, etc.) se vuelve a conectar automáticamente en cuanto vuelve a la red, sin necesidad de reiniciar el demonio.
 - Si se detecta en la red un dispositivo compatible (Apple TV 3 y posteriores, HomePod) que aún no se ha añadido, aparecerá una notificación en el centro de mensajes: añádelo mediante la búsqueda de dispositivos del complemento.
 - En el Apple TV: **Ajustes > AirPlay y HomeKit > AirPlay: Sí**, y **Permitir acceso: «Cualquiera» o «Cualquiera en la misma red»**.
 

@@ -8,6 +8,9 @@ Se non è specificato nulla, probabilmente si tratta di un piccolo aggiornamento
 
 # Registro delle modifiche
 
+## 16-12-2026 - beta
+- Un dispositivo spento, scollegato o in fase di riavvio (aggiornamento di un HomePod o di una Apple TV…) non viene più considerato abbandonato se non viene rilevato immediatamente: il plugin si riconnette automaticamente non appena il dispositivo torna in rete. In precedenza, era necessario riavviare il demone
+
 ## 13-12-2026 - beta
 - Notifiche homepTalk inviate in rapida successione: la seconda non riavvia più, al termine, un brano musicale che era stato messo in pausa
 - Demonio: priorità leggermente meno ridotta sul dispositivo (nice 10 invece di 19), per garantire una buona reattività quando Jeedom è in esecuzione (comandi, notifiche)
