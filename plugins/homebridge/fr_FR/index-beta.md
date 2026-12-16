@@ -274,7 +274,7 @@ Le menu **⋮** de la carte permet de **renommer l'équipement dans Maison** (ps
 
 Les scénarios sont en bas de la fenêtre, chacun avec son interrupteur. Ils deviennent des interrupteurs dans Maison : en l'activant, vous lancez le scénario ; en le désactivant, vous l'arrêtez (s'il tournait toujours). L'interrupteur reste activé tant que le scénario tourne. Chaque scénario compte pour un accessoire (149 au maximum par pont).
 
-Le bouton **Sauvegarder** est toujours visible en bas de la fenêtre, avec le nombre de modifications en attente. Si vous fermez la fenêtre avec des modifications non sauvegardées, une confirmation vous le rappelle.
+Le bouton **Sauvegarder** est toujours visible en bas de la fenêtre, avec le nombre de modifications en attente. Si vous fermez la fenêtre avec des modifications non sauvegardées, une confirmation vous le rappelle. Après une sauvegarde, le bouton **Redémarrer le démon** applique vos modifications : la fenêtre se recharge toute seule une fois Homebridge démarré, avec les avertissements de ce nouveau démarrage.
 
 >Si des modifications ont été faites, comme le changement du type générique, la modification d'un paramètre, l'ajout d'un accessoire, il faut impérativement redémarrer le Démon pour la prise en compte dans Homebridge.
 
@@ -287,6 +287,8 @@ Généralités
 En cliquant sur la carte d'un équipement, ses commandes apparaissent avec leur valeur actuelle et leur type générique, utilisé pour la communication entre votre Jeedom et Homebridge.
 
 Le menu des types génériques propose d'abord ceux qui correspondent à la commande (info ou action, binaire, numérique…), en commençant par ceux de la famille déjà choisie sur l'équipement, puis tous les autres classés par famille. Tapez quelques lettres pour chercher un type. Les types propres à Homebridge portent l'étiquette *Homebridge*.
+
+Si une commande action est liée à son état (champ *Valeur* de l'action dans Jeedom) et que leurs types génériques ne sont pas de la même famille (une action *Interrupteur* sur un état *Prise*, par exemple), un conseil s'affiche sous le tableau. Seule chaque action est comparée à son propre état : un relais multiple avec une lumière et une prise reste cohérent.
 
 Certains types génériques ont des réglages en plus (modes d'alarme ou de thermostat, états d'un portail ou d'un garage, seuils de qualité d'air, boutons d'un interrupteur programmable, éclairage adaptatif) : ils apparaissent sous le tableau dès que le type concerné est choisi.
 
