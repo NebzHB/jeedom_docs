@@ -9,7 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
-16-12-2026
+beta
 --------
 **Nouveau : widget selon le type d'accessoire (BETA)**
 * Le widget du dashboard s'adapte au type d'accessoire : lampe, prise, interrupteur, thermostat, volet, porte de garage, serrure, alarme, purificateur, sonde, qualité de l'air, contact, mouvement, présence (avec les zones des FP2), fuite, fumée, CO, bouton programmable. Les autres valeurs de l'équipement s'affichent en lignes en dessous, la batterie et l'état En Ligne dans le pied ; sa hauteur suit son contenu.
