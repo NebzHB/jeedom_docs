@@ -8,6 +8,9 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 
 # Changelog
 
+## December 16, 2026 - beta
+- A device that is turned off, unplugged, or restarting (such as a HomePod or Apple TV update) is no longer considered abandoned if it isn't detected right away: the plugin reconnects automatically as soon as the device comes back online. Previously, you had to restart the daemon
+
 ## December 13, 2026 - beta
 - homepTalk notifications sent in quick succession: the second one no longer resumes a song that was on pause when it ends
 - Daemon: slightly lower priority on the machine (nice 10 instead of 19), to remain responsive when Jeedom is loaded (commands, announcements)

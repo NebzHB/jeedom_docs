@@ -8,6 +8,9 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 
 # Änderungsprotokoll
 
+## 16-12-2026
+- Ein Gerät, das ausgeschaltet, vom Stromnetz getrennt oder neu gestartet wird (z. B. bei einem Update eines HomePods oder eines Apple TV…), gilt nicht mehr als verloren, wenn es nicht sofort wiedergefunden wird: Das Plugin stellt die Verbindung automatisch wieder her, sobald das Gerät wieder im Netzwerk verfügbar ist. Früher musste man den Daemon neu starten.
+
 ## 13-12-2026
 - Hintereinander gesendete homepTalk-Meldungen: Die zweite Meldung startet am Ende nicht mehr die Musik, die zuvor pausiert war
 - Dämon: Etwas geringere Priorität auf dem Rechner (Nice-Wert 10 statt 19), um auch beim Laden von Jeedom reaktionsfähig zu bleiben (Befehle, Ansagen)

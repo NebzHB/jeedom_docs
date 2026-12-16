@@ -8,6 +8,9 @@ Si no se indica nada, probablemente se trate de una pequeña actualización orto
 
 # Registro de cambios
 
+## 16-12-2026 - beta
+- Un dispositivo apagado, desconectado o que se reinicia (actualización de un HomePod o un Apple TV…) ya no se da por perdido si no se detecta de inmediato: el complemento se vuelve a conectar automáticamente en cuanto vuelve a la red. Antes había que reiniciar el demonio
+
 ## 13-12-2026 - beta
 - Notificaciones de homepTalk enviadas una tras otra: la segunda ya no vuelve a reproducir al finalizar una canción que estaba en pausa
 - Demonio: prioridad ligeramente menor en el equipo (nice 10 en lugar de 19), para mantener la capacidad de respuesta cuando Jeedom está en funcionamiento (comandos, avisos)

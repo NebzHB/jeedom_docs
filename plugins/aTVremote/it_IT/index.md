@@ -26,6 +26,7 @@ Prerequisiti
 - Non supportati: Debian 11 e versioni precedenti, Docker, Jeedom Mini+, Raspberry Pi 1 e 2, Raspberry Zero (armv6), sistemi a 32 bit (i386).
 - Il dispositivo deve trovarsi **sulla stessa rete di Jeedom** (senza routing: viene rilevato tramite Bonjour / mDNS).
 - Si consiglia di utilizzare un **indirizzo IP fisso** per Apple TV e HomePod (riservazione DHCP). Se l'indirizzo cambia, il plugin lo rileva automaticamente e si riconnette al nuovo indirizzo.
+- Un dispositivo spento o che si riavvia (aggiornamento...) viene ricollegato automaticamente non appena torna in rete, senza dover riavviare il demone.
 - Un dispositivo supportato (Apple TV 3 e versioni successive, HomePod) rilevato sulla rete ma non ancora aggiunto viene segnalato una volta nel centro messaggi: aggiungilo utilizzando la funzione di ricerca dispositivi del plugin.
 - Su Apple TV: **Impostazioni > AirPlay e HomeKit > AirPlay: Sì**, e **Consenti accesso: «Tutti» o «Chiunque sulla stessa rete»**.
 
