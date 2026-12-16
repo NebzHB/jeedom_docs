@@ -536,7 +536,7 @@ Generic/Environnement/Météo
 |---------------|:----------------:|----------------|
 |Info/Présence Occupation|`NON`|0 = Personne<br/>1 = Quelqu'un|
 |Info/Qualité d'air (Indice AQI)|`NON`|indice AQI|
-|Info/Qualité d'air (Indice Personnalisable)|`NON`|ppb ou µg/m3|
+|Info/Qualité d'air (Indice Personnalisable)|`NON`|ppb ou µg/m3<br/>Les seuils (Excellent, Bon, Moyen, Inférieur, Faible) se règlent sous les commandes de l'équipement. La commande peut être numérique ou du texte qui contient un nombre (comme le crée parfois MQTTDiscovery)|
 |Info/Qualité d'air (PM2.5)|`NON`|µg/m3 (0 → 1000)<br/>Avec Info/Qualité d'air (Indice AQI) sur l'équipement : affiché avec l'indice<br/>Sans indice : la qualité d'air est calculée à partir du PM2.5 selon l'indice européen (EAQI), seuils fixes 5, 15, 50 et 90 µg/m3 (d'Excellente à Mauvaise)|
 |Info/CO Alarme|`NON`|0 = CO normal<br/>1 = CO anormal<br/>(les commandes binaires qui avaient le type CO sont passées en CO Alarme à la mise à jour du plugin)|
 |Info/CO (ppm)|`NON`|Niveau de CO en ppm (0 → 100 dans HomeKit)<br/>Sans Info/CO Alarme sur l'équipement : alarme à partir de 50 ppm|
