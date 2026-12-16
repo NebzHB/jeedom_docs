@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 16-12-2026
+- Un appareil éteint, débranché ou qui redémarre (mise à jour d'un HomePod ou d'une Apple TV…) n'est plus abandonné s'il n'est pas retrouvé tout de suite : le plugin se reconnecte tout seul dès qu'il revient sur le réseau. Avant, il fallait redémarrer le démon
+
 ## 13-12-2026
 - Annonces homepTalk envoyées coup sur coup : la deuxième ne relance plus à sa fin une musique qui était en pause
 - Démon : priorité un peu moins réduite sur la machine (nice 10 au lieu de 19), pour rester réactif quand Jeedom est chargé (commandes, annonces)
