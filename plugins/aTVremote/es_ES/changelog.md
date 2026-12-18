@@ -8,6 +8,11 @@ Si no se indica nada, probablemente se trate de una pequeña actualización orto
 
 # Registro de cambios
 
+## 18-12-2026
+- Anuncios de homepTalk: al finalizar un anuncio, solo se reanuda la música (o el vídeo) real que se estaba reproduciendo anteriormente. Un anuncio o un sonido que se estuviera reproduciendo justo antes (por ejemplo, enviado por otro Jeedom o una notificación de unos segundos) ya no hace que se reanude la música del HomePod
+- Varios Jeedom en el mismo HomePod: un anuncio interrumpido por el sonido de otro Jeedom (o de un iPhone, un Mac…) se reproduce desde el principio en cuanto el HomePod queda libre, durante un máximo de 30 segundos. Lo que se estaba reproduciendo antes del anuncio se reanuda una vez que el otro ha terminado, sin interrumpirlo. Una emisora de radio interrumpida por un anuncio de otro Jeedom se reanuda a continuación
+- Los sonidos reproducidos por el complemento (anuncios, emisoras de radio) llevan el nombre del Jeedom, por ejemplo, «Jeedom Casa de vacaciones»: este nombre aparece en el widget cuando es otro Jeedom el que reproduce el sonido.
+
 ## 16-12-2026
 - Un dispositivo apagado, desconectado o que se reinicia (actualización de un HomePod o un Apple TV…) ya no se da por perdido si no se detecta de inmediato: el complemento se vuelve a conectar automáticamente en cuanto vuelve a la red. Antes había que reiniciar el demonio
 
