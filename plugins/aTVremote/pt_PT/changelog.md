@@ -12,6 +12,7 @@ Se não for indicado nada, trata-se provavelmente de uma pequena atualização o
 - Anúncios do homepTalk: no final de um anúncio, apenas a música (ou vídeo) real que estava a ser reproduzida anteriormente é reiniciada. Um anúncio ou som que estava a ser reproduzido imediatamente antes (por exemplo, enviado por outro Jeedom ou uma notificação de alguns segundos) já não faz com que a música do HomePod recomece
 - Vários Jeedom no mesmo HomePod: um anúncio interrompido pelo som de outro Jeedom (ou de um iPhone, de um Mac…) é reproduzido desde o início assim que o HomePod fica livre, durante um máximo de 30 segundos. O que estava a ser reproduzido antes do anúncio recomeça assim que o outro terminar, sem o interromper. Uma rádio interrompida por um anúncio de outro Jeedom recomeça em seguida
 - Os sons reproduzidos pelo plugin (anúncios, rádios) têm o nome do Jeedom, por exemplo, «Jeedom Casa de férias»: este nome é apresentado no widget quando é outro Jeedom que está a reproduzir o som
+- Anúncios do homepTalk seguidos num único HomePod: são reproduzidos diretamente a seguir uns aos outros; a rádio ou a música anterior só recomeçam após o último anúncio (sem fragmentos de rádio nem espera entre dois anúncios)
 
 ## 16-12-2026
 - Um dispositivo desligado, desconectado ou que esteja a reiniciar (atualização de um HomePod ou de uma Apple TV…) já não é considerado abandonado se não for detetado imediatamente: o plugin volta a ligar-se automaticamente assim que o dispositivo regressa à rede. Antes, era necessário reiniciar o daemon
