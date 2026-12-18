@@ -12,6 +12,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Annonces homepTalk : à la fin d'une annonce, seule une vraie musique (ou vidéo) qui jouait avant est relancée. Une annonce ou un son qui passait juste avant (par exemple envoyé par un autre Jeedom, ou une notification de quelques secondes) ne fait plus repartir la musique du HomePod
 - Plusieurs Jeedom sur les mêmes HomePod : une annonce coupée par le son d'un autre Jeedom (ou d'un iPhone, d'un Mac…) est rejouée depuis le début dès que le HomePod est libre, pendant 30 secondes au plus. Ce qui jouait avant l'annonce reprend une fois que l'autre a fini, sans le couper. Une radio coupée par une annonce d'un autre Jeedom repart ensuite
 - Les sons joués par le plugin (annonces, radios) portent le nom du Jeedom, par exemple « Jeedom Maison vacances » : il s'affiche dans le widget quand c'est un autre Jeedom qui joue
+- Annonces homepTalk à la suite sur un même HomePod : elles s'enchaînent directement, la radio ou la musique d'avant ne reprend qu'après la dernière (plus de bout de radio ni d'attente entre deux annonces)
 
 ## 16-12-2026 - beta
 - Un appareil éteint, débranché ou qui redémarre (mise à jour d'un HomePod ou d'une Apple TV…) n'est plus abandonné s'il n'est pas retrouvé tout de suite : le plugin se reconnecte tout seul dès qu'il revient sur le réseau. Avant, il fallait redémarrer le démon
