@@ -11,29 +11,49 @@ Changelog
 
 En Beta
 -------
-- Thermostat : les modes Éteint et Auto proposés automatiquement dans la fenêtre de la pièce sont maintenant appliqués même sans sauvegarder.
-- Alarme et thermostat : un mode laissé sur « Aucun » (Domicile, Nuit, Climatisation…) n'est plus signalé comme un avertissement, il n'est simplement pas proposé dans Maison.
-- Jeedom en container Docker sans systemd (NAS notamment) : les dépendances s'installent de nouveau et le démon démarre, s'arrête et affiche son état correctement.
-- Équipement avec plusieurs interrupteurs : quand une action On ou Off n'est liée à aucun état, l'avertissement au démarrage le dit clairement (au lieu de « Pas de type générique ») et la fenêtre de la pièce le signale.
-- Page du plugin : une pastille rouge (erreur) ou orange (avertissement) sur les pièces qui ont des équipements à vérifier après le dernier démarrage du démon. Dans la fenêtre d'une pièce, les équipements en erreur sont maintenant en rouge.
-- Équipement renommé : le bandeau de la configuration du plugin prévient avant le redémarrage du démon que l'accessoire sera recréé dans Maison (à replacer dans sa pièce, automatisations à vérifier), et propose de mettre l'ancien nom en pseudo pour l'éviter. Le log de création le signale aussi. L'alerte de la fenêtre d'une pièce ne s'affiche plus que si on change vraiment le nom dans Maison.
-- Qualité d'air (Indice Personnalisable) : les seuils sont aussi pris en compte quand la commande est du texte qui contient un nombre, et l'avertissement au démarrage explique mieux ce qui manque.
-- Fenêtre d'une pièce redessinée : une carte par équipement avec ses familles de types génériques et les avertissements du dernier démarrage, recherche et filtre, menu des types génériques qui suggère ceux qui correspondent à la commande dans les familles de l'équipement, nom de l'état lié affiché pour les actions, pseudo modifiable directement dans l'en-tête de la carte, un seul bouton Sauvegarder, puis Redémarrer le démon pour voir les nouveaux avertissements, et un conseil quand une action et son état n'ont pas des types de la même famille.
-- DebugInfo : résumé en haut, catégories dépliables et colorées, filtre par équipement et bouton « Copier pour le forum ». Les mots de passe, le PIN et les clés ne sont plus affichés.
-- Le bandeau en haut de la configuration du plugin affiche maintenant tous les problèmes détectés, avec un bouton pour corriger quand c'est possible : trop d'accessoires pour HomeKit (149 au maximum), démon qui redémarre en boucle, modifications pas encore prises en compte (il faut redémarrer le démon), avahi arrêté, erreurs récentes dans les logs… Ces contrôles apparaissent aussi dans la page Santé de Jeedom (avec une nouvelle ligne « Accès interne de Jeedom ») et dans les informations de debug. Des pastilles résument l'état (temps de réponse, nombre d'accessoires avec une jauge) et les versions de Homebridge, Config-UI-X, Node.js et homebridge-jeedom.
-- Plugins pour Homebridge : nouvelle fenêtre. On recherche un plugin avant de l'installer (version, description, liens npm et GitHub, compatibilité avec votre installation), les plugins installés sont présentés en cartes avec *Mettre à jour* et *Désinstaller*, et les mises à jour disponibles sont vérifiées à l'ouverture de la fenêtre. À la désinstallation, la configuration qui utilisait le plugin peut être supprimée en même temps. Les plugins qui proposent un formulaire peuvent être configurés directement dans Config-UI-X (bouton *Configurer*).
-- **Sécurité** : le nom d'un plugin à installer est maintenant vérifié avant d'être transmis à npm.
-- Plateformes et accessoires supplémentaires : un seul bouton *Plateformes et accessoires* et une fenêtre avec deux onglets, et chaque configuration dans son propre bloc, vérifié pendant la saisie (plus besoin de les séparer par « &#124; », et un « &#124; » dans un mot de passe ou une adresse ne pose plus de problème). Vos configurations actuelles sont reprises automatiquement.
-- Boutons de dépannage (Réparer, Réinstaller…) : la confirmation explique ce qui va se passer et quoi faire avant et après. Après une réparation, gardez le nouveau nom du pont (« … Repaired xx ») : il évite que l'iPhone confonde le nouveau pont avec l'ancien.
-- **IMPORTANT – Sécurité** : l'authentification de l'interface Config-UI-X est maintenant toujours active (l'option pour la désactiver est retirée). Si vous l'aviez désactivée, l'interface vous demandera de vous connecter : par défaut admin / admin si vous n'avez jamais créé de compte. **Changez ce mot de passe** (Config-UI-X > menu trois points en haut à droite > Comptes Utilisateurs).
-- **Sécurité** : le petit serveur de Homebridge qui reçoit les réglages de Jeedom (niveau de log) n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait changer le niveau de log de Homebridge.
-- **Sécurité** : la clé API utilisée par Homebridge n'apparaît plus dans le log quand Jeedom est injoignable, ni dans la page d'informations du plugin (clés des équipements hkControl).
-- Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
+
+**Sécurité :**
+
+- **IMPORTANT** : l'authentification de l'interface Config-UI-X est maintenant toujours active (l'option pour la désactiver est retirée). Si vous l'aviez désactivée, l'interface vous demandera de vous connecter : par défaut admin / admin si vous n'avez jamais créé de compte. **Changez ce mot de passe** (Config-UI-X > menu trois points en haut à droite > Comptes Utilisateurs).
+- Le petit serveur de Homebridge qui reçoit les réglages de Jeedom (niveau de log) n'accepte plus que les demandes de Jeedom, sur la même machine (127.0.0.1) et avec la clé API du plugin. Avant, n'importe quel appareil du réseau pouvait changer le niveau de log de Homebridge.
+- La clé API utilisée par Homebridge n'apparaît plus dans le log quand Jeedom est injoignable, ni dans la page d'informations du plugin (clés des équipements hkControl).
+- Le nom d'un plugin à installer est maintenant vérifié avant d'être transmis à npm.
+
+**Connexion entre Homebridge et Jeedom :**
+
 - Homebridge joint maintenant Jeedom par 127.0.0.1 (même machine) au lieu de son adresse réseau : plus de souci si l'adresse IP de Jeedom change. Si vous avez modifié les IP blanches de Jeedom (Réglages > Système > Configuration > Sécurité), vérifiez que 127.0.0.1 y figure toujours (c'est le cas par défaut).
 - Si Homebridge n'arrive pas à joindre Jeedom par 127.0.0.1, le log explique pourquoi : 127.0.0.1 absent des IP blanches, ou accès interne de Jeedom en https (non supporté : repassez-le en http).
+- Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
+
+**Page de configuration du plugin :**
+
+- Page réorganisée : état de la connexion en haut, appairage, options, outils, et les actions de dépannage regroupées dans une section repliable.
+- On voit si le pont est ajouté dans l'application Maison, et l'état en haut de page se met à jour tout seul (plus besoin de rafraîchir).
+- Le bandeau du haut affiche tous les problèmes détectés, avec un bouton pour corriger quand c'est possible : trop d'accessoires pour HomeKit (149 au maximum), démon qui redémarre en boucle, modifications pas encore prises en compte (il faut redémarrer le démon), avahi arrêté, erreurs récentes dans les logs… Des pastilles résument l'état (temps de réponse, nombre d'accessoires avec une jauge) et les versions de Homebridge, Config-UI-X, Node.js et homebridge-jeedom.
+- Ces contrôles apparaissent aussi dans la page Santé de Jeedom (avec une nouvelle ligne « Accès interne de Jeedom ») et dans DebugInfo.
+- Équipement renommé : le bandeau prévient avant le redémarrage du démon que l'accessoire sera recréé dans Maison (à replacer dans sa pièce, automatisations à vérifier), et propose de mettre l'ancien nom en pseudo pour l'éviter. Le log de création le signale aussi.
+- Boutons de dépannage (Réparer, Réinstaller…) : la confirmation explique ce qui va se passer et quoi faire avant et après. Après une réparation, gardez le nouveau nom du pont (« … Repaired xx ») : il évite que l'iPhone confonde le nouveau pont avec l'ancien.
+- Plateformes et accessoires supplémentaires : un seul bouton *Plateformes et accessoires* et une fenêtre avec deux onglets, et chaque configuration dans son propre bloc, vérifié pendant la saisie (plus besoin de les séparer par « &#124; », et un « &#124; » dans un mot de passe ou une adresse ne pose plus de problème). Vos configurations actuelles sont reprises automatiquement.
+- Plugins pour Homebridge : nouvelle fenêtre. On recherche un plugin avant de l'installer (version, description, liens npm et GitHub, compatibilité avec votre installation), les plugins installés sont présentés en cartes avec *Mettre à jour* et *Désinstaller*, et les mises à jour disponibles sont vérifiées à l'ouverture. À la désinstallation, la configuration qui utilisait le plugin peut être supprimée en même temps. Les plugins qui proposent un formulaire se configurent directement dans Config-UI-X (bouton *Configurer*).
+- DebugInfo : résumé en haut, catégories dépliables et colorées, filtre par équipement et bouton « Copier pour le forum ». Les mots de passe, le PIN et les clés ne sont plus affichés.
+
+**Pièces et équipements :**
+
+- Fenêtre d'une pièce redessinée : une carte par équipement avec ses familles de types génériques et les avertissements du dernier démarrage, recherche et filtre, et un seul bouton Sauvegarder, puis *Redémarrer le démon* pour voir les nouveaux avertissements.
+- Dans cette fenêtre, le menu des types génériques suggère ceux qui correspondent à la commande dans les familles de l'équipement, les actions affichent le nom de l'état auquel elles sont liées, et le pseudo se modifie directement dans l'en-tête de la carte (l'alerte de recréation ne s'affiche que si on change vraiment le nom).
+- Un conseil s'affiche quand une action et son état n'ont pas des types de la même famille, ou quand, dans un équipement avec plusieurs interrupteurs, une action On ou Off n'est liée à aucun état (l'avertissement au démarrage le dit aussi clairement, au lieu de « Pas de type générique »).
+- Page du plugin : une pastille rouge (erreur) ou orange (avertissement) sur les pièces qui ont des équipements à vérifier après le dernier démarrage du démon. Dans la fenêtre d'une pièce, les équipements en erreur sont en rouge.
 - Correction : en ouvrant une deuxième pièce dans le plugin, sa fenêtre de configuration ne fonctionnait plus correctement (erreur JavaScript).
-- Page de configuration du plugin réorganisée : état de la connexion en haut, appairage, options, outils, et les actions de dépannage regroupées dans une section repliable.
-- Page de configuration : on voit maintenant si le pont est ajouté dans l'application Maison, et l'état en haut de page se met à jour tout seul (plus besoin de rafraîchir).
+
+**Accessoires :**
+
+- Thermostat : les modes Éteint et Auto proposés automatiquement dans la fenêtre de la pièce sont appliqués même sans sauvegarder.
+- Alarme et thermostat : un mode laissé sur « Aucun » (Domicile, Nuit, Climatisation…) n'est plus signalé comme un avertissement, il n'est simplement pas proposé dans Maison.
+- Qualité d'air (Indice Personnalisable) : les seuils sont aussi pris en compte quand la commande est du texte qui contient un nombre, et l'avertissement au démarrage explique mieux ce qui manque.
+
+**Installation :**
+
+- Jeedom en container Docker sans systemd (NAS notamment) : les dépendances s'installent de nouveau et le démon démarre, s'arrête et affiche son état correctement.
 
 04-12-2026
 ----------
