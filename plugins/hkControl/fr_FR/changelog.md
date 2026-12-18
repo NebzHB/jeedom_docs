@@ -9,7 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
-beta
+18-12-2026
 --------
 **Nouveau : widget selon le type d'accessoire (BETA)**
 * Le widget du dashboard et du mobile s'adapte au type d'accessoire : lampe, prise, interrupteur, thermostat, volet, porte de garage, serrure, alarme, purificateur, sonde, qualité de l'air, contact, mouvement, présence (avec les zones des FP2), fuite, fumée, CO, bouton programmable. Les autres valeurs de l'équipement s'affichent en lignes en dessous, la batterie et l'état En Ligne dans le pied ; sa hauteur suit son contenu.
@@ -25,10 +25,13 @@ beta
 **Accessoires d'un pont**
 * Chaque accessoire d'un pont a maintenant sa commande **En Ligne** : hors ligne avec le pont, ou quand le pont ne le joint plus (accessoire débranché, pile vide…). Créée au prochain **Rafraîchir** ou redémarrage du démon. Le widget du pont indique le nombre d'accessoires et ceux qui sont hors ligne.
 
+**Maison (via Homebridge)**
+* Ouverture plus rapide dans Maison des accessoires qui ont beaucoup de valeurs : réponse immédiate avec la dernière valeur connue, relectures groupées (fini « This plugin slows down Homebridge »).
+* Quand homebridge-hkcontrol est mis à jour, Homebridge est relancé tout seul pour charger la nouvelle version.
+
 **Sécurité**
-* Le démon n'accepte plus que les demandes de Jeedom et de homebridge-hkcontrol, sur la même machine (127.0.0.1) et avec la clé API du plugin.
+* Échanges entre Jeedom, homebridge-hkcontrol et le démon renforcés : sur la même machine (127.0.0.1) et avec la clé API du plugin. Les dépendances de hkControl se relancent toutes seules pour mettre homebridge-hkcontrol à jour.
 * Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
-* Équipements exposés dans Maison : homebridge-hkcontrol envoie maintenant la clé API ; les dépendances de hkControl se relancent toutes seules pour le mettre à jour, puis Homebridge est relancé pour charger la nouvelle version.
 
 **Démon**
 * Priorité du démon relevée (nice 10 au lieu de 19) : sur une box chargée, il n'est plus le premier à attendre le processeur.
