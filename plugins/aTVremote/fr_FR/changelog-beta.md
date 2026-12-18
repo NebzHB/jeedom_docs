@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 18-12-2026 - beta
+- Annonces homepTalk : un son court envoyé au HomePod par une autre application juste avant l'annonce (une notification de quelques secondes) ne fait plus repartir la musique du HomePod à la fin de l'annonce
+
 ## 16-12-2026 - beta
 - Un appareil éteint, débranché ou qui redémarre (mise à jour d'un HomePod ou d'une Apple TV…) n'est plus abandonné s'il n'est pas retrouvé tout de suite : le plugin se reconnecte tout seul dès qu'il revient sur le réseau. Avant, il fallait redémarrer le démon
 
