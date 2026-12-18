@@ -148,7 +148,7 @@ Les contacts sont affichés dans le même sens que le core et Homebridge : la va
 -   **Afficher les valeurs du fabricant** : valeurs et réglages propres au fabricant (horodatages, compteurs internes, fuseau horaire…) ou purement techniques (transport Thread / Wi-Fi, éclairage adaptatif, mises à jour…), masqués par défaut ; l'aide (?) les liste. Ils restent dans l'onglet Commandes.
 -   **Hauteur fixe** : garde la hauteur réglée en mode édition du dashboard.
 
-Sur mobile, le widget Jeedom par défaut est utilisé pour l'instant.
+Le même widget est utilisé sur **mobile**, à la largeur choisie par Jeedom (une ou deux colonnes). Un appui sur une valeur historisée ou un graphique ouvre la page **Historique** de la commande ; faites glisser le doigt sur un graphique pour lire l'heure et les valeurs.
 
 **Appairage**
 =============
