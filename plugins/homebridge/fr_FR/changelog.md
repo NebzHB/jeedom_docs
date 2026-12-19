@@ -9,6 +9,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+19-12-2026
+----------
+
+- Mise à jour paquet Homebridge en 2.0.30
+
 En Beta
 -------
 
