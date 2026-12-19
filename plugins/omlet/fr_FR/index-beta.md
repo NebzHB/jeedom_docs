@@ -9,7 +9,7 @@ Ce plugin permet de suivre et piloter vos équipements connectés [Omlet](https:
 
 Il passe par l'API cloud officielle d'Omlet (comme l'application Omlet) : Jeedom doit avoir accès à internet, mais il n'a pas besoin d'être sur le même réseau que vos équipements.
 
-> Version beta : la mangeoire est prise en charge d'après la documentation de l'API, sans avoir encore été testés sur un vrai équipement. Vos retours sont les bienvenus.
+> Version beta : la mangeoire est prise en charge d'après la documentation de l'API, sans avoir encore été testée sur un vrai équipement. Vos retours sont les bienvenus.
 
 Configuration du plugin
 =======================
