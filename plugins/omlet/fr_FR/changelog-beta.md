@@ -8,6 +8,10 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (9) - beta
+- Relevé du cloud toutes les 300 secondes par défaut (60 minimum), suivi après action plus léger, pas d'insistance quand le cloud Omlet ne répond pas
+- Correction : la découverte recrée bien un équipement supprimé
+
 ## 19-12-2026 (8) - beta
 - Widget dashboard et mobile pour la porte et la mangeoire
 
