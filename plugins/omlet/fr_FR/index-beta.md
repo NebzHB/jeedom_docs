@@ -5,11 +5,11 @@ title: Plugin Omlet (beta)
 description: Documentation de la version beta du plugin Omlet
 ---
 
-Ce plugin permet de suivre et piloter vos équipements connectés [Omlet](https://www.omlet.fr) : porte automatique de poulailler Smart Autodoor, lumière du poulailler, ventilateur, mangeoire...
+Ce plugin permet de suivre et piloter vos équipements connectés [Omlet](https://www.omlet.fr) : porte automatique de poulailler Smart Autodoor, lumière du poulailler, mangeoire...
 
 Il passe par l'API cloud officielle d'Omlet (comme l'application Omlet) : Jeedom doit avoir accès à internet, mais il n'a pas besoin d'être sur le même réseau que vos équipements.
 
-> Version beta : le ventilateur et la mangeoire sont pris en charge d'après la documentation de l'API, sans avoir encore été testés sur un vrai équipement. Vos retours sont les bienvenus.
+> Version beta : la mangeoire est prise en charge d'après la documentation de l'API, sans avoir encore été testée sur un vrai équipement. Vos retours sont les bienvenus.
 
 Configuration du plugin
 =======================
@@ -83,7 +83,7 @@ Les équipements sont créés activés et visibles, dans la catégorie qui leur 
 
 -   **Nom de l'équipement**, **Objet parent**, **Activer**, **Visible**, **Catégorie** : comme pour tout équipement Jeedom
 
--   **Type** (lecture seule) : le type donné par l'API Omlet (porte automatique `autodoor`, ventilateur `fan`, mangeoire `feeder`)
+-   **Type** (lecture seule) : le type donné par l'API Omlet (porte automatique `autodoor`, mangeoire `feeder`)
 
 -   **Couleur** (lecture seule) : la couleur de la porte choisie dans l'application Omlet (`green` ou `grey`)
 
@@ -124,7 +124,6 @@ Lumière du poulailler :
 -   **Etat lumière** (binaire), **Allumer lumière**, **Eteindre lumière**
 -   **Mode lumière** et **Choisir mode lumière** (`auto` ou `manual`)
 
-Ventilateur : **Etat ventilateur**, **Température**, **Humidité**, **Vitesse ventilateur**, **Mode ventilateur**, **Allumer ventilateur**, **Eteindre ventilateur**, **Boost ventilateur**.
 
 Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**.
 

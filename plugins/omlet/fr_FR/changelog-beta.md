@@ -8,6 +8,12 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (8) - beta
+- Widget dashboard et mobile pour la porte et la mangeoire
+
+## 19-12-2026 (7) - beta
+- Icônes de la liste des équipements selon le modèle : porte rotative ou à glissière, verte ou grise, et mangeoire
+
 ## 19-12-2026 (6) - beta
 - Type de porte (rotative ou à glissière) affiché dans la fiche de l'équipement
 
@@ -39,7 +45,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Equipements créés activés et visibles, avec leur type et leur couleur repris de l'API
 - Porte automatique (Smart Autodoor) : état, ouverture/fermeture, défaut, luminosité, dernières ouverture et fermeture, modes et horaires (modifiables)
 - Lumière du poulailler : état, allumer/éteindre, mode
-- Ventilateur et mangeoire : premières commandes d'après l'API (pas encore testées sur un vrai équipement)
+- Mangeoire : premières commandes d'après l'API (pas encore testées sur un vrai équipement)
 - Batterie ou secteur : niveau de batterie, alimentation, et pas d'alerte batterie quand l'équipement est sur secteur
 - Commande En ligne pour chaque équipement
 - Relevé du cloud toutes les 60 secondes par défaut (réglable, 30 secondes minimum), suivi rapproché juste après une action
