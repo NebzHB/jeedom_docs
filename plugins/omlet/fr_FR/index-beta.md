@@ -36,11 +36,11 @@ Si la clé est refusée par Omlet (révoquée, expirée), un message apparaît d
 Périodicité
 -----------
 
-Le démon relève le cloud Omlet toutes les **60 secondes** par défaut (30 secondes minimum). Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
+Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (60 secondes minimum), avec un léger aléa pour ne pas interroger à heure fixe. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), ce relevé ne sert plus que de secours et passe automatiquement à 30 minutes ; il revient à la périodicité configurée après 24 heures sans webhook. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
 
 Omlet ne publie pas de limite de requêtes. Les équipements sur batterie ne se connectent au cloud qu'à leur réveil (toutes les quelques minutes selon leur réglage dans l'application Omlet) : interroger plus souvent n'apporte pas de valeurs plus fraîches et ne vide pas leur batterie, puisque c'est le cloud qui est interrogé et pas l'équipement.
 
-Juste après une action (ouvrir la porte, allumer la lumière...), le plugin relit l'équipement toutes les 5 secondes pendant 2 minutes au plus, pour voir le résultat rapidement. Une action envoyée à un équipement en veille est exécutée à son réveil.
+Juste après une action (ouvrir la porte, allumer la lumière...), le plugin relit l'équipement toutes les 10 secondes pendant 90 secondes au plus, pour voir le résultat rapidement. Quand le cloud ne répond pas, le plugin n'insiste pas : il réessaie avec un délai croissant (1, 2, 5 puis 15 minutes) et la découverte manuelle est limitée à un essai par minute. Une action envoyée à un équipement en veille est exécutée à son réveil.
 
 En cas d'erreur du cloud, les essais sont espacés (1, 2, 5 puis 15 minutes).
 
