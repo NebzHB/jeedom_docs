@@ -27,7 +27,7 @@ Deux façons de l'obtenir :
 
 1. **Depuis la Developer Console Omlet (méthode officielle, conseillée)** : allez sur [smart.omlet.fr/developers](https://smart.omlet.fr/developers/login), connectez-vous avec votre compte Omlet, ouvrez **API Keys** puis **Generate Key**. Copiez la clé, collez-la dans le champ **Clé API Omlet** de la configuration du plugin et cliquez sur **Vérifier** : le plugin l'essaie et l'enregistre.
 
-2. **En se connectant avec votre compte Omlet** : renseignez votre adresse e-mail, votre mot de passe et le pays de votre compte (FR par défaut), puis cliquez sur **Obtenir la clé**. Le plugin se connecte une seule fois, comme l'application mobile Omlet, et enregistre la clé obtenue. **Votre mot de passe n'est jamais enregistré.** Cette méthode n'est pas documentée par Omlet : la clé obtenue n'apparaît pas dans la Developer Console et ne peut pas y être révoquée. Si un jour elle cesse de fonctionner, refaites simplement la connexion.
+2. **En se connectant avec votre compte Omlet** : renseignez votre adresse e-mail, votre mot de passe et choisissez le pays de votre compte dans la liste (France par défaut), puis cliquez sur **Obtenir la clé**. Le plugin se connecte une seule fois, comme l'application mobile Omlet, et enregistre la clé obtenue. **Votre mot de passe n'est jamais enregistré.** Cette méthode n'est pas documentée par Omlet : la clé obtenue n'apparaît pas dans la Developer Console et ne peut pas y être révoquée. Si un jour elle cesse de fonctionner, refaites simplement la connexion.
 
 La clé est enregistrée chiffrée dans Jeedom. Redémarrez le démon après l'avoir changée.
 
