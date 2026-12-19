@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (8) - beta
+- Widget dashboard et mobile pour la porte et la mangeoire
+
 ## 19-12-2026 (7) - beta
 - Icônes de la liste des équipements selon le modèle : porte rotative ou à glissière, verte ou grise, et mangeoire
 
