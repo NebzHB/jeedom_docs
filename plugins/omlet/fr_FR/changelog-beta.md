@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (6) - beta
+- Type de porte (rotative ou à glissière) affiché dans la fiche de l'équipement
+
 ## 19-12-2026 (5) - beta
 - Webhooks : les boutons Copier fonctionnent aussi en HTTP, l'URL ne contient plus le jeton (il va dans le champ Token chez Omlet), et les appels reçus (dont l'appel d'essai) sont visibles dans le log
 
