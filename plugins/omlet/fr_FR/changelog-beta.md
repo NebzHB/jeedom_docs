@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (3) - beta
+- Correction : un équipement pouvait être créé en double après avoir été sauvegardé depuis sa page (ex. choix de la pièce). L'équipement concerné est réparé automatiquement s'il n'a pas déjà été recréé
+
 ## 19-12-2026 (2) - beta
 - Nouvelle icône
 - En ligne : une porte sur batterie qui dort entre deux contacts avec le cloud n'est plus affichée hors ligne. Elle passe hors ligne après deux synchronisations manquées (environ 12 h). Nouvelle commande Connecté au cloud (masquée)
