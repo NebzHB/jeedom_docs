@@ -36,7 +36,7 @@ Si la clé est refusée par Omlet (révoquée, expirée), un message apparaît d
 Périodicité
 -----------
 
-Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (60 secondes minimum), avec un léger aléa pour ne pas interroger à heure fixe. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
+Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (60 secondes minimum), avec un léger aléa pour ne pas interroger à heure fixe. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), ce relevé ne sert plus que de secours et passe automatiquement à 30 minutes ; il revient à la périodicité configurée après 24 heures sans webhook. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
 
 Omlet ne publie pas de limite de requêtes. Les équipements sur batterie ne se connectent au cloud qu'à leur réveil (toutes les quelques minutes selon leur réglage dans l'application Omlet) : interroger plus souvent n'apporte pas de valeurs plus fraîches et ne vide pas leur batterie, puisque c'est le cloud qui est interrogé et pas l'équipement.
 
