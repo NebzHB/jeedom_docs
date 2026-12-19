@@ -8,6 +8,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (4) - beta
+- Numéro de série et identifiant floutés dans la fiche équipement
+- Actions renommées Ouvrir porte, Fermer porte, Arrêter porte
+- Alimentation affiche Batterie ou Secteur
+
 ## 19-12-2026 (3) - beta
 - Correction : un équipement pouvait être créé en double après avoir été sauvegardé depuis sa page (ex. choix de la pièce). L'équipement concerné est réparé automatiquement s'il n'a pas déjà été recréé
 

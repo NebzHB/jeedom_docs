@@ -103,8 +103,8 @@ Pour tous les équipements :
 -   **Connecté au cloud** (masquée) : 1 pendant que l'équipement est réveillé et connecté au cloud, 0 quand il dort
 -   **Rafraichir** : relit l'équipement tout de suite
 -   **Batterie** (%) : niveau de batterie. Il n'alimente l'état de batterie de Jeedom que si l'équipement est sur batterie
--   **Alimentation** (`internal` = batterie, `external` = secteur) et **Sur secteur** (binaire)
--   **Signal wifi** (dBm), **Réseau wifi**, **Temps de fonctionnement** (masquées par défaut)
+-   **Alimentation** (`Batterie` ou `Secteur`) et **Sur secteur** (binaire)
+-   **Signal wifi** (dBm), **Réseau wifi**, **Temps de fonctionnement** (secondes depuis le dernier redémarrage du boîtier) (masquées par défaut)
 -   Les actions de maintenance proposées par l'API (**Redémarrer**, calibration, recherche de mise à jour, réinitialisation...) sont créées masquées, avec le nom donné par Omlet
 
 Porte automatique :
@@ -114,7 +114,7 @@ Porte automatique :
 -   **Porte en défaut** (binaire) et **Défaut porte** (masquée, le type de défaut : `none`, `blocked`, `crush`, `wiring`)
 -   **Luminosité** (0 à 100, mesurée par le capteur de la porte)
 -   **Dernière ouverture**, **Dernière fermeture**
--   **Ouvrir**, **Fermer**
+-   **Ouvrir porte**, **Fermer porte**, **Arrêter porte** (arrête la porte pendant qu'elle bouge)
 -   **Ecran ligne 1** et **Ecran ligne 2** : le texte affiché sur le boîtier (masquées par défaut)
 -   Réglages (masqués par défaut) : **Mode ouverture** / **Mode fermeture** (`light` luminosité, `time` heure, `manual`), **Heure ouverture** / **Heure fermeture**, avec les commandes **Choisir mode ouverture**, **Choisir mode fermeture** (liste) et **Choisir heure ouverture**, **Choisir heure fermeture** (heure au format HH:MM dans le message, le titre n'est pas utilisé), utilisables en scénario
 
