@@ -58,6 +58,7 @@ En Beta
 
 **Installation :**
 
+- Si le paquet Homebridge a déjà été mis à jour à la main dans une version plus récente, l'installation des dépendances le garde au lieu d'échouer.
 - Jeedom en container Docker sans systemd (NAS notamment) : les dépendances s'installent de nouveau et le démon démarre, s'arrête et affiche son état correctement.
 
 04-12-2026
