@@ -8,6 +8,15 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (2) - beta
+- Nouvelle icône
+- En ligne : une porte sur batterie qui dort entre deux contacts avec le cloud n'est plus affichée hors ligne. Elle passe hors ligne après deux synchronisations manquées (environ 12 h). Nouvelle commande Connecté au cloud (masquée)
+- Etat porte masqué par défaut (Porte ouverte suffit à l'affichage, le détail reste disponible pour les scénarios)
+- Signal wifi n'est plus historisé
+- Actions de maintenance (calibration, réinitialisation, recherche de mise à jour...) masquées par défaut
+- Choisir heure ouverture / fermeture : le titre est marqué « Non utilisé »
+- Ces réglages sont appliqués aux commandes déjà créées lors de la mise à jour
+
 ## 19-12-2026 - beta
 - Première version beta du plugin Omlet
 - Connexion au cloud Omlet avec une clé API de la Developer Console, ou en se connectant une fois avec son compte Omlet (le mot de passe n'est pas enregistré)

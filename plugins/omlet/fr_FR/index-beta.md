@@ -99,23 +99,24 @@ Les commandes sont créées selon ce que l'API donne pour chaque équipement.
 
 Pour tous les équipements :
 
--   **En ligne** : 1 si l'équipement est présent dans le compte Omlet et ne s'y déclare pas déconnecté, 0 sinon ou quand le démon est arrêté
+-   **En ligne** : 1 si l'équipement a donné signe de vie au cloud Omlet récemment. Un équipement sur batterie dort entre deux contacts avec le cloud, ce n'est pas une panne : il passe hors ligne seulement après deux synchronisations complètes manquées (environ 12 h par défaut), s'il disparaît du compte, ou quand le démon est arrêté
+-   **Connecté au cloud** (masquée) : 1 pendant que l'équipement est réveillé et connecté au cloud, 0 quand il dort
 -   **Rafraichir** : relit l'équipement tout de suite
 -   **Batterie** (%) : niveau de batterie. Il n'alimente l'état de batterie de Jeedom que si l'équipement est sur batterie
 -   **Alimentation** (`internal` = batterie, `external` = secteur) et **Sur secteur** (binaire)
 -   **Signal wifi** (dBm), **Réseau wifi**, **Temps de fonctionnement** (masquées par défaut)
--   **Redémarrer** (masquée par défaut), si l'API la propose
+-   Les actions de maintenance proposées par l'API (**Redémarrer**, calibration, recherche de mise à jour, réinitialisation...) sont créées masquées, avec le nom donné par Omlet
 
 Porte automatique :
 
--   **Etat porte** : `open`, `closed`, `opening`, `closing`, `openpending`, `closepending`, `calibrating`...
+-   **Etat porte** (masquée) : le détail, `open`, `closed`, `opening`, `closing`, `openpending`, `closepending`, `calibrating`...
 -   **Porte ouverte** (binaire, type générique portail) : garde la dernière position pendant un mouvement
--   **Porte en défaut** (binaire) et **Défaut porte** (`none`, `blocked`, `crush`, `wiring`)
+-   **Porte en défaut** (binaire) et **Défaut porte** (masquée, le type de défaut : `none`, `blocked`, `crush`, `wiring`)
 -   **Luminosité** (0 à 100, mesurée par le capteur de la porte)
 -   **Dernière ouverture**, **Dernière fermeture**
 -   **Ouvrir**, **Fermer**
 -   **Ecran ligne 1** et **Ecran ligne 2** : le texte affiché sur le boîtier (masquées par défaut)
--   Réglages (masqués par défaut) : **Mode ouverture** / **Mode fermeture** (`light` luminosité, `time` heure, `manual`), **Heure ouverture** / **Heure fermeture**, avec les commandes **Choisir mode ouverture**, **Choisir mode fermeture** (liste) et **Choisir heure ouverture**, **Choisir heure fermeture** (message au format HH:MM), utilisables en scénario
+-   Réglages (masqués par défaut) : **Mode ouverture** / **Mode fermeture** (`light` luminosité, `time` heure, `manual`), **Heure ouverture** / **Heure fermeture**, avec les commandes **Choisir mode ouverture**, **Choisir mode fermeture** (liste) et **Choisir heure ouverture**, **Choisir heure fermeture** (heure au format HH:MM dans le message, le titre n'est pas utilisé), utilisables en scénario
 
 Lumière du poulailler :
 
@@ -126,7 +127,7 @@ Ventilateur : **Etat ventilateur**, **Température**, **Humidité**, **Vitesse v
 
 Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**.
 
-Une action proposée par l'API mais pas encore connue du plugin est aussi créée, avec le nom donné par Omlet.
+Une action proposée par l'API mais pas encore connue du plugin est aussi créée (masquée), avec le nom donné par Omlet.
 
 FAQ
 ===
