@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 19-12-2026 (5) - beta
+- Webhooks : les boutons Copier fonctionnent aussi en HTTP, l'URL ne contient plus le jeton (il va dans le champ Token chez Omlet), et les appels reçus (dont l'appel d'essai) sont visibles dans le log
+
 ## 19-12-2026 (4) - beta
 - Numéro de série et identifiant floutés dans la fiche équipement
 - Actions renommées Ouvrir porte, Fermer porte, Arrêter porte
