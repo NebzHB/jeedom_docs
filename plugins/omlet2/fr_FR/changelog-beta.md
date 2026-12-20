@@ -1,7 +1,7 @@
 ---
 layout: default
 lang: fr_FR
-title: Plugin Omlet - Changelog (beta)
+title: Plugin Omlet2 - Changelog (beta)
 description: Changelog de la version beta du plugin Omlet
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
