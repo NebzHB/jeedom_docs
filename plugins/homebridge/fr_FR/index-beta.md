@@ -557,7 +557,7 @@ Generic/Environnement/Météo
 |Info/Météo Pluie|`NON`|0 = Pas de Pluie<br/>1 = Pluie<br/>(Eve Seulement)|
 |Info/Météo Neige|`NON`|0 = Pas de Neige<br/>1 = Neige<br/>(Eve Seulement)|
 |Info/Météo Visibilité|`NON`|Générique (Eve Seulement)|
-|Info/Puissance Electrique|`NON`|Watts (Eve Seulement)<br/><br/>*à ajouter à un équipement existant*<br/>*Pas seule commande d'un équipement*| 
+|Info/Puissance Electrique|`NON`|Watts (Eve Seulement), valeur négative acceptée (injection solaire)<br/><br/>*à ajouter à un équipement existant*<br/>*Pas seule commande d'un équipement*| 
 |Info/Consommation Electrique|`NON`|KWh (Eve Seulement)<br/><br/>*à ajouter à un équipement existant*<br/>*Pas seule commande d'un équipement*| 
 |Info/Température|`NON`|-270 → 100 °C (limites HomeKit)| 
 |Info/Batterie|`NON`|%| 
