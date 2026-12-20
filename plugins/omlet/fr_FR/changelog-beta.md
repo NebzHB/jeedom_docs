@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 20-12-2026 (10) - beta
+- Correction : les libellés du widget s'affichaient entre accolades
+
 ## 19-12-2026 (9) - beta
 - Relevé du cloud toutes les 300 secondes par défaut (60 minimum), suivi après action plus léger, pas d'insistance quand le cloud Omlet ne répond pas
 - Avec les webhooks, relevé de secours toutes les 30 minutes seulement
