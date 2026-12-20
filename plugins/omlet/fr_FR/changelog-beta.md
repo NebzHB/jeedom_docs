@@ -8,6 +8,12 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 20-12-2026 (11) - beta
+- Relevé du cloud toutes les 300 secondes minimum : les configurations à 60 secondes sont ramenées à 300 (le cloud Omlet bloquait l'adresse IP de Jeedom)
+- Cloud injoignable : essais espacés jusqu'à toutes les 3 heures, y compris après un redémarrage du démon
+- Découverte et suivi après une action plus économes en appels au cloud
+- Nombre d'appels au cloud sur la dernière heure dans le log du démon
+
 ## 20-12-2026 (10) - beta
 - Correction : les libellés du widget s'affichaient entre accolades
 
