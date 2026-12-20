@@ -61,7 +61,7 @@ Jeedom doit être **joignable depuis internet** (accès externe configuré dans 
 1. Cochez **Activer les webhooks** dans la configuration du plugin et sauvegardez.
 2. Copiez l'**URL à donner à Omlet** et le **Jeton** affichés.
 3. Sur la [Developer Console Omlet](https://smart.omlet.fr/developers/login), ouvrez **Manage Webhooks**, cliquez sur **Create**, collez l'URL dans le champ **URL** et le jeton dans le champ **Token**, et cochez tous les événements : le plugin relit l'équipement à chaque événement reçu.
-4. À la création, Omlet fait un appel d'essai : le log **omlet** affiche « Webhook d'essai reçu, jeton valide ». Si rien n'apparaît, Omlet n'arrive pas à joindre Jeedom (accès externe). Si le log indique que les webhooks ne sont pas activés, cochez la case et sauvegardez.
+4. À la création, Omlet fait un appel d'essai : le log **omlet2** affiche « Webhook d'essai reçu, jeton valide ». Si rien n'apparaît, Omlet n'arrive pas à joindre Jeedom (accès externe). Si le log indique que les webhooks ne sont pas activés, cochez la case et sauvegardez.
 
 Si Omlet n'arrive pas à joindre Jeedom plusieurs fois, il désactive le webhook et vous prévient par e-mail : corrigez le problème puis cliquez sur **Enable** dans **Manage Webhooks**.
 
