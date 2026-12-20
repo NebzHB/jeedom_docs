@@ -1,7 +1,7 @@
 ---
 layout: default
 lang: fr_FR
-title: Plugin Omlet (beta)
+title: Plugin Omlet2 (beta)
 description: Documentation de la version beta du plugin Omlet
 ---
 
