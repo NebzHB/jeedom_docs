@@ -2,7 +2,7 @@
 layout: default
 lang: fr_FR
 title: Plugin Omlet2 (beta)
-description: Documentation de la version beta du plugin Omlet
+description: Documentation de la version beta du plugin Omlet2
 ---
 
 Ce plugin permet de suivre et piloter vos équipements connectés [Omlet](https://www.omlet.fr) : porte automatique de poulailler Smart Autodoor, lumière du poulailler, mangeoire...
@@ -70,7 +70,7 @@ Le bouton **Renouveler** change le jeton : il faut alors modifier le webhook sur
 Configuration des équipements
 =============================
 
-La page du plugin est accessible par le menu **Plugins > Objets connectés > Omlet**. Vous y trouvez :
+La page du plugin est accessible par le menu **Plugins > Objets connectés > Omlet2**. Vous y trouvez :
 
 -   le bouton **Découverte**, qui relit le compte Omlet et crée les équipements absents
 

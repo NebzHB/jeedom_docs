@@ -2,14 +2,14 @@
 layout: default
 lang: fr_FR
 title: Plugin Omlet2 - Changelog (beta)
-description: Changelog de la version beta du plugin Omlet
+description: Changelog de la version beta du plugin Omlet2
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
 # Changelog
 
 ## 20-12-2026 (12) - beta
-- Identifiant du plugin changé en `omlet2` (l'identifiant `omlet` est déjà pris sur le Market) : la version précédente (id `omlet`) est à désinstaller, puis installez celle-ci et refaites la configuration (clé API, webhooks)
+- Plugin renommé Omlet2, identifiant `omlet2` (l'identifiant `omlet` est déjà pris sur le Market) : la version précédente (id `omlet`) est à désinstaller, puis installez celle-ci et refaites la configuration (clé API, webhooks)
 
 ## 20-12-2026 (11) - beta
 - Relevé du cloud toutes les 300 secondes minimum : les configurations à 60 secondes sont ramenées à 300 (le cloud Omlet bloquait l'adresse IP de Jeedom)
