@@ -52,6 +52,8 @@ En Beta
 
 **Accessoires :**
 
+- Puissance électrique (Eve) : une puissance négative (injection solaire) ou au-delà de 65 kW s'affiche maintenant correctement. Le niveau sonore (dB) n'est plus limité à 255.
+- Identifier un accessoire ne déclenche plus deux notifications quand l'identification s'arrête plus tôt.
 - Thermostat : les modes Éteint et Auto proposés automatiquement dans la fenêtre de la pièce sont appliqués même sans sauvegarder.
 - Alarme et thermostat : un mode laissé sur « Aucun » (Domicile, Nuit, Climatisation…) n'est plus signalé comme un avertissement, il n'est simplement pas proposé dans Maison.
 - Qualité d'air (Indice Personnalisable) : les seuils sont aussi pris en compte quand la commande est du texte qui contient un nombre, et l'avertissement au démarrage explique mieux ce qui manque.
