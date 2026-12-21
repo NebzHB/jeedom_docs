@@ -36,13 +36,20 @@ Si la clé est refusée par Omlet (révoquée, expirée), un message apparaît d
 Périodicité
 -----------
 
-Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (c'est aussi le minimum), avec un léger aléa pour ne pas interroger à heure fixe. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), ce relevé ne sert plus que de secours et passe automatiquement à 30 minutes ; il revient à la périodicité configurée après 24 heures sans webhook. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
+Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (c'est aussi le minimum), avec un léger aléa pour ne pas interroger à heure fixe. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), ce relevé ne sert plus que de secours et s'espace automatiquement (voir ci-dessous) ; il revient à la périodicité configurée après 24 heures sans webhook. Sans webhook, le relevé reste à la périodicité configurée quel que soit le mode de la porte. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
 
-Omlet ne publie pas de limite de requêtes. Les équipements sur batterie ne se connectent au cloud qu'à leur réveil (toutes les quelques minutes selon leur réglage dans l'application Omlet) : interroger plus souvent n'apporte pas de valeurs plus fraîches et ne vide pas leur batterie, puisque c'est le cloud qui est interrogé et pas l'équipement.
+Avec les webhooks, le relevé de secours dépend du mode d'alimentation choisi dans l'application Omlet (**Paramètres d'alimentation**, commande **Vérification des commandes**) :
+
+-   **Notifications et contrôle** (vérification toutes les 10 minutes) ou équipement sur secteur : relevé de secours toutes les 30 minutes.
+-   **Notifications uniquement** (sur piles, la porte ne contacte le cloud qu'à l'ouverture, à la fermeture et à son réveil quotidien) : relevé 15 minutes après la prochaine ouverture et la prochaine fermeture prévues, 5 minutes après le prochain réveil de la porte annoncé par le cloud, et au plus tard toutes les 6 heures. En mode horaire, ce sont les heures programmées ; en mode lumière, l'heure de la dernière ouverture ou fermeture (elle ne bouge que de quelques minutes d'un jour à l'autre).
+
+S'il y a plusieurs équipements, le relevé le plus proche l'emporte.
+
+Omlet ne publie pas de limite de requêtes. Les équipements sur batterie ne se connectent au cloud qu'à leur réveil (toutes les 10 minutes ou une fois par jour selon leur mode d'alimentation) : interroger plus souvent n'apporte pas de valeurs plus fraîches et ne vide pas leur batterie, puisque c'est le cloud qui est interrogé et pas l'équipement.
 
 Un relevé plus fréquent (toutes les 60 secondes par exemple) finit par faire bloquer l'adresse IP de Jeedom par le cloud Omlet pendant plusieurs heures : le log du démon affiche alors « Pas de réponse du cloud Omlet : UND_ERR_CONNECT_TIMEOUT ». Pendant un blocage, le plugin espace ses essais (1, 2, 5 et 15 minutes, puis 1 heure, puis 3 heures) et garde cet espacement quand le démon redémarre, pour laisser le blocage se lever. Une découverte manuelle reste possible toutes les 5 minutes. Le log du démon indique chaque heure le nombre d'appels envoyés au cloud.
 
-Juste après une action (ouvrir la porte, allumer la lumière...), le plugin relit l'équipement toutes les 10 secondes pendant 90 secondes au plus, pour voir le résultat rapidement. Quand le cloud ne répond pas, le plugin n'insiste pas : il réessaie avec un délai croissant (1, 2, 5 puis 15 minutes) et la découverte manuelle est limitée à un essai par minute. Une action envoyée à un équipement en veille est exécutée à son réveil.
+Juste après une action (ouvrir la porte, allumer la lumière...), le plugin relit l'équipement 15, 45 et 90 secondes après, pour voir le résultat rapidement. Une action envoyée à un équipement en veille est exécutée à son réveil : jusqu'à 10 minutes en **Notifications et contrôle**, et seulement au réveil quotidien (ou à la prochaine ouverture ou fermeture) en **Notifications uniquement**.
 
 En cas d'erreur du cloud, les essais sont espacés (1, 2, 5 puis 15 minutes).
 
@@ -104,6 +111,7 @@ Pour tous les équipements :
 
 -   **En ligne** : 1 si l'équipement a donné signe de vie au cloud Omlet récemment. Un équipement sur batterie dort entre deux contacts avec le cloud, ce n'est pas une panne : il passe hors ligne seulement après deux synchronisations complètes manquées (environ 12 h par défaut), s'il disparaît du compte, ou quand le démon est arrêté
 -   **Connecté au cloud** (masquée) : 1 pendant que l'équipement est réveillé et connecté au cloud, 0 quand il dort
+-   **Vérification des commandes** (minutes, masquée) : intervalle entre deux réveils de l'équipement sur piles, selon son mode d'alimentation dans l'application Omlet : 10 en **Notifications et contrôle**, 1440 (une fois par jour) en **Notifications uniquement**
 -   **Rafraichir** : relit l'équipement tout de suite
 -   **Batterie** (%) : niveau de batterie. Il n'alimente l'état de batterie de Jeedom que si l'équipement est sur batterie
 -   **Alimentation** (`Batterie` ou `Secteur`) et **Sur secteur** (binaire)
@@ -136,7 +144,7 @@ FAQ
 
 **Les commandes mettent du temps à changer après une action ?**
 
-L'action est mise en file par le cloud Omlet et exécutée quand l'équipement s'y connecte. Sur batterie, l'équipement se réveille régulièrement (réglage de l'application Omlet) : il peut y avoir quelques minutes de délai.
+L'action est mise en file par le cloud Omlet et exécutée quand l'équipement s'y connecte. Sur batterie, l'équipement se réveille selon son mode d'alimentation (commande **Vérification des commandes**) : jusqu'à 10 minutes de délai en **Notifications et contrôle**, et jusqu'au réveil quotidien en **Notifications uniquement**. Pour piloter la porte depuis Jeedom, choisissez **Notifications et contrôle** dans **Paramètres d'alimentation** de l'application Omlet, ou branchez-la sur secteur.
 
 **Mon équipement supprimé ne revient pas ?**
 

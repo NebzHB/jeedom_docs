@@ -19,10 +19,11 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Porte automatique (Smart Autodoor) : Porte ouverte, Ouvrir porte, Fermer porte, Arrêter porte, défaut, luminosité, dernières ouverture et fermeture, modes et horaires (modifiables)
 - Lumière du poulailler : état, allumer/éteindre, mode
 - Mangeoire : premières commandes d'après l'API (pas encore testées sur un vrai équipement)
+- Commande Vérification des commandes (minutes, masquée) : mode d'alimentation de l'application Omlet (10 en Notifications et contrôle, 1440 en Notifications uniquement)
 - Alimentation (Batterie ou Secteur) et niveau de batterie, sans alerte batterie quand l'équipement est sur secteur
 - Commande En ligne pour chaque équipement : une porte sur batterie qui dort entre deux contacts avec le cloud reste en ligne, elle passe hors ligne après deux synchronisations manquées (environ 12 h). Commande Connecté au cloud (masquée) pour l'état brut
 - Masquées par défaut : Etat porte (le détail reste disponible pour les scénarios) et les actions de maintenance (calibration, réinitialisation, recherche de mise à jour...). Signal wifi n'est pas historisé. Le titre de Choisir heure ouverture / fermeture est marqué « Non utilisé »
 - Relevé du cloud toutes les 300 secondes (minimum et valeur par défaut, en dessous le cloud Omlet bloque l'adresse IP de Jeedom), avec un suivi rapproché juste après une action
-- Webhooks Omlet (optionnels) pour une mise à jour immédiate des commandes : le jeton va dans le champ Token chez Omlet (pas dans l'URL), boutons Copier utilisables aussi en HTTP, appels reçus visibles dans le log. Avec les webhooks, relevé de secours toutes les 30 minutes seulement
+- Webhooks Omlet (optionnels) pour une mise à jour immédiate des commandes : le jeton va dans le champ Token chez Omlet (pas dans l'URL), boutons Copier utilisables aussi en HTTP, appels reçus visibles dans le log. Avec les webhooks, relevé de secours toutes les 30 minutes, ou, pour une porte sur piles en « Notifications uniquement », 15 minutes après chaque ouverture et fermeture prévues, peu après son réveil quotidien et au plus tard toutes les 6 heures
 - Cloud injoignable : essais espacés jusqu'à toutes les 3 heures, y compris après un redémarrage du démon
 - Nombre d'appels au cloud sur la dernière heure dans le log du démon
