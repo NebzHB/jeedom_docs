@@ -9,39 +9,20 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
-- Plugin renommé Omlet2, identifiant `omlet2` (l'identifiant `omlet` est déjà pris sur le Market) : la version précédente (id `omlet`) est à désinstaller, puis installez celle-ci et refaites la configuration (clé API, webhooks)
-- Relevé du cloud toutes les 300 secondes minimum : les configurations à 60 secondes sont ramenées à 300 (le cloud Omlet bloquait l'adresse IP de Jeedom)
-- Cloud injoignable : essais espacés jusqu'à toutes les 3 heures, y compris après un redémarrage du démon
-- Découverte et suivi après une action plus économes en appels au cloud
-- Nombre d'appels au cloud sur la dernière heure dans le log du démon
-- Correction : les libellés du widget s'affichaient entre accolades
-- Relevé du cloud toutes les 300 secondes par défaut (60 minimum), suivi après action plus léger, pas d'insistance quand le cloud Omlet ne répond pas
-- Avec les webhooks, relevé de secours toutes les 30 minutes seulement
-- Correction : la découverte recrée bien un équipement supprimé
-- Widget dashboard et mobile pour la porte et la mangeoire
-- Icônes de la liste des équipements selon le modèle : porte rotative ou à glissière, verte ou grise, et mangeoire
-- Type de porte (rotative ou à glissière) affiché dans la fiche de l'équipement
-- Webhooks : les boutons Copier fonctionnent aussi en HTTP, l'URL ne contient plus le jeton (il va dans le champ Token chez Omlet), et les appels reçus (dont l'appel d'essai) sont visibles dans le log
-- Numéro de série et identifiant floutés dans la fiche équipement
-- Actions renommées Ouvrir porte, Fermer porte, Arrêter porte
-- Alimentation affiche Batterie ou Secteur
-- Configuration : pays du compte Omlet en liste déroulante
-- Correction : un équipement pouvait être créé en double après avoir été sauvegardé depuis sa page (ex. choix de la pièce). L'équipement concerné est réparé automatiquement s'il n'a pas déjà été recréé
-- Nouvelle icône
-- En ligne : une porte sur batterie qui dort entre deux contacts avec le cloud n'est plus affichée hors ligne. Elle passe hors ligne après deux synchronisations manquées (environ 12 h). Nouvelle commande Connecté au cloud (masquée)
-- Etat porte masqué par défaut (Porte ouverte suffit à l'affichage, le détail reste disponible pour les scénarios)
-- Signal wifi n'est plus historisé
-- Actions de maintenance (calibration, réinitialisation, recherche de mise à jour...) masquées par défaut
-- Choisir heure ouverture / fermeture : le titre est marqué « Non utilisé »
-- Ces réglages sont appliqués aux commandes déjà créées lors de la mise à jour
-- Première version beta du plugin Omlet
-- Connexion au cloud Omlet avec une clé API de la Developer Console, ou en se connectant une fois avec son compte Omlet (le mot de passe n'est pas enregistré)
-- Découverte automatique des équipements du compte au démarrage du démon, et bouton Découverte
+- Première version beta du plugin Omlet2 (identifiant `omlet2`). Si vous aviez installé l'ancienne beta (identifiant `omlet`), désinstallez-la, installez celle-ci et refaites la configuration (clé API, webhooks)
+- Connexion au cloud Omlet avec une clé API de la Developer Console, ou en se connectant une fois avec son compte Omlet (pays du compte en liste déroulante, le mot de passe n'est pas enregistré)
+- Découverte automatique des équipements du compte au démarrage du démon, et bouton Découverte (recrée aussi un équipement supprimé)
 - Equipements créés activés et visibles, avec leur type et leur couleur repris de l'API
-- Porte automatique (Smart Autodoor) : état, ouverture/fermeture, défaut, luminosité, dernières ouverture et fermeture, modes et horaires (modifiables)
+- Icônes de la liste des équipements selon le modèle : porte rotative ou à glissière, verte ou grise, et mangeoire
+- Fiche équipement : type de porte (rotative ou à glissière), numéro de série et identifiant floutés
+- Widget dashboard et mobile pour la porte et la mangeoire
+- Porte automatique (Smart Autodoor) : Porte ouverte, Ouvrir porte, Fermer porte, Arrêter porte, défaut, luminosité, dernières ouverture et fermeture, modes et horaires (modifiables)
 - Lumière du poulailler : état, allumer/éteindre, mode
 - Mangeoire : premières commandes d'après l'API (pas encore testées sur un vrai équipement)
-- Batterie ou secteur : niveau de batterie, alimentation, et pas d'alerte batterie quand l'équipement est sur secteur
-- Commande En ligne pour chaque équipement
-- Relevé du cloud toutes les 60 secondes par défaut (réglable, 30 secondes minimum), suivi rapproché juste après une action
-- Webhooks Omlet (optionnels) pour une mise à jour immédiate des commandes
+- Alimentation (Batterie ou Secteur) et niveau de batterie, sans alerte batterie quand l'équipement est sur secteur
+- Commande En ligne pour chaque équipement : une porte sur batterie qui dort entre deux contacts avec le cloud reste en ligne, elle passe hors ligne après deux synchronisations manquées (environ 12 h). Commande Connecté au cloud (masquée) pour l'état brut
+- Masquées par défaut : Etat porte (le détail reste disponible pour les scénarios) et les actions de maintenance (calibration, réinitialisation, recherche de mise à jour...). Signal wifi n'est pas historisé. Le titre de Choisir heure ouverture / fermeture est marqué « Non utilisé »
+- Relevé du cloud toutes les 300 secondes (minimum et valeur par défaut, en dessous le cloud Omlet bloque l'adresse IP de Jeedom), avec un suivi rapproché juste après une action
+- Webhooks Omlet (optionnels) pour une mise à jour immédiate des commandes : le jeton va dans le champ Token chez Omlet (pas dans l'URL), boutons Copier utilisables aussi en HTTP, appels reçus visibles dans le log. Avec les webhooks, relevé de secours toutes les 30 minutes seulement
+- Cloud injoignable : essais espacés jusqu'à toutes les 3 heures, y compris après un redémarrage du démon
+- Nombre d'appels au cloud sur la dernière heure dans le log du démon
