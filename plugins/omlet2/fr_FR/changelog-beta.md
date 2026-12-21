@@ -9,7 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
-- Identifiant du plugin changé en `omlet2` (l'identifiant `omlet` est déjà pris sur le Market) : la version précédente (id `omlet`) est à désinstaller, puis installez celle-ci et refaites la configuration (clé API, webhooks)
+- Plugin renommé Omlet2, identifiant `omlet2` (l'identifiant `omlet` est déjà pris sur le Market) : la version précédente (id `omlet`) est à désinstaller, puis installez celle-ci et refaites la configuration (clé API, webhooks)
 - Relevé du cloud toutes les 300 secondes minimum : les configurations à 60 secondes sont ramenées à 300 (le cloud Omlet bloquait l'adresse IP de Jeedom)
 - Cloud injoignable : essais espacés jusqu'à toutes les 3 heures, y compris après un redémarrage du démon
 - Découverte et suivi après une action plus économes en appels au cloud
