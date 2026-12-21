@@ -9,7 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
-- Première version beta du plugin Omlet2 (identifiant `omlet2`). Si vous aviez installé l'ancienne beta (identifiant `omlet`), désinstallez-la, installez celle-ci et refaites la configuration (clé API, webhooks)
+- Première version beta du plugin Omlet2 (identifiant `omlet2`).
 - Connexion au cloud Omlet avec une clé API de la Developer Console, ou en se connectant une fois avec son compte Omlet (pays du compte en liste déroulante, le mot de passe n'est pas enregistré)
 - Découverte automatique des équipements du compte au démarrage du démon, et bouton Découverte (recrée aussi un équipement supprimé)
 - Equipements créés activés et visibles, avec leur type et leur couleur repris de l'API
