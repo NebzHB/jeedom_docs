@@ -36,14 +36,15 @@ Si la clé est refusée par Omlet (révoquée, expirée), un message apparaît d
 Périodicité
 -----------
 
-Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (c'est aussi le minimum), avec un léger aléa pour ne pas interroger à heure fixe. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), ce relevé ne sert plus que de secours et s'espace automatiquement (voir ci-dessous) ; il revient à la périodicité configurée après 24 heures sans webhook. Sans webhook, le relevé reste à la périodicité configurée quel que soit le mode de la porte. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
+Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (c'est aussi le minimum), avec un léger aléa pour ne pas interroger à heure fixe. Sans webhook, cette périodicité s'applique à tous les équipements. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), le relevé ne sert plus que de secours : la périodicité configurée ne s'applique plus qu'aux équipements sur secteur, et le plugin choisit lui-même pour ceux sur piles (voir ci-dessous). Après 24 heures sans webhook, la périodicité configurée s'applique de nouveau à tous. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
 
-Avec les webhooks, le relevé de secours dépend du mode d'alimentation choisi dans l'application Omlet (**Paramètres d'alimentation**, commande **Vérification des commandes**) :
+Avec les webhooks, le relevé de secours dépend de l'alimentation de chaque équipement et, sur piles, du mode choisi dans l'application Omlet (**Paramètres d'alimentation**, commande **Vérification des commandes**) :
 
--   **Notifications et contrôle** (vérification toutes les 10 minutes) ou équipement sur secteur : relevé de secours toutes les 30 minutes.
--   **Notifications uniquement** (sur piles, la porte ne contacte le cloud qu'à l'ouverture, à la fermeture et à son réveil quotidien) : relevé 15 minutes après la prochaine ouverture et la prochaine fermeture prévues, 5 minutes après le prochain réveil de la porte annoncé par le cloud, et au plus tard toutes les 6 heures. En mode horaire, ce sont les heures programmées ; en mode lumière, l'heure de la dernière ouverture ou fermeture (elle ne bouge que de quelques minutes d'un jour à l'autre).
+-   **Sur secteur** : la périodicité configurée.
+-   **Sur piles, Notifications et contrôle** (vérification toutes les 10 minutes) : toutes les 30 minutes.
+-   **Sur piles, Notifications uniquement** (l'équipement ne contacte le cloud qu'à l'ouverture, à la fermeture et à son réveil quotidien) : 15 minutes après la prochaine ouverture et la prochaine fermeture prévues, 5 minutes après le prochain réveil annoncé par le cloud, et au plus tard toutes les 6 heures. En mode horaire, ce sont les heures programmées (jusqu'à 4 ouvertures et 4 fermetures pour la mangeoire) ; en mode lumière, l'heure de la dernière ouverture ou fermeture (elle ne bouge que de quelques minutes d'un jour à l'autre).
 
-S'il y a plusieurs équipements, le relevé le plus proche l'emporte.
+Un seul appel relève tout le compte : avec plusieurs équipements (une porte sur secteur et une mangeoire sur piles par exemple), le relevé le plus proche l'emporte.
 
 Omlet ne publie pas de limite de requêtes. Les équipements sur batterie ne se connectent au cloud qu'à leur réveil (toutes les 10 minutes ou une fois par jour selon leur mode d'alimentation) : interroger plus souvent n'apporte pas de valeurs plus fraîches et ne vide pas leur batterie, puisque c'est le cloud qui est interrogé et pas l'équipement.
 
@@ -61,7 +62,7 @@ Activée par défaut : les équipements du compte Omlet sont créés au démarra
 Webhooks (optionnel)
 --------------------
 
-Avec les webhooks, Omlet prévient Jeedom dès qu'un état change (porte, lumière...) et les commandes sont mises à jour sans attendre le relevé suivant. Le relevé périodique reste actif en secours : vous pouvez l'espacer (300 secondes par exemple).
+Avec les webhooks, Omlet prévient Jeedom dès qu'un état change (porte, lumière...) et les commandes sont mises à jour sans attendre le relevé suivant. Le relevé périodique reste actif en secours, espacé automatiquement pour les équipements sur piles (voir **Périodicité**).
 
 Jeedom doit être **joignable depuis internet** (accès externe configuré dans **Réglages > Système > Configuration > Réseaux**, DNS Jeedom par exemple). Une adresse locale ne fonctionne pas : c'est le cloud Omlet qui appelle Jeedom.
 
