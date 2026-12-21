@@ -14,11 +14,9 @@ Il passe par l'API cloud officielle d'Omlet (comme l'application Omlet) : Jeedom
 Configuration du plugin
 =======================
 
-Après installation du plugin, il vous suffit de l'activer. Les dépendances (NodeJS) s'installent ensuite, puis le démon démarre dans les 5 minutes (ou vous pouvez le lancer à la main).
+Après installation du plugin, il vous suffit de l'activer et de renseigner votre clé API Omlet. Le plugin n'a ni dépendances ni démon : une tâche planifiée du plugin (**omlet2::pull**, visible dans le Moteur de tâches de Jeedom) tourne chaque minute et ne contacte le cloud Omlet que lorsqu'un relevé est dû.
 
-Le plugin demande Debian 12 (Bookworm) ou plus récent, et NodeJS 22.19 ou plus récent : si votre version est plus ancienne, les dépendances la mettent à jour.
-
-Le démon ne démarre que lorsqu'une clé API Omlet est renseignée.
+Le plugin fonctionne avec Debian 11 (Bullseye) ou plus récent. La page **Santé** de Jeedom indique l'état du cloud Omlet et l'heure du prochain relevé.
 
 Clé API Omlet
 -------------
@@ -29,14 +27,14 @@ Deux façons de l'obtenir :
 
 2. **En se connectant avec votre compte Omlet** : renseignez votre adresse e-mail, votre mot de passe et choisissez le pays de votre compte dans la liste (France par défaut), puis cliquez sur **Obtenir la clé**. Le plugin se connecte une seule fois, comme l'application mobile Omlet, et enregistre la clé obtenue. **Votre mot de passe n'est jamais enregistré.** Cette méthode n'est pas documentée par Omlet : la clé obtenue n'apparaît pas dans la Developer Console et ne peut pas y être révoquée. Si un jour elle cesse de fonctionner, refaites simplement la connexion.
 
-La clé est enregistrée chiffrée dans Jeedom. Redémarrez le démon après l'avoir changée.
+La clé est enregistrée chiffrée dans Jeedom. Après un changement de clé, le relevé reprend dans la minute.
 
 Si la clé est refusée par Omlet (révoquée, expirée), un message apparaît dans le centre de messages de Jeedom et le plugin réessaie toutes les 30 minutes.
 
 Périodicité
 -----------
 
-Le démon relève le cloud Omlet toutes les **300 secondes** par défaut (c'est aussi le minimum), avec un léger aléa pour ne pas interroger à heure fixe. Sans webhook, cette périodicité s'applique à tous les équipements. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), le relevé ne sert plus que de secours : la périodicité configurée ne s'applique plus qu'aux équipements sur secteur, et le plugin choisit lui-même pour ceux sur piles (voir ci-dessous). Après 24 heures sans webhook, la périodicité configurée s'applique de nouveau à tous. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
+Le plugin relève le cloud Omlet toutes les **300 secondes** par défaut (c'est aussi le minimum), avec un léger aléa pour ne pas interroger à heure fixe. Sans webhook, cette périodicité s'applique à tous les équipements. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), le relevé ne sert plus que de secours : la périodicité configurée ne s'applique plus qu'aux équipements sur secteur, et le plugin choisit lui-même pour ceux sur piles (voir ci-dessous). Après 24 heures sans webhook, la périodicité configurée s'applique de nouveau à tous. Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
 
 Avec les webhooks, le relevé de secours dépend de l'alimentation de chaque équipement et, sur piles, du mode choisi dans l'application Omlet (**Paramètres d'alimentation**, commande **Vérification des commandes**) :
 
@@ -48,16 +46,14 @@ Un seul appel relève tout le compte : avec plusieurs équipements (une porte su
 
 Omlet ne publie pas de limite de requêtes. Les équipements sur batterie ne se connectent au cloud qu'à leur réveil (toutes les 10 minutes ou une fois par jour selon leur mode d'alimentation) : interroger plus souvent n'apporte pas de valeurs plus fraîches et ne vide pas leur batterie, puisque c'est le cloud qui est interrogé et pas l'équipement.
 
-Un relevé plus fréquent (toutes les 60 secondes par exemple) finit par faire bloquer l'adresse IP de Jeedom par le cloud Omlet pendant plusieurs heures : le log du démon affiche alors « Pas de réponse du cloud Omlet : UND_ERR_CONNECT_TIMEOUT ». Pendant un blocage, le plugin espace ses essais (1, 2, 5 et 15 minutes, puis 1 heure, puis 3 heures) et garde cet espacement quand le démon redémarre, pour laisser le blocage se lever. Une découverte manuelle reste possible toutes les 5 minutes. Le log du démon indique chaque heure le nombre d'appels envoyés au cloud.
+Un relevé plus fréquent (toutes les 60 secondes par exemple) finit par faire bloquer l'adresse IP de Jeedom par le cloud Omlet pendant plusieurs heures : le log **omlet2** affiche alors « Pas de réponse du cloud Omlet » avec un délai de connexion dépassé. Pendant un blocage, le plugin espace ses essais (1, 2, 5 et 15 minutes, puis 1 heure, puis 3 heures) et garde cet espacement quand Jeedom redémarre, pour laisser le blocage se lever. Les commandes et les webhooks n'appellent pas le cloud pendant ce temps. Une découverte manuelle reste possible toutes les 5 minutes. Le log **omlet2** indique chaque heure le nombre d'appels envoyés au cloud.
 
-Juste après une action (ouvrir la porte, allumer la lumière...), le plugin relit l'équipement 15, 45 et 90 secondes après, pour voir le résultat rapidement. Une action envoyée à un équipement en veille est exécutée à son réveil : jusqu'à 10 minutes en **Notifications et contrôle**, et seulement au réveil quotidien (ou à la prochaine ouverture ou fermeture) en **Notifications uniquement**.
-
-En cas d'erreur du cloud, les essais sont espacés (1, 2, 5 puis 15 minutes).
+Juste après une action (ouvrir la porte, allumer la lumière...), le plugin relit l'équipement 1, 2 et 3 minutes après (il s'arrête dès que le résultat est visible). Une action envoyée à un équipement en veille est exécutée à son réveil : jusqu'à 10 minutes en **Notifications et contrôle**, et seulement au réveil quotidien (ou à la prochaine ouverture ou fermeture) en **Notifications uniquement**.
 
 Découverte automatique
 ----------------------
 
-Activée par défaut : les équipements du compte Omlet sont créés au démarrage du démon, et ceux ajoutés ensuite au compte le sont au relevé suivant. Un équipement supprimé de Jeedom n'est pas recréé automatiquement ; le bouton **Découverte** le recrée.
+Activée par défaut : les équipements du compte Omlet sont créés au premier relevé, et ceux ajoutés ensuite au compte le sont au relevé suivant. Un équipement supprimé de Jeedom n'est pas recréé automatiquement ; le bouton **Découverte** le recrée.
 
 Webhooks (optionnel)
 --------------------
@@ -110,7 +106,7 @@ Les commandes sont créées selon ce que l'API donne pour chaque équipement.
 
 Pour tous les équipements :
 
--   **En ligne** : 1 si l'équipement a donné signe de vie au cloud Omlet récemment. Un équipement sur batterie dort entre deux contacts avec le cloud, ce n'est pas une panne : il passe hors ligne seulement après deux synchronisations complètes manquées (environ 12 h par défaut), s'il disparaît du compte, ou quand le démon est arrêté
+-   **En ligne** : 1 si l'équipement a donné signe de vie au cloud Omlet récemment. Un équipement sur batterie dort entre deux contacts avec le cloud, ce n'est pas une panne : il passe hors ligne seulement après deux synchronisations complètes manquées (environ 12 h par défaut) ou s'il disparaît du compte
 -   **Connecté au cloud** (masquée) : 1 pendant que l'équipement est réveillé et connecté au cloud, 0 quand il dort
 -   **Vérification des commandes** (minutes, masquée) : intervalle entre deux réveils de l'équipement sur piles, selon son mode d'alimentation dans l'application Omlet : 10 en **Notifications et contrôle**, 1440 (une fois par jour) en **Notifications uniquement**
 -   **Rafraichir** : relit l'équipement tout de suite
