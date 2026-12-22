@@ -9,6 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
+- Widget : heures de lever et de coucher du soleil
 - Périodicité en minutes, 5 au minimum. Vide (par défaut) : le plugin choisit selon l'alimentation et le rythme de réveil de chaque équipement. A la mise à jour, l'ancienne valeur est convertie, et 300 secondes devient « vide »
 - Alertes de la porte : message, et commande de notification au choix, si la porte n'est pas vue fermée le soir ou pas vue ouverte le matin (délai réglable, 30 minutes par défaut), ou si elle semble ouverte et ne donne plus de nouvelles depuis X heures. Fonctionne aussi quand le cloud ne répond plus
 - En ligne indique maintenant si l'équipement est connecté en ce moment (0 quand il dort). **Adaptez vos scénarios** : pour détecter une panne, utilisez la nouvelle commande Contact manqué. Nouvelles commandes Dernier contact et Prochain contact ; Connecté au cloud, en double, est supprimée

@@ -167,6 +167,8 @@ Lumière du poulailler :
 
 Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**, **Mangeoire en défaut** et **Nourriture basse** (binaires, niveau sous 25 %). Réglages masqués : mode, seuils de luminosité et les 4 heures d'ouverture et de fermeture, avec les commandes **Choisir** correspondantes.
 
+**Widget** : il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
+
 Une action proposée par l'API mais pas encore connue du plugin est aussi créée (masquée), avec le nom donné par Omlet.
 
 FAQ
