@@ -34,21 +34,44 @@ Si la clé est refusée par Omlet (révoquée, expirée), un message apparaît d
 Périodicité
 -----------
 
-Le plugin relève le cloud Omlet toutes les **300 secondes** par défaut (c'est aussi le minimum), avec un léger aléa pour ne pas interroger à heure fixe. Sans webhook, cette périodicité s'applique à tous les équipements. Quand les webhooks fonctionnent (au moins un reçu dans les dernières 24 heures), le relevé ne sert plus que de secours : la périodicité configurée ne s'applique plus qu'aux équipements sur secteur, et le plugin choisit lui-même pour ceux sur piles (voir ci-dessous). Après 24 heures sans webhook, la périodicité configurée s'applique de nouveau à tous ; c'est immédiat si vous décochez les webhooks ou renouvelez le jeton. Une périodicité modifiée s'applique tout de suite, à partir du dernier relevé (avec les webhooks, le planning des équipements sur piles est conservé). Un seul appel donne tous les équipements du compte, la charge ne dépend donc pas du nombre d'équipements.
+La périodicité est l'intervalle, **en minutes**, entre deux relevés du cloud Omlet. **Laissez le champ vide** (valeur par défaut, conseillée) : le plugin choisit pour chaque équipement, selon son alimentation et le mode choisi dans l'application Omlet (**Paramètres d'alimentation**, commande **Vérification des commandes**).
 
-Avec les webhooks, le relevé de secours dépend de l'alimentation de chaque équipement et, sur piles, du mode choisi dans l'application Omlet (**Paramètres d'alimentation**, commande **Vérification des commandes**) :
+| Équipement | Sans webhook, champ vide | Sans webhook, champ rempli | Avec webhooks |
+|---|---|---|---|
+| Sur secteur | 5 minutes | votre valeur | votre valeur, ou 5 minutes si le champ est vide |
+| Porte sur piles, **Notifications et contrôle** (réveil toutes les 10 minutes) | 10 minutes | votre valeur | 30 minutes |
+| Porte sur piles, **Notifications uniquement** (quelques contacts par jour) | 30 minutes, et peu après chaque contact prévu | votre valeur, et peu après chaque contact prévu | peu après chaque contact prévu, 6 heures au plus |
+| Équipement sur piles qui se réveille toutes les heures (mangeoire) | environ 1 heure, peu après son réveil | votre valeur, et peu après chaque contact prévu | peu après chaque contact prévu, 6 heures au plus |
 
--   **Sur secteur** : la périodicité configurée.
--   **Sur piles, Notifications et contrôle** (vérification toutes les 10 minutes) : toutes les 30 minutes.
--   **Sur piles, Notifications uniquement** (l'équipement ne contacte le cloud qu'à l'ouverture, à la fermeture et à son réveil quotidien) : 15 minutes après la prochaine ouverture et la prochaine fermeture prévues, 5 minutes après le prochain réveil annoncé par le cloud, et au plus tard toutes les 6 heures. En mode horaire, ce sont les heures programmées (jusqu'à 4 ouvertures et 4 fermetures pour la mangeoire) ; en mode lumière, l'heure de la dernière ouverture ou fermeture (elle ne bouge que de quelques minutes d'un jour à l'autre).
+Les **contacts prévus** sont :
 
-Un seul appel relève tout le compte : avec plusieurs équipements (une porte sur secteur et une mangeoire sur piles par exemple), le relevé le plus proche l'emporte.
+-   l'ouverture et la fermeture automatiques : relevé 15 minutes après l'heure programmée ou, en mode lumière, après l'heure de la dernière fois (elle ne bouge que de quelques minutes par jour) ;
+-   le prochain réveil annoncé par le cloud : relevé 5 minutes après.
 
-Omlet ne publie pas de limite de requêtes. Les équipements sur batterie ne se connectent au cloud qu'à leur réveil (toutes les 10 minutes ou une fois par jour selon leur mode d'alimentation) : interroger plus souvent n'apporte pas de valeurs plus fraîches et ne vide pas leur batterie, puisque c'est le cloud qui est interrogé et pas l'équipement.
+A savoir :
 
-Un relevé plus fréquent (toutes les 60 secondes par exemple) finit par faire bloquer l'adresse IP de Jeedom par le cloud Omlet pendant plusieurs heures : le log **omlet2** affiche alors « Pas de réponse du cloud Omlet » avec un délai de connexion dépassé. Pendant un blocage, le plugin espace ses essais (1, 2, 5 et 15 minutes, puis 1 heure, puis 3 heures) et garde cet espacement quand Jeedom redémarre, pour laisser le blocage se lever. Les commandes et les webhooks n'appellent pas le cloud pendant ce temps. Une découverte manuelle reste possible toutes les 5 minutes. Le log **omlet2** indique chaque heure le nombre d'appels envoyés au cloud.
+-   Le minimum est de **5 minutes**. Un relevé chaque minute finit par faire bloquer l'adresse IP de Jeedom par Omlet pendant plusieurs heures.
+-   Un seul appel relève tout le compte : avec plusieurs équipements, le relevé le plus proche l'emporte.
+-   Interroger plus souvent un équipement sur piles n'apporte rien : le cloud ne connaît que ce que l'équipement lui a dit à son dernier réveil. Cela ne vide pas non plus ses piles.
+-   Pendant le sommeil nocturne réglé dans l'application Omlet, le réglage automatique espace les relevés jusqu'au réveil.
+-   Les webhooks sont considérés comme actifs si au moins un a été reçu dans les dernières 24 heures. Si un relevé découvre une ouverture ou une fermeture qu'aucun webhook n'a annoncée, le log l'indique et le relevé sans webhook reprend jusqu'au webhook suivant.
+-   Une périodicité modifiée s'applique tout de suite, à partir du dernier relevé.
 
-Juste après une action (ouvrir la porte, allumer la lumière...), le plugin relit l'équipement 1, 2 et 3 minutes après (il s'arrête dès que le résultat est visible). Une action envoyée à un équipement en veille est exécutée à son réveil : jusqu'à 10 minutes en **Notifications et contrôle**, et seulement au réveil quotidien (ou à la prochaine ouverture ou fermeture) en **Notifications uniquement**.
+**Après une action** (ouvrir la porte, allumer la lumière...), un équipement connecté est relu 1, 2 et 3 minutes après. Sur piles, il est relu juste après son prochain réveil. Les relectures s'arrêtent dès que le résultat est visible. Un équipement vu en mouvement est aussi relu 3 minutes après.
+
+**Quand le cloud Omlet ne répond plus**, le plugin espace ses essais : 5 minutes, 15 minutes, 1 heure, 3 heures, puis toutes les 6 heures. S'il demande de ralentir (erreur 429), le premier essai attend 15 minutes. Cet espacement est gardé quand Jeedom redémarre. Pendant ce temps, les commandes sont refusées et les webhooks n'appellent pas le cloud, pour ne pas prolonger le blocage. Une découverte manuelle reste possible toutes les 5 minutes.
+
+Le log **omlet2** indique chaque heure le nombre d'appels envoyés au cloud, aussi visible sur la page **Santé** avec le dernier webhook reçu et le dernier contact de chaque équipement.
+
+Alerte porte ouverte
+--------------------
+
+Le plugin prévient dans deux cas :
+
+-   la porte n'a **pas été vue fermée 30 minutes après la fermeture prévue** (heure programmée, ou heure de la dernière fermeture en mode lumière). Le plugin la relit une dernière fois avant d'alerter. Il n'y a pas d'alerte si elle a été rouverte après cette heure, ni en mode manuel ;
+-   la porte n'a donné **aucune nouvelle depuis X heures** et son dernier état connu est ouvert. X se règle dans **Sans nouvelles depuis** (12 par défaut, 0 pour désactiver). En **Notifications uniquement**, la porte reste silencieuse entre l'ouverture et la fermeture : en été, prévoyez 18 heures.
+
+L'alerte part aussi quand le cloud Omlet ne répond plus : elle veut dire « pas vue fermée », pas forcément « ouverte ». Elle apparaît dans le centre de messages de Jeedom, et est envoyée à la **Commande de notification** choisie (application Jeedom, e-mail, Telegram...). Sauvegardez puis cliquez sur **Tester** pour l'essayer. Une seule alerte est envoyée par fermeture manquée.
 
 Découverte automatique
 ----------------------
@@ -106,10 +129,13 @@ Les commandes sont créées selon ce que l'API donne pour chaque équipement.
 
 Pour tous les équipements :
 
--   **En ligne** : 1 si l'équipement a donné signe de vie au cloud Omlet récemment. Un équipement sur batterie dort entre deux contacts avec le cloud, ce n'est pas une panne : il passe hors ligne seulement après deux synchronisations complètes manquées (environ 12 h par défaut) ou s'il disparaît du compte
--   **Connecté au cloud** (masquée) : 1 pendant que l'équipement est réveillé et connecté au cloud, 0 quand il dort
+-   **En ligne** : 1 si l'équipement est connecté au cloud en ce moment. Sur piles, il dort presque tout le temps : 0 est normal
+-   **Dernier contact** : date du dernier signe de vie de l'équipement
+-   **Prochain contact** (masquée) : prochain réveil annoncé d'un équipement sur piles
+-   **Contact manqué** (masquée) : 1 si l'équipement n'a pas contacté le cloud au moment attendu (30 minutes sans connexion sur secteur, 1 heure après le réveil attendu sur piles). C'est la commande à utiliser pour détecter une panne ; le widget est grisé dans ce cas
+-   **Action en attente** (masquée) : action envoyée que l'équipement n'a pas encore exécutée (`open`, `close`, `on`, `off`...), vide sinon. Le widget affiche alors « Fermeture demandée, prochain contact vers 17:35 »
 -   **Vérification des commandes** (minutes, masquée) : intervalle entre deux réveils de l'équipement sur piles, selon son mode d'alimentation dans l'application Omlet : 10 en **Notifications et contrôle**, 1440 (une fois par jour) en **Notifications uniquement**
--   **Rafraichir** : relit l'équipement tout de suite
+-   **Rafraichir** : relit l'équipement. Un relevé de moins de 5 minutes est repris tel quel, sauf après une action
 -   **Batterie** (%) : niveau de batterie. Il n'alimente l'état de batterie de Jeedom que si l'équipement est sur batterie
 -   **Alimentation** (`Batterie` ou `Secteur`) et **Sur secteur** (binaire)
 -   **Signal wifi** (dBm), **Réseau wifi**, **Temps de fonctionnement** (secondes depuis le dernier redémarrage du boîtier) (masquées par défaut)
@@ -125,14 +151,18 @@ Porte automatique :
 -   **Ouvrir porte**, **Fermer porte**, **Arrêter porte** (arrête la porte pendant qu'elle bouge)
 -   **Ecran ligne 1** et **Ecran ligne 2** : le texte affiché sur le boîtier (masquées par défaut)
 -   Réglages (masqués par défaut) : **Mode ouverture** / **Mode fermeture** (`light` luminosité, `time` heure, `manual`), **Heure ouverture** / **Heure fermeture**, avec les commandes **Choisir mode ouverture**, **Choisir mode fermeture** (liste) et **Choisir heure ouverture**, **Choisir heure fermeture** (heure au format HH:MM dans le message, le titre n'est pas utilisé), utilisables en scénario
+-   Réglages du mode lumière (masqués par défaut) : **Luminosité ouverture** / **fermeture** (seuils) et **Délai ouverture** / **fermeture** (minutes d'attente une fois le seuil atteint), avec les commandes **Choisir** correspondantes
+
+Un réglage modifié est transmis à la porte à son prochain contact avec le cloud.
 
 Lumière du poulailler :
 
 -   **Etat lumière** (binaire), **Allumer lumière**, **Eteindre lumière**
 -   **Mode lumière** et **Choisir mode lumière** (`auto` ou `manual`)
+-   **Allumage avant fermeture** (minutes, mode `auto`) et **Durée maximum lumière** (minutes), avec les commandes **Choisir** correspondantes (masquées)
 
 
-Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**.
+Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**, **Mangeoire en défaut** et **Nourriture basse** (binaires, niveau sous 25 %). Réglages masqués : mode, seuils de luminosité et les 4 heures d'ouverture et de fermeture, avec les commandes **Choisir** correspondantes.
 
 Une action proposée par l'API mais pas encore connue du plugin est aussi créée (masquée), avec le nom donné par Omlet.
 
