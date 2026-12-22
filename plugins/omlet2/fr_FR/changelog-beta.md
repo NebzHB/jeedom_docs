@@ -9,11 +9,20 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
+- Périodicité en minutes, 5 au minimum. Vide (par défaut) : le plugin choisit selon l'alimentation et le rythme de réveil de chaque équipement. A la mise à jour, l'ancienne valeur est convertie, et 300 secondes devient « vide »
+- Alertes de la porte : message, et commande de notification au choix, si la porte n'est pas vue fermée le soir ou pas vue ouverte le matin (délai réglable, 30 minutes par défaut), ou si elle semble ouverte et ne donne plus de nouvelles depuis X heures. Fonctionne aussi quand le cloud ne répond plus
+- En ligne indique maintenant si l'équipement est connecté en ce moment (0 quand il dort). **Adaptez vos scénarios** : pour détecter une panne, utilisez la nouvelle commande Contact manqué. Nouvelles commandes Dernier contact et Prochain contact ; Connecté au cloud, en double, est supprimée
+- Action en attente : commande et affichage sur le widget, avec l'heure du prochain contact
+- Nouveaux réglages : seuils et délais du mode lumière de la porte, allumage avant fermeture et durée maximum de la lumière
+- Mangeoire : binaires Mangeoire en défaut et Nourriture basse, réglage du mode, des seuils et des 4 heures d'ouverture et de fermeture (pas testé sur un vrai équipement)
+- Suivi après une action : 1, 2 et 3 minutes après si l'équipement est connecté, juste après son prochain réveil sur piles
+- Webhooks : relecture ratée retentée à la minute suivante puis 5 minutes après, porte relue si l'annonce de fin de mouvement se perd, rafales regroupées, webhook manquant détecté
+- Cloud injoignable : essais espacés de 5 minutes à 6 heures (15 minutes à 6 heures si Omlet demande de ralentir), y compris après un redémarrage de Jeedom
+- Rafraichir reprend un relevé de moins de 5 minutes au lieu de rappeler le cloud
+- Un équipement supprimé puis recréé par la Découverte retrouve toutes ses commandes
+- Page Santé : état du cloud, prochain relevé, dernier webhook, appels de l'heure précédente et dernier contact de chaque équipement
 - Types génériques de Ouvrir porte et Fermer porte corrigés (GB_OPEN et GB_CLOSE, « Portail ou garage bouton d'ouverture / de fermeture »). Les commandes existantes sont corrigées à la mise à jour, sauf si un autre type générique a été choisi
-- Périodicité modifiée : appliquée tout de suite en tenant compte des webhooks (planning des équipements sur piles conservé). Webhooks décochés ou jeton renouvelé : retour immédiat au relevé normal, sans attendre 24 h
 - Plus de démon ni de dépendances (NodeJS) : le relevé passe par une tâche planifiée du plugin (omlet2::pull, chaque minute, qui ne contacte le cloud que lorsqu'un relevé est dû), les webhooks et les commandes sont traités directement par Jeedom. Mêmes périodicités et même protection contre le blocage de l'adresse IP. Debian 11 de nouveau accepté. A la mise à jour, l'ancien démon est arrêté et supprimé automatiquement ; équipements, commandes, clé et webhook ne changent pas
-- Suivi après une action : relecture 1, 2 et 3 minutes après (au lieu de 15, 45 et 90 secondes)
-- Page Santé : état du cloud Omlet et heure du prochain relevé
 - Première version beta du plugin Omlet2 (identifiant `omlet2`).
 - Connexion au cloud Omlet avec une clé API de la Developer Console, ou en se connectant une fois avec son compte Omlet (pays du compte en liste déroulante, le mot de passe n'est pas enregistré)
 - Découverte automatique des équipements du compte, et bouton Découverte (recrée aussi un équipement supprimé)
@@ -26,9 +35,6 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Mangeoire : premières commandes d'après l'API (pas encore testées sur un vrai équipement)
 - Commande Vérification des commandes (minutes, masquée) : mode d'alimentation de l'application Omlet (10 en Notifications et contrôle, 1440 en Notifications uniquement)
 - Alimentation (Batterie ou Secteur) et niveau de batterie, sans alerte batterie quand l'équipement est sur secteur
-- Commande En ligne pour chaque équipement : une porte sur batterie qui dort entre deux contacts avec le cloud reste en ligne, elle passe hors ligne après deux synchronisations manquées (environ 12 h). Commande Connecté au cloud (masquée) pour l'état brut
 - Masquées par défaut : Etat porte (le détail reste disponible pour les scénarios) et les actions de maintenance (calibration, réinitialisation, recherche de mise à jour...). Signal wifi n'est pas historisé. Le titre de Choisir heure ouverture / fermeture est marqué « Non utilisé »
-- Relevé du cloud toutes les 300 secondes (minimum et valeur par défaut, en dessous le cloud Omlet bloque l'adresse IP de Jeedom), avec un suivi rapproché juste après une action
-- Webhooks Omlet (optionnels) pour une mise à jour immédiate des commandes : le jeton va dans le champ Token chez Omlet (pas dans l'URL), boutons Copier utilisables aussi en HTTP, appels reçus visibles dans le log. Avec les webhooks, relevé de secours choisi par équipement : périodicité configurée sur secteur ; sur piles, 30 minutes en « Notifications et contrôle », et en « Notifications uniquement » 15 minutes après chaque ouverture et fermeture prévues, peu après le réveil quotidien et au plus tard toutes les 6 heures. Le plus proche l'emporte
-- Cloud injoignable : essais espacés jusqu'à toutes les 3 heures, y compris après un redémarrage de Jeedom
+- Webhooks Omlet (optionnels) pour une mise à jour immédiate des commandes : le jeton va dans le champ Token chez Omlet (pas dans l'URL), boutons Copier utilisables aussi en HTTP, appels reçus visibles dans le log. Avec les webhooks, relevé de secours choisi par équipement (voir la documentation)
 - Nombre d'appels au cloud sur la dernière heure dans le log
