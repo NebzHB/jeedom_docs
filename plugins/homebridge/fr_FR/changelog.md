@@ -9,13 +9,8 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
-19-12-2026
+22-12-2026
 ----------
-
-- Mise à jour paquet Homebridge en 2.0.30
-
-En Beta
--------
 
 **Sécurité :**
 
@@ -62,6 +57,11 @@ En Beta
 
 - Si le paquet Homebridge a déjà été mis à jour à la main dans une version plus récente, l'installation des dépendances le garde au lieu d'échouer.
 - Jeedom en container Docker sans systemd (NAS notamment) : les dépendances s'installent de nouveau et le démon démarre, s'arrête et affiche son état correctement.
+
+19-12-2026
+----------
+
+- Mise à jour paquet Homebridge en 2.0.30
 
 04-12-2026
 ----------

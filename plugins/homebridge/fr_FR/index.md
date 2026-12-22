@@ -71,6 +71,8 @@ Les dépendances sont installées automatiquement par Jeedom dans les 5 min. Ell
 
 Une fois les dépendances installées, le démon se lance (dans les 5 min). Si le statut n'est pas sur "OK", il faut cliquer sur "(Re)Démarrer".
 
+>**Jeedom en container Docker** : le container doit être en réseau *host*, sinon l'application Maison ne trouve pas le pont. Si le container ne fait pas tourner systemd, le plugin lance et surveille Homebridge lui-même (ainsi que D-Bus et avahi) : il n'y a rien à configurer.
+
 ![demon-homebridge](../images/demon-homebridge.png)
 
 Mise à jour manuelle des dépendances
@@ -97,7 +99,13 @@ Ces fichiers peuvent être nécessaires en cas de dysfonctionnement du plugin.
 
 * Homebridge_start : Contient le log de création des équipements dans homekit, il peut vous indiquer la raison pour laquelle un équipement n'apparait pas ou pas bien dans homekit
 
-* DebugInfo : Il ne s'agit pas vraiment d'un Log mais plutôt d'informations de debuggage qui peuvent aider à diagnostiquer votre problème.  Pour avoir ces informations, il faut passer les logs du démon en "Debug" ou en "Info" puis actualiser la fenêtre (F5). A côté de "Configuration" dans le plugin Homebridge, vous avez l'icône DebugInfo qui est apparue. Il vous suffit de cliquer dessus et attendre que le relevé des informations s'effectue. Vous pouvez ensuite copier tout ou bien la catégorie qui vous est demandée.
+* DebugInfo : Il ne s'agit pas vraiment d'un Log mais plutôt d'informations de debuggage qui peuvent aider à diagnostiquer votre problème.  Pour avoir ces informations, il faut passer les logs du démon en "Debug" ou en "Info" puis actualiser la fenêtre (F5). A côté de "Configuration" dans le plugin Homebridge, vous avez l'icône DebugInfo qui est apparue. Il vous suffit de cliquer dessus.
+  * En haut, un résumé reprend l'état du bandeau de la page de configuration (problèmes, versions, nombre d'accessoires).
+  * Chaque catégorie se déplie d'un clic et a son propre bouton de copie ; les plus lentes (Avahi, cache Homebridge…) se remplissent quelques secondes après l'ouverture.
+  * Le champ *Filtrer les équipements* (nom ou id) ne garde que l'équipement concerné, ses commandes, sa pièce et son accessoire dans le cache Homebridge.
+  * Le *Cache Homebridge* est résumé (une ligne par accessoire) ; filtrez pour voir un accessoire en entier, ou *Télécharger* pour le fichier complet.
+  * *Copier pour le forum* prépare un message à coller tel quel sur le forum, une catégorie par bloc dépliable ; avec un filtre, seules les données de l'équipement filtré sont copiées.
+  * Les mots de passe, jetons, clés et le PIN sont masqués, et les codes d'appairage (dernière section) ne sont jamais copiés pour le forum.
 
 ![ExempleDebugInfo](../images/debugInfo.png)
 
@@ -111,61 +119,140 @@ Pour créer le pont Homebridge, il faut aller dans la rubrique "Gestion", et cli
 
 ![gestion](../images/gestion.png)
 
+La page de configuration est organisée en sections : le bandeau d'état en haut, puis **Appairage**, **Options**, **Outils** et **Dépannage** (repliée, cliquez sur son titre pour l'ouvrir).
+
+![page-configuration](../images/hb2-page-configuration.png)
+
+### Bandeau d'état
+
+En haut de la page, le bandeau indique si Homebridge peut fonctionner. Sa couleur suit le problème le plus grave :
+
+* vert, *Tout est en ordre* ;
+* orange, *À vérifier* ;
+* rouge, *Problème* (ou *Problèmes* s'il y en a plusieurs).
+
+Tous les problèmes trouvés sont listés en dessous, du plus grave au moins grave, avec une icône rouge ou orange. Quand c'est possible, un bouton permet de corriger directement (*Redémarrer le démon*, *Relancer avahi*). Si le démon est arrêté, démarrez-le avec le bouton du cadre **Démon** de Jeedom, juste au-dessus. Le bandeau vérifie notamment :
+
+* l'adresse interne de Jeedom (invalide ou en https) et que Jeedom répond à Homebridge (IP blanches) ;
+* que le démon tourne, qu'il ne redémarre pas en boucle et que Homebridge ne plante pas ;
+* que homebridge-jeedom répond, et en combien de temps ;
+* le **nombre d'accessoires** du pont : HomeKit en accepte 149 au maximum, au-delà le pont est refusé ;
+* les **modifications pas encore prises en compte** (options, plateformes, équipements, types génériques, pièces, équipements envoyés ou non à Homebridge…) : redémarrez le démon pour les appliquer ;
+* qu'avahi et D-Bus tournent : sans eux, le pont n'est pas annoncé sur le réseau et l'application Maison ne le trouve pas ;
+* les erreurs de la dernière heure dans les logs homebridge et homebridge_daemon, et l'échec éventuel de la dernière installation des dépendances (log homebridge_dep) ;
+* que Config-UI-X répond ;
+* les nouvelles dépendances disponibles, GMP, la mémoire ;
+* pour information : le debug intégré de Homebridge, le terminal de Config-UI-X ou le log du plugin en debug laissés actifs.
+
+Sous les messages, des pastilles résument l'état (survolez-les pour le détail) :
+
+* l'adresse par laquelle Homebridge joint Jeedom (127.0.0.1, sur la même machine), le temps de réponse de homebridge-jeedom et le nombre d'accessoires du pont avec une jauge (verte, orange à l'approche de 149, rouge au-delà) ;
+* les versions de Homebridge, Config-UI-X, Node.js (celui intégré à Homebridge) et homebridge-jeedom, cette dernière en orange quand une nouvelle version est disponible.
+
+Les simples informations (log en debug, terminal Config-UI-X actif…) apparaissent en pastilles bleues à droite du titre.
+
+Le bandeau et l'état d'appairage se mettent à jour tout seuls toutes les 5 secondes (les contrôles les plus lourds, toutes les minutes) : après une correction ou un appairage depuis l'iPhone, inutile de rafraîchir la page.
+
+Ces contrôles sont aussi repris dans la page **Santé** de Jeedom (lignes *Accès interne de Jeedom*, *Accessoires sur le pont HomeKit* et *Contrôle Homebridge*, sans les simples informations) et dans les informations de debug (page d'infos du plugin et message préparé par le bouton *Communauté*).
+
+### Appairage
+
 Pour créer le pont, il suffit de lui donner un nom et un code "PIN".
 
-![image](https://user-images.githubusercontent.com/28622481/181233386-861da5db-d0e8-47d3-b7e7-c341fe309e3b.png)
+![homekit-non-appaire](../images/hb2-homekit-non-appaire.png)
 
-* *Nom Homebridge* : Permet de nommer le pont Homebridge. 
+* *Nom Homebridge* : Permet de nommer le pont Homebridge. Il doit être unique sur le réseau.
 
 
->Le changement de nom Homebridge obligera à reconfigurer les applications HomeKit.
+>Le changement de nom Homebridge peut obliger à retirer puis rajouter le pont dans l'application Maison (pièces, scènes et automatisations à refaire) : si le pont est déjà appairé, une confirmation le rappelle quand vous modifiez le nom.
 
-* *PIN Homebridge* : Permet de personnaliser le code PIN Homebridge.
+* Le bloc **HomeKit** affiche le *PIN Homebridge* et le *QR code* du pont : l'un ou l'autre se scanne avec l'iPhone depuis l'application Maison (+ > Ajouter un accessoire).
+
+* *PIN Homebridge* : Permet de personnaliser le code PIN Homebridge (format XXX-XX-XXX). Il n'est pas nécessaire de le modifier, cela n'ajoute aucune sécurité.
+
+* À côté du titre HomeKit, une étiquette indique si le pont est déjà ajouté dans l'application Maison : verte *Appairé* ou grise *Pas encore appairé*. Une fois appairé, un rappel s'affiche sous le PIN et le QR code : les caméras, plateformes et accessoires supplémentaires s'ajoutent avec le PIN, pas avec le QR code.
+
+![homekit-appaire](../images/hb2-homekit-appaire.png)
 
 
 >Les PIN suivants ne sont pas acceptés par Apple : 000-00-000, 111-11-111 -> 999-99-999, 123-45-678, 876-54-321. Son changement obligera la reconfiguration des applications HomeKit.
 
-* *Réparer* :  Permet une réparation de Homebridge en modifiant les identifiants. 
+### Options
 
+* *Interface(s) Homebridge* : Affiché si Jeedom a plusieurs interfaces réseau (ou si une interface a déjà été cochée), une par ligne avec son adresse IP : interface(s) sur lesquelles Homebridge écoute. Si vous n'en sélectionnez pas, Homebridge décide pour vous. Si vous en sélectionnez plusieurs, attention aux boucles. Une interface cochée qui n'existe plus est affichée en rouge (*absente*) pour pouvoir la décocher.
 
->Il faut retirer le bridge de l'application "Maison".
-
-* *Réparer & réinstaller* : Supprime et réinstalle complètement Homebridge et modifie les identifiants et supprime le cache
-
->A n'effectuer que sur conseil d'un membre du forum et il faut retirer le pont de l'application "Maison".
-
-* *Réinstaller* : Supprime et réinstalle complètement Homebridge SANS modifier les identifiants et SANS supprimer le cache.
-
->A n'effectuer que sur conseil d'un membre du forum
-
-* *Gérer les plugins pour Homebridge* : Permet de gérer les modules npm homebridge-xxx installés sur le système.
-
-* *Importer Cameras du plugin Hikvision (BETA)* : Permet d'importer automatiquement les caméras du plugin Hikvision dans les plateformes supplémentaires (En test, à vérifier).
-
-* *Importer Cameras de Synology Surveillance Station (BETA)* : Permet d'importer automatiquement les caméras du plugin Synology Surveillance Station dans les plateformes supplémentaires (En test, à vérifier).
-
-* *Importer Cameras du plugin Camera (BETA)* : Permet d'importer automatiquement les caméras du plugin Camera dans les plateformes supplémentaires (En test, à vérifier).
-
->L'importation risque de vous faire un doublon si vous avez déjà inclu votre caméra précédemment, une fois importée, une caméra ne sera plus modifiée par cet import. (grace au "serialNumber"). Pour le plugin Camera, la caméra doit avoir le champ "URL de flux" rempli.
-
-* *Plateforme Homebridge supplémentaire* : Permet de rajouter manuellement un plugin Homebridge de type plateforme (homebridge-camera-ffmpeg ou homebridge-nest par exemple).
-
-* *Accessoire Homebridge supplémentaire* : Permet de rajouter manuellement un plugin Homebridge de type accessoire (homebridge-freemote par exemple).
-
-* *Lancer l'interface de configuration Config-UI-X (Local seulement)* : Permet de lancer l'interface de homebridge-config-ui-x qui est maintenant pré-installée et configurée. Les modifications effectuées dans cette interface sont maintenant prises en compte. Excepté : celles sur homebridge-jeedom, sur le bridge, sur homebridge-config-ui-x et la mise à jour de Homebridge qui est plus que déconseillée (en fait elle installe un second homebridge sur votre système !!!) (Si vous l'avez fait, relancez les dépendances, elles remettront tout en ordre). Si vous ne voyez pas l'interface, tentez avec http://votreIP:33221/
-
-* *Authentification Config-UI-X* : Active l'authentification dans Config-UI-X, si vous vous êtes déjà loggué dans cette interface avant, votre cookie reste valide tant que vous ne vous êtes pas déconnecté. Sinon par défaut, c'est : Utilisateur : admin et mot de passe : admin. Pour modifier, dans Config-UI-X, le menu trois points en haut à droite > Comptes Utilisateurs
-
->Réservé à un public averti. Il n'y aura aucun support pour ces configurations de plugins supplémentaires et imports.
-
-* *Activer le debug intégré de homebridge (très verbeux) et de ses plugins* : Permet d'activer le mode de debug complet de Homebridge et des autres plugins, rarement nécessaire donc il est maintenant séparé pour augmenter la lisibilité du log, même en débug. (Il s'agit du mode DEBUG=* de Homebridge, un redémarrage du démon est nécessaire)
-
-* *Envoyer les nouveaux équipements Jeedom dans Homebridge par défaut* : Nouveau comportement, en décochant cette case, tout nouvel équipement ajouté à Jeedom ne sera pas ajouté à Homebridge au prochain redémarrage du démon. Il faudra cocher manuellement la case devant le nom de l'équipement (voir chapitre suivant). Coché par défaut pour coller au précédent comportement.
+* *Envoyer les nouveaux équipements Jeedom dans Homebridge par défaut* : en décochant cette case, tout nouvel équipement ajouté à Jeedom ne sera pas ajouté à Homebridge au prochain redémarrage du démon. Il faudra cocher manuellement la case devant le nom de l'équipement (voir chapitre suivant). Coché par défaut pour coller au précédent comportement.
 
 * *Activer les graphiques dans Eve (Alpha)* : Permet de relever les données pour être utilisées dans Eve en tant que graphiques. (Aucun Support) Fonctionne seulement pour Température, Humidité, Pression, Porte/Fenêtre, Présence.  Les graphiques ont été développés par ingénierie inversée des composants Elgato Eve et il peut y avoir des incohérences. Les données des graphiques sont les données collectées lorsque le démon Homebridge est démarré, il peut donc manquer certaines informations. Les graphiques sont uniquement à titre informatif.
 
+* *Activer le debug intégré de Homebridge et de ses plugins* : très verbeux, à n'activer que pour un diagnostic. Active le mode de debug complet de Homebridge et des autres plugins (mode DEBUG=* de Homebridge, un redémarrage du démon est nécessaire). Il est séparé du niveau de log du plugin pour garder le log lisible, même en debug.
 
-Une fois les cases *nom Homebridge et PIN Homebridge* correctement renseignées, la configuration se finalise en cliquant sur **Sauvegarder**. Le démon redémarre.
+* *Activer Terminal dans Config-UI-X* : Donne accès à un terminal (shell) depuis l'interface Config-UI-X. Risque de sécurité : à ne cocher qu'en cas de besoin.
+
+### Outils
+
+* *Ouvrir Config-UI-X* : lance l'interface homebridge-config-ui-x (pré-installée et configurée) dans un nouvel onglet, après un message qui rappelle ce qui est repris ou non. Les modifications faites dans cette interface sont reprises au prochain redémarrage de Homebridge, sauf :
+  * le pont Homebridge (nom, PIN…) : à modifier dans la page de configuration du plugin ;
+  * le plugin homebridge-jeedom, géré par le plugin Jeedom ;
+  * le plugin Config-UI-X lui-même ;
+  * la mise à jour de Homebridge, plus que déconseillée (elle installe un second Homebridge sur votre système) : relancez plutôt les dépendances du plugin, elles remettront tout en ordre si vous l'avez fait ;
+  * si vous utilisez le plugin hkControl, les ponts des équipements exposés via Homebridge (plateforme HkControl) : ils sont recréés à chaque redémarrage, modifiez-les dans hkControl (*Exposer via Homebridge*).
+
+  Config-UI-X n'est accessible que depuis votre réseau local (port 33221). Si vous ne voyez pas l'interface, tentez avec http://votreIP:33221/
+
+> **IMPORTANT** : l'interface Config-UI-X demande toujours de se connecter (l'option pour désactiver l'authentification a été retirée : cette interface est accessible depuis tout votre réseau et permet de modifier Homebridge). Si vous ne vous êtes jamais connecté, c'est par défaut : Utilisateur : admin et mot de passe : admin. **Changez ce mot de passe** dans Config-UI-X, le menu trois points en haut à droite > Comptes Utilisateurs. Si vous vous êtes déjà connecté avant, votre cookie reste valide tant que vous ne vous êtes pas déconnecté.
+
+* *Plugins pour Homebridge* : Permet d'installer et gérer d'autres plugins Homebridge (modules npm homebridge-xxx). Lisez la documentation de chaque plugin avant de l'ajouter. La fenêtre affiche les versions de Node.js et de Homebridge utilisées, puis :
+  * *Installer un plugin* : tapez son nom (`xxx`, `homebridge-xxx` ou `@auteur/homebridge-xxx`) puis *Rechercher*. Une fiche indique sa dernière version, sa description, des liens vers sa page npm et son GitHub, et s'il annonce être compatible avec votre Node.js et votre Homebridge. Cliquez ensuite sur *Installer* ;
+  * *Plugins installés* : une carte par plugin, avec sa version, ses liens npm / GitHub, sa description et le bouton *Désinstaller*. Les mises à jour sont vérifiées automatiquement à l'ouverture (« vérification… » à côté de la version, npm est lent) : le liseré de la carte passe au vert si le plugin est à jour, à l'orange si une nouvelle version existe, et le bouton *Mettre à jour* n'apparaît que dans ce cas. *Vérifier les mises à jour* relance la vérification ;
+  * *Configurer* (sur les plugins qui proposent un formulaire, la plupart) : ouvre la page Plugins de Config-UI-X, où le plugin se configure avec un formulaire, plus simple que de coller du JSON (réseau local seulement). Après l'installation d'un tel plugin, la fenêtre propose directement d'ouvrir Config-UI-X ; une fois le plugin configuré, redémarrez le démon. Coller sa configuration dans *Plateformes et accessoires* reste possible ;
+  * pendant une installation, une mise à jour ou une désinstallation, un encadré « Installation de … » l'indique : ne fermez pas la fenêtre, cela peut prendre plusieurs minutes ;
+  * à la désinstallation, si une plateforme ou un accessoire supplémentaire utilise ce plugin, la confirmation le signale et propose de supprimer aussi sa configuration (sans son plugin, Homebridge l'ignore ou refuse de démarrer) ;
+  * en bas, en petit : les plugins gérés par le plugin Jeedom (homebridge-jeedom, Config-UI-X…), mis à jour avec les dépendances.
+
+  Après une installation ou une désinstallation, la fenêtre propose de redémarrer le démon.
+
+* *Plateformes et accessoires* : ouvre une fenêtre à deux onglets, *Plateformes* et *Accessoires*. Chaque configuration (fournie par la documentation de son plugin : homebridge-camera-ffmpeg ou homebridge-nest pour une plateforme, homebridge-freemote pour un accessoire par exemple) est dans son propre bloc :
+  * le titre du bloc reprend son nom, avec le plugin qui la gère quand il est reconnu (« probable » s'il est seulement deviné d'après le nom) ;
+  * chaque bloc est vérifié pendant la saisie : JSON invalide, tableau `"platforms"` collé en entier au lieu de l'objet qu'il contient, plateforme collée dans l'onglet Accessoires (ou l'inverse)… ;
+  * *Mettre en forme* réindente le JSON, la flèche replie ou déplie le bloc, la corbeille le supprime ;
+  * *Ajouter une plateforme* (ou *un accessoire*) crée un nouveau bloc vide ;
+  * si le plugin propose un formulaire, le bouton *Configurer dans Config-UI-X* du bloc l'ouvre : c'est souvent plus simple. Ce qui est enregistré dans Config-UI-X est repris ici au redémarrage du démon.
+
+  *Sauvegarder* enregistre les deux onglets (impossible tant qu'un bloc est en erreur), puis propose de redémarrer le démon.
+
+>Ces deux outils sont des fonctions avancées, sans support : une confirmation est demandée avant de les ouvrir.
+
+* *Importer des caméras* (affiché seulement si l'un de ces plugins est installé) : importe automatiquement les caméras dans les plateformes supplémentaires (BETA, à vérifier) :
+  * *Du plugin Camera* : la caméra doit avoir le champ "URL de flux" rempli ;
+  * *Du plugin Hikvision* ;
+  * *De Synology Surveillance Station*.
+
+>L'importation risque de vous faire un doublon si vous avez déjà inclu votre caméra précédemment, une fois importée, une caméra ne sera plus modifiée par cet import. (grace au "serialNumber").
+
+>Réservé à un public averti. Il n'y aura aucun support pour ces configurations de plugins supplémentaires et imports.
+
+### Dépannage
+
+Les boutons de réparation ne sont pas visibles d'emblée : la section est repliée en bas de la page, **cliquez sur *Dépannage* pour la déplier** et faire apparaître les boutons (voir le bas de la capture de la page de configuration, au début de ce chapitre).
+
+* *Réparer* : Recrée le pont HomeKit : nouvel identifiant, nouveau nom (« Jeedom Repaired xx »), cache des accessoires effacé. Le PIN ne change pas. Une confirmation explique ce qui va se passer.
+
+
+>Retirez d'abord le pont de l'application Maison (Réglages de la maison > Ponts). Après la réparation, ajoutez-le à nouveau (QR code ou PIN) et replacez vos accessoires dans leurs pièces : les scènes et automatisations HomeKit qui les utilisaient sont à refaire.
+
+>**Gardez le nouveau nom du pont** donné par la réparation, ne remettez pas l'ancien nom dans *Nom Homebridge*. Sur le réseau, le pont s'annonce par son nom (Bonjour/mDNS) et l'iPhone garde un moment cette annonce en mémoire. Si le nouveau pont reprend l'ancien nom, l'application Maison peut le confondre avec l'ancien : l'ajout échoue ou le pont reste introuvable. Un nom nouveau oblige tous les appareils à prendre la nouvelle annonce. Vous pouvez ensuite renommer le pont dans l'application Maison sans risque : ça ne change rien sur le réseau.
+
+* *Réparer & réinstaller* : Répare comme *Réparer* (nouvel identifiant, nouveau nom à garder, cache supprimé), puis réinstalle complètement Homebridge et ses dépendances.
+
+>A n'effectuer que sur conseil d'un membre du forum et il faut retirer le pont de l'application "Maison".
+
+* *Réinstaller* : Réinstalle complètement Homebridge SANS toucher au pont (identifiants et cache conservés).
+
+>A n'effectuer que sur conseil d'un membre du forum
+
+
+Une fois les champs *Nom Homebridge* et *PIN Homebridge* correctement renseignés, la configuration se finalise en cliquant sur **Sauvegarder**. Le démon redémarre.
 
 
 >Un QR code est généré automatiquement. Cela améliore l'intégration du pont jeedom dans Homekit. Voir la partie "Ajout de Jeedom dans HomeKit".
@@ -173,22 +260,25 @@ Une fois les cases *nom Homebridge et PIN Homebridge* correctement renseignées,
 Ajout des accessoires et scénarios dans Homebridge
 ------------------------------------
 
-Les équipements seront à ajouter manuellement. 
+Les équipements seront à ajouter manuellement : cliquez sur une pièce dans la page du plugin.
 
-![config-piece](../images/config-piece.png)
+Une pastille sur l'icône d'une pièce signale des équipements à vérifier d'après le dernier démarrage du démon : **rouge** s'il y a une erreur, **orange** s'il n'y a que des avertissements. Le survol de la pièce indique combien d'équipements sont concernés, et le détail est dans la pièce. Pendant un démarrage du démon, la mention « Démarrage du démon en cours… » s'affiche à côté du titre et les pastilles apparaissent à la fin.
 
-Assurez-vous que la pièce soit bien activée. (Cocher la case activer la pièce case en haut)
+En haut de la fenêtre, l'interrupteur **Pièce envoyée à Homebridge** doit être activé. À côté, un résumé indique le nombre d'équipements, ceux envoyés à Homebridge, ceux avec des avertissements et ceux sans type générique. Le champ de recherche (nom d'équipement, pseudo ou nom de commande) et le filtre (*Tous*, *Envoyés*, *Non envoyés*, *Avec avertissements*, *Sans type générique*) aident à s'y retrouver dans une grande pièce.
 
-![choix-acc](../images/choix-acc.png)
+Chaque équipement a sa carte. Pliée, elle montre l'essentiel :
 
-![scenario](../images/scenario.png)
+* l'interrupteur **Envoyer à Homebridge** ;
+* les familles des types génériques choisis (Lumière, Volet, Prise…) et le nombre de commandes qui ont un type générique ;
+* les avertissements de Homebridge au dernier démarrage du démon, par exemple « Pas de type générique "Info/Lumière Etat" » : la carte passe alors en orange (en rouge s'il y a une erreur). Le survol de la pastille d'avertissements indique la date de ce démarrage. Si vous avez modifié l'équipement depuis, redémarrez le démon pour vérifier que l'avertissement a disparu.
 
-Afin d'ajouter un équipement ou un scénario à Homebridge, il suffit de cocher la case "Envoyer à Homebridge" se trouvant en face de l'équipement. Ensuite, Pour sauvegarder, il suffit de cliquer sur la petite disquette verte ou le bouton Sauvegarder.
-Les scénarios seront créés sous forme d'interrupteurs. En l'activant, vous lancerez le scénario. En le désactivant, vous le stopperez (s'il tournait toujours). L'interrupteur reste activé tant que le scénario tourne.
+Le liseré de la carte est vert si l'équipement est envoyé, orange s'il a des avertissements, rouge s'il a une erreur, gris s'il n'a aucun type générique, et bleu s'il est géré par hkControl ou provient de reverseHomebridge. Tant qu'une carte a des modifications non sauvegardées, tout son cadre est orange. Les familles, le nombre de commandes typées et la mention *Non envoyé* suivent vos choix sans attendre la sauvegarde.
 
-Il est possible de modifier le nom de l'équipement dans Homekit. Si celui-ci est déja installé sous l'ancien nom, il sera supprimé. Un nouvelle accessoire sera alors crée. Il apparaîtra dans la pièce où se situe le pont.
+Le menu **⋮** de la carte permet de **renommer l'équipement dans Maison** (pseudo : le nom devient modifiable directement dans l'en-tête de la carte, Entrée pour valider, Échap pour annuler ; on peut aussi cliquer sur le pseudo affiché à côté du nom), d'ouvrir l'équipement dans Jeedom ou de copier ses informations de debug. Si l'équipement est déjà dans Maison sous l'ancien nom, il y est supprimé et recréé : il apparaîtra dans la pièce où se trouve le pont. C'est pareil si l'équipement est renommé dans Jeedom alors qu'il n'a pas de pseudo. Dans ce cas, le bandeau en haut de la configuration du plugin le signale avant le redémarrage du démon (il suffit de mettre l'ancien nom en pseudo pour garder l'accessoire tel quel), et le log de création l'indique au démarrage.
 
-![newid](../images/newid.png)
+Les scénarios sont en bas de la fenêtre, chacun avec son interrupteur. Ils deviennent des interrupteurs dans Maison : en l'activant, vous lancez le scénario ; en le désactivant, vous l'arrêtez (s'il tournait toujours). L'interrupteur reste activé tant que le scénario tourne. Chaque scénario compte pour un accessoire (149 au maximum par pont).
+
+Le bouton **Sauvegarder** est toujours visible en bas de la fenêtre, avec le nombre de modifications en attente. Si vous fermez la fenêtre avec des modifications non sauvegardées, une confirmation vous le rappelle. Après une sauvegarde, le bouton **Redémarrer le démon** applique vos modifications : la fenêtre se recharge toute seule une fois Homebridge démarré, avec les avertissements de ce nouveau démarrage.
 
 >Si des modifications ont été faites, comme le changement du type générique, la modification d'un paramètre, l'ajout d'un accessoire, il faut impérativement redémarrer le Démon pour la prise en compte dans Homebridge.
 
@@ -198,9 +288,15 @@ Configuration des types génériques
 Généralités
 ----------
 
-En cliquant sur l'équipement, les types génériques utilisés pour la communication entre votre Jeedom et Homebridge apparaissent.
+En cliquant sur la carte d'un équipement, ses commandes apparaissent avec leur valeur actuelle et leur type générique, utilisé pour la communication entre votre Jeedom et Homebridge. Pour une commande action liée à un état (champ *Valeur* de l'action dans Jeedom), la colonne de la valeur affiche le nom de cet état, précédé d'une petite chaîne.
 
-![typegen-1](../images/typegen-1.png)
+Le menu des types génériques propose en **Suggérés** ceux qui correspondent à la commande (info ou action, binaire, numérique…) dans les familles déjà choisies sur l'équipement, avec leur famille en étiquette. Viennent ensuite tous les types classés par famille, celles de l'équipement en premier ; dans chaque famille, ceux qui correspondent à la commande sont en tête et les autres sont grisés (mais restent choisissables). Tapez quelques lettres pour chercher un type. Les types propres à Homebridge portent l'étiquette *Homebridge*.
+
+Si une commande action est liée à son état (champ *Valeur* de l'action dans Jeedom) et que leurs types génériques ne sont pas de la même famille (une action *Interrupteur* sur un état *Prise*, par exemple), un conseil s'affiche sous le tableau. Seule chaque action est comparée à son propre état : un relais multiple avec une lumière et une prise reste cohérent.
+
+Si un équipement a plusieurs *Interrupteur Etat*, chaque action *Interrupteur Bouton On/Off* doit avoir son état dans son champ *Valeur* : c'est ainsi que Homebridge sait quel interrupteur elle commande (l'ordre des commandes ne compte pas). Une action sans état lié affiche « Aucun état lié » en orange et un conseil le rappelle sous le tableau.
+
+Certains types génériques ont des réglages en plus (modes d'alarme ou de thermostat, états d'un portail ou d'un garage, seuils de qualité d'air, boutons d'un interrupteur programmable, éclairage adaptatif) : ils apparaissent sous le tableau dès que le type concerné est choisi.
 
 La majorité des types génériques est déjà renseignée. Dans certains cas, une configuration manuelle sera nécessaire (pour le plugin Virtuel ou si le développeur du plugin ne les a pas renseignés).
 
@@ -448,7 +544,7 @@ Generic/Environnement/Météo
 |---------------|:----------------:|----------------|
 |Info/Présence Occupation|`NON`|0 = Personne<br/>1 = Quelqu'un|
 |Info/Qualité d'air (Indice AQI)|`NON`|indice AQI|
-|Info/Qualité d'air (Indice Personnalisable)|`NON`|ppb ou µg/m3|
+|Info/Qualité d'air (Indice Personnalisable)|`NON`|ppb ou µg/m3<br/>Les seuils (Excellent, Bon, Moyen, Inférieur, Faible) se règlent sous les commandes de l'équipement. La commande peut être numérique ou du texte qui contient un nombre (comme le crée parfois MQTTDiscovery)|
 |Info/Qualité d'air (PM2.5)|`NON`|µg/m3 (0 → 1000)<br/>Avec Info/Qualité d'air (Indice AQI) sur l'équipement : affiché avec l'indice<br/>Sans indice : la qualité d'air est calculée à partir du PM2.5 selon l'indice européen (EAQI), seuils fixes 5, 15, 50 et 90 µg/m3 (d'Excellente à Mauvaise)|
 |Info/CO Alarme|`NON`|0 = CO normal<br/>1 = CO anormal<br/>(les commandes binaires qui avaient le type CO sont passées en CO Alarme à la mise à jour du plugin)|
 |Info/CO (ppm)|`NON`|Niveau de CO en ppm (0 → 100 dans HomeKit)<br/>Sans Info/CO Alarme sur l'équipement : alarme à partir de 50 ppm|
@@ -461,7 +557,7 @@ Generic/Environnement/Météo
 |Info/Météo Pluie|`NON`|0 = Pas de Pluie<br/>1 = Pluie<br/>(Eve Seulement)|
 |Info/Météo Neige|`NON`|0 = Pas de Neige<br/>1 = Neige<br/>(Eve Seulement)|
 |Info/Météo Visibilité|`NON`|Générique (Eve Seulement)|
-|Info/Puissance Electrique|`NON`|Watts (Eve Seulement)<br/><br/>*à ajouter à un équipement existant*<br/>*Pas seule commande d'un équipement*| 
+|Info/Puissance Electrique|`NON`|Watts (Eve Seulement), valeur négative acceptée (injection solaire)<br/><br/>*à ajouter à un équipement existant*<br/>*Pas seule commande d'un équipement*| 
 |Info/Consommation Electrique|`NON`|KWh (Eve Seulement)<br/><br/>*à ajouter à un équipement existant*<br/>*Pas seule commande d'un équipement*| 
 |Info/Température|`NON`|-270 → 100 °C (limites HomeKit)| 
 |Info/Batterie|`NON`|%| 
@@ -596,19 +692,21 @@ Première Méthode (Via la config du plugin)
 Pour ajouter un *plugin pour homebridge*, il faut d'abord trouver le plugin qui vous convient... pour ce faire il faut faire une recherche dans cette liste : [http://www.homebridge.io](http://www.homebridge.io){:target="_blank" rel="noopener"} puis dans "Find a plugin" ( il y en a des centaines !!). Vous en trouverez peut être plusieurs, comparez les et regardez ceux qui ont été mis à jour récemment, ceux qui sont toujours actifs, ceux qui ont les fonctionnalités que vous désirez. 
 ![findAPlugin.png](../images/findAPlugin.png)
 
-Une fois que vous avez trouvé celui qui vous convient, il faut aller dans la configuration du *plugin homebridge* et cliquer sur le bouton "Gérer les *plugins pour Homebridge*". ![manageHomebridgePlugins](../images/manageHomebridgePlugins.png) 
+Une fois que vous avez trouvé celui qui vous convient, il faut aller dans la configuration du *plugin homebridge* et cliquer sur le bouton "*Plugins pour Homebridge*". ![bouton-plugins](../images/hb2-bouton-plugins.png) 
 
-Le début est déjà noté (puisque tous les *plugins pour homebridge* commencent par le mot homebridge-), ajoutez donc le reste du nom du plugin derrière le homebridge- deja existant et cliquer sur "Installer".
+Tapez le nom du plugin (avec ou sans le début homebridge-, ou @auteur/homebridge-xxx pour un plugin publié sous le nom de son auteur), cliquez sur "Rechercher", vérifiez sur la fiche qu'il annonce être compatible avec votre installation, puis cliquez sur "Installer".
 
-![installPlugin](../images/installPlugin.png)
+![fenetre-plugins](../images/hb2-fenetre-plugins.png)
 
 Première étape effectuée ;-) sur la page github du *plugin pour homebridge* que vous avez trouvé, il indique probablement une commande de type npm install ... **ne la faite pas !**, cette première étape l'a faite pour vous :-) (certains indiquent aussi comment installer homebridge, vous vous doutez que c'est déjà fait aussi...)
 
 ![noNPM](../images/noNPM.png)
 
-Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, il faut la recopier dans les **Plateformes supplémentaires** ou **Accessoires supplémentaires** que vous trouverez dans la configuration du plugin homebridge.
+Seconde étape on va devoir donner la configuration du *plugin pour homebridge*... sur leur github, la plupart des plugins indiquent une structure json de configuration, si le plugin propose un formulaire dans Config-UI-X (bouton *Configurer* dans *Plugins pour Homebridge*), c'est le plus simple, à faire depuis votre réseau local. Sinon, il faut la recopier dans un nouveau bloc de l'onglet **Plateformes** ou **Accessoires** (bouton *Plateformes et accessoires* de la configuration du plugin homebridge, puis *Ajouter une plateforme* ou *Ajouter un accessoire*).
 
-![platformAccessories](../images/platformsAccessories.png)
+![bouton-plateformes](../images/hb2-bouton-plateformes.png)
+
+![fenetre-plateformes](../images/hb2-fenetre-plateformes.png)
 
 Il est possible que le *plugin pour homebridge* ne soit pas une plateforme mais un accessoire
 
@@ -620,13 +718,11 @@ Dans ce cas là, il faut l'ajouter dans les **Accessoires supplémentaires**
 
 ![onlyPlatform](../images/onlyPlatform.png)![onlyAccessory](../images/onlyAccessory.png)
 
->Attention, si vous avez déjà d'autres plateformes (ou accessoires), il faut les séparer par le caractère \| (qui s'appelle pipe).
+>Chaque plateforme (ou accessoire) a son propre bloc : pour en ajouter une autre, cliquez sur *Ajouter une plateforme*, il n'y a plus de séparateur à mettre.
 
-![pipe](../images/pipe.png)
+>Attention, le format json est assez difficile à écrire, recopiez bien les " et les , à la fin des lignes etc !!! Chaque bloc est vérifié pendant la saisie et indique l'erreur.
 
->Attention, le format json est assez difficile à écrire, recopiez bien les " et les , à la fin des lignes etc !!! Un validateur vous aidera.
-
-![notValid](../images/notValid.png)
+![bloc-erreur](../images/hb2-bloc-erreur.png)
 
 Une fois copié, il faut l'adapter à votre système... modifier des logins/pass ou des clés ou des ip's etc... (je ne peux pas vous aider pour cette partie... chaque *plugin pour homebridge* a sa propre spécificité... il faut bien lire la marche à suivre sur le github du plugin en question...). 
 
@@ -645,7 +741,7 @@ Seconde Méthode (Via l'interface Config-UI-X)
 
 Depuis peu, l'interface **Config-UI-X** a été ajoutée au *plugin homebridge*, celle-ci est accessible via le bouton suivant :
 
-![configuixButton](../images/configuixButton.png)
+![bouton-configuix](../images/hb2-bouton-configuix.png)
 
 Le plugin peut aussi s'installer via l'onglet "Plugins" de cette interface, vous recherchez dans la barre supérieure :
 
@@ -704,11 +800,11 @@ FAQ
 
 >Pour inclure votre Jeedom dans HomeKit, via une application compatible (par exemple Maison ou Eve), vérifiez que votre appareil iOS est connecté au même réseau que votre Jeedom. (Il ne peut y avoir **aucun routage** entre jeedom et votre appareil iOS)
 
-![config-pluginhb](../images/config-pluginhb.png)
+![page-configuration](../images/hb2-page-configuration.png)
 
 **-> Le démon Homebridge ne veut pas démarrer !**
 
->Vérifiez que vous disposez de la dernière version des dépendances. En cas de doute, il est possible de les réinstaller en cliquant sur "Relancer". Si la réinstallation des dépendances ne fonctionne pas ou indique une erreur dans le log des dépendances, cliquez sur "Réparer et Réinstaller".
+>Vérifiez que vous disposez de la dernière version des dépendances. En cas de doute, il est possible de les réinstaller en cliquant sur "Relancer". Si la réinstallation des dépendances ne fonctionne pas ou indique une erreur dans le log des dépendances, dépliez la section *Dépannage* en bas de la page de configuration du plugin et cliquez sur *Réparer & réinstaller*.
 
 ![dependances-homebridge](../images/dependances-homebridge.png)
 
@@ -743,7 +839,7 @@ FAQ
 3. Si vous n'avez pas de concentrateur HomeKit (iPad(si ancienne infra homekit)/AppleTV/HomePod), vérifiez que vous êtes connecté au même réseau que votre Jeedom. (Pas de routage supporté par le protocol HomeKit)
 4. Si ce n'est pas réglé, relancez votre box/routeur.
 5. Si ce n'est pas réglé, vérifiez que le démon est activé. Si ce n'est pas le cas, redémarrez le. Vérifiez qu'il n'y a aucune erreur dans le log.
-6. Si ce n'est pas réglé, lancez une réparation dans la configuration du plugin (il faut retirer le pont dans Maison).
+6. Si ce n'est pas réglé, lancez une réparation : bouton *Réparer* de la section *Dépannage* (à déplier) en bas de la configuration du plugin (il faut retirer le pont dans Maison).
 7. Si ce n'est pas réglé, vous avez un problème réseau, veillez à activer le multicast/multicast DNS/mDNS sur tout le trajet entre Jeedom et votre iPhone/iPad/... et votre concentrateur HomeKit (iPad(si ancienne infra homekit)/AppleTV/HomePod). Aucun routage entre ces trois périphériques n'est supporté. Testez aussi le paramètre IGMP Snooping, s'il est activé, désactivez-le et inversément (mais gardez une cohérence entre vos périphériques). 
 
 >Beaucoup d'informations se trouvent dans les logs, le prochain chapitre vous expliquera comment les analyser.
@@ -1254,7 +1350,7 @@ Remplacer les valeurs xxx.xxx.xxx.xxx par l'adresse IP la caméra et Local_Acces
 
 ### Configurer plusieurs caméras (ou plateformes) #
 
-Pour configurer plusieurs plateformes, il suffit de mettre une barre &#124; entre les deux configurations.
+Pour configurer plusieurs plateformes, il suffit de mettre chaque configuration dans son propre bloc (*Ajouter une plateforme*).
 Pour configurer plusieurs caméras, il faut les placer toutes les deux dans le tableau "**cameras**" séparées par une virgule (ou par simplicité, dans une nouvelle platform: "Camera-ffmpeg", elles seront fusionnées automatiquement.
 
 <pre><code>{
@@ -1283,9 +1379,11 @@ Pour configurer plusieurs caméras, il faut les placer toutes les deux dans le t
 	  }
 	}
   ]
-}
-|
-{
+}</code></pre>
+
+Et, dans un autre bloc :
+
+<pre><code>{
     "platform": "Alexa",
     "name": "Alexa",
     "username": "....",
@@ -1293,8 +1391,6 @@ Pour configurer plusieurs caméras, il faut les placer toutes les deux dans le t
 }</code></pre>
 
 **Cela est également valable pour toute autre plateforme comme le thermostat NEST, alexa ou google smarthome par exemple.**
-
-**Si vous avez un &#124; quelque part dans votre plateforme, celui-ci peut être donc confondu avec une séparation de plateforme, dans ce cas, il faut le remplacer par [pipe]**
 
 ### Migration des caméras dans homebridge-camera-ffmpeg > 2.0.0 #
 
