@@ -9,6 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
+- Types génériques de Ouvrir porte et Fermer porte corrigés (GB_OPEN et GB_CLOSE, « Portail ou garage bouton d'ouverture / de fermeture »). Les commandes existantes sont corrigées à la mise à jour, sauf si un autre type générique a été choisi
 - Périodicité modifiée : appliquée tout de suite en tenant compte des webhooks (planning des équipements sur piles conservé). Webhooks décochés ou jeton renouvelé : retour immédiat au relevé normal, sans attendre 24 h
 - Plus de démon ni de dépendances (NodeJS) : le relevé passe par une tâche planifiée du plugin (omlet2::pull, chaque minute, qui ne contacte le cloud que lorsqu'un relevé est dû), les webhooks et les commandes sont traités directement par Jeedom. Mêmes périodicités et même protection contre le blocage de l'adresse IP. Debian 11 de nouveau accepté. A la mise à jour, l'ancien démon est arrêté et supprimé automatiquement ; équipements, commandes, clé et webhook ne changent pas
 - Suivi après une action : relecture 1, 2 et 3 minutes après (au lieu de 15, 45 et 90 secondes)
