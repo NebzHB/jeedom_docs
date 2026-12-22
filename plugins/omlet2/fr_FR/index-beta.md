@@ -63,15 +63,18 @@ A savoir :
 
 Le log **omlet2** indique chaque heure le nombre d'appels envoyés au cloud, aussi visible sur la page **Santé** avec le dernier webhook reçu et le dernier contact de chaque équipement.
 
-Alerte porte ouverte
---------------------
+Alertes de la porte
+-------------------
 
-Le plugin prévient dans deux cas :
+Le plugin prévient dans trois cas :
 
--   la porte n'a **pas été vue fermée 30 minutes après la fermeture prévue** (heure programmée, ou heure de la dernière fermeture en mode lumière). Le plugin la relit une dernière fois avant d'alerter. Il n'y a pas d'alerte si elle a été rouverte après cette heure, ni en mode manuel ;
+-   le soir, la porte n'a **pas été vue fermée** après la fermeture prévue ;
+-   le matin, la porte n'a **pas été vue ouverte** après l'ouverture prévue ;
 -   la porte n'a donné **aucune nouvelle depuis X heures** et son dernier état connu est ouvert. X se règle dans **Sans nouvelles depuis** (12 par défaut, 0 pour désactiver). En **Notifications uniquement**, la porte reste silencieuse entre l'ouverture et la fermeture : en été, prévoyez 18 heures.
 
-L'alerte part aussi quand le cloud Omlet ne répond plus : elle veut dire « pas vue fermée », pas forcément « ouverte ». Elle apparaît dans le centre de messages de Jeedom, et est envoyée à la **Commande de notification** choisie (application Jeedom, e-mail, Telegram...). Sauvegardez puis cliquez sur **Tester** pour l'essayer. Une seule alerte est envoyée par fermeture manquée.
+L'heure prévue est l'heure programmée ou, en mode lumière, celle de la dernière fois. Le **Délai avant l'alerte** se règle en minutes (30 par défaut, 5 minimum). Il ne dépend pas des nouveaux essais du plugin : la porte est relue une dernière fois juste avant l'alerte, et l'alerte part même si cette relecture échoue. Gardez au moins 15 minutes pour éviter les fausses alertes. La vérification a lieu toutes les 5 minutes. Il n'y a pas d'alerte si la porte a été rouverte (ou refermée) après l'heure prévue, ni pour un mouvement en mode manuel.
+
+L'alerte part aussi quand le cloud Omlet ne répond plus : elle veut dire « pas vue fermée » (ou ouverte), pas forcément que la porte est restée dans l'autre position. Elle apparaît dans le centre de messages de Jeedom, et est envoyée à la **Commande de notification** choisie (application Jeedom, e-mail, Telegram...). Sauvegardez puis cliquez sur **Tester** pour l'essayer. Une seule alerte est envoyée par mouvement manqué.
 
 Découverte automatique
 ----------------------
