@@ -138,7 +138,7 @@ Dans l'onglet **Equipement** de la porte, cochez **Suivre le soleil** : le plugi
 À prévoir :
 
 -   l'ouverture et la fermeture doivent être en mode **Heure** (`time`). Un mouvement en mode lumière ou manuel n'est pas modifié
--   la latitude et la longitude doivent être renseignées dans la configuration de Jeedom. Les heures sont calculées par Jeedom, sans service internet
+-   la latitude et la longitude doivent être renseignées dans la configuration de Jeedom. Sans elles, rien n'est envoyé, la porte garde ses heures et le log **omlet2** l'indique. Les heures sont calculées par Jeedom, sans service internet
 
 **Quand les heures changent-elles ?** Chaque jour à partir de midi, le plugin calcule les heures du lendemain et les envoie au cloud Omlet. La porte les lit à son prochain contact, au plus tard à la fermeture du soir, puis les applique même si Jeedom ou le cloud est en panne. Si l'envoi échoue, il est retenté toutes les 30 minutes jusqu'à minuit (après la pause en cours si le cloud ne répond plus), et la porte garde ses heures actuelles, à quelques minutes près. Un réglage modifié l'après-midi est envoyé dans la minute ; le matin, il attend midi. Une heure changée à la main est remplacée au prochain envoi.
 
