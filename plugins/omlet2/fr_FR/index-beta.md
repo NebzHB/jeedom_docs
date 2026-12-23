@@ -72,7 +72,7 @@ Le plugin prévient dans trois cas :
 -   le matin, la porte n'a **pas été vue ouverte** après l'ouverture prévue ;
 -   la porte n'a donné **aucune nouvelle depuis X heures** et son dernier état connu est ouvert. X se règle dans **Sans nouvelles depuis** (12 par défaut, 0 pour désactiver). En **Notifications uniquement**, la porte reste silencieuse entre l'ouverture et la fermeture : en été, prévoyez 18 heures.
 
-L'heure prévue est l'heure programmée ou, en mode lumière, celle de la dernière fois. Le **Délai avant l'alerte** se règle en minutes (30 par défaut, 5 minimum). Il ne dépend pas des nouveaux essais du plugin : la porte est relue une dernière fois juste avant l'alerte, et l'alerte part même si cette relecture échoue. Gardez au moins 15 minutes pour éviter les fausses alertes. La vérification a lieu toutes les 5 minutes. Il n'y a pas d'alerte si la porte a été rouverte (ou refermée) après l'heure prévue, ni pour un mouvement en mode manuel.
+L'heure prévue est l'heure programmée ou, en mode lumière, celle de la dernière fois (ou l'heure limite de la porte, si elle vient dans les deux heures qui suivent). Le **Délai avant l'alerte** se règle en minutes (30 par défaut, 5 minimum). Il ne dépend pas des nouveaux essais du plugin : la porte est relue une dernière fois juste avant l'alerte, et l'alerte part même si cette relecture échoue. Gardez au moins 15 minutes pour éviter les fausses alertes. La vérification a lieu toutes les 5 minutes. Il n'y a pas d'alerte si la porte a été rouverte (ou refermée) après l'heure prévue, ni pour un mouvement en mode manuel.
 
 L'alerte part aussi quand le cloud Omlet ne répond plus : elle veut dire « pas vue fermée » (ou ouverte), pas forcément que la porte est restée dans l'autre position. Elle apparaît dans le centre de messages de Jeedom, et est envoyée à la **Commande de notification** choisie (application Jeedom, e-mail, Telegram...). Sauvegardez puis cliquez sur **Tester** pour l'essayer. Une seule alerte est envoyée par mouvement manqué.
 
@@ -130,14 +130,17 @@ Le nom, la couleur et le firmware sont remis à jour quand ils changent dans l'a
 
 Dans l'onglet **Equipement** de la porte, cochez **Suivre le soleil** : le plugin règle chaque jour les heures d'ouverture et de fermeture d'après le lever et le coucher du soleil.
 
--   **Ouverture** : minutes par rapport au lever, -10 par défaut (10 minutes avant)
--   **Jamais avant** : heure minimum d'ouverture, vide par défaut (pas de limite). Utile en été pour éviter une ouverture vers 5 h
--   **Fermeture** : minutes par rapport au coucher, 45 par défaut (45 minutes après)
+-   **Ouverture** : minutes par rapport au lever, vide par défaut (automatique) : -10 (10 minutes avant) en mode **Heure**, 15 (15 minutes après) en mode **Luminosité**
+-   **Jamais avant** : heure minimum d'ouverture, vide par défaut (pas de limite). Utile en été pour éviter une ouverture vers 5 h. En mode **Luminosité**, le capteur peut ouvrir la porte plus tôt
+-   **Fermeture** : minutes par rapport au coucher, vide = 45 (45 minutes après)
 -   **Jamais après** : heure maximum de fermeture, vide par défaut (conseillé). Une limite trop basse en été laisserait des poules dehors
 
 À prévoir :
 
--   l'ouverture et la fermeture doivent être en mode **Heure** (`time`). Un mouvement en mode lumière ou manuel n'est pas modifié, et une alerte s'affiche sous la case
+-   en mode **Heure** (`time`), la porte bouge à l'heure envoyée
+-   en mode **Luminosité** (`light`), la porte suit d'abord son capteur. L'heure envoyée est une limite : la porte bouge à cette heure même si le seuil de luminosité n'est pas atteint. L'ouverture automatique est donc plus tardive, pour laisser agir le capteur
+-   en mode **Manuel** (`manual`), le mouvement n'est pas réglé, et une alerte s'affiche sous la case. L'ouverture et la fermeture peuvent être dans des modes différents
+-   **Délai ouverture** et **Délai fermeture** ne servent qu'au mode Luminosité (attente une fois le seuil atteint) et ne sont pas modifiés
 -   la latitude et la longitude doivent être renseignées dans la configuration de Jeedom. Sans elles, rien n'est envoyé, la porte garde ses heures et l'option est remplacée par un message qui le rappelle. Les heures sont calculées par Jeedom, sans service internet
 
 **Quand les heures changent-elles ?** Chaque jour à partir de midi, le plugin calcule les heures du lendemain et les envoie au cloud Omlet. La porte les lit à son prochain contact, au plus tard à la fermeture du soir, puis les applique même si Jeedom ou le cloud est en panne. Si l'envoi échoue, il est retenté toutes les 30 minutes jusqu'à minuit (après la pause en cours si le cloud ne répond plus), et la porte garde ses heures actuelles, à quelques minutes près. Un réglage modifié l'après-midi est envoyé dans la minute ; le matin, il attend midi. Une heure changée à la main est remplacée au prochain envoi.
