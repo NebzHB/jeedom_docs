@@ -9,6 +9,10 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+23-12-2026 - beta
+-----------------
+* Dépendances : correction de l'installation de PicoTTS sous Debian 13, qui finissait en erreur
+
 05-12-2026 - beta
 -----------------
 * Nouveau widget pour les HomePod et les groupes (Dashboard et mobile, thèmes clair et sombre) :
