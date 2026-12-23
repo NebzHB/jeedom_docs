@@ -9,6 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
+- Widget : de temps en temps, une poule passe dans l'ouverture ou devant la porte, et devant la mangeoire, quand elles sont ouvertes
 - Porte : alerte immédiate quand elle signale un défaut (bloquée, anti-écrasement, câblage), et alerte si l'horloge du boîtier est fausse
 - Après une panne du cloud ou un arrêt de Jeedom, les mouvements manqués de la porte sont relus en un seul appel (log et historique)
 - Fuseau horaire de l'équipement donné sous forme de décalage : l'heure d'été est prise en compte

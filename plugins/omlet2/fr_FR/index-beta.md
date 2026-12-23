@@ -195,6 +195,8 @@ Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **
 
 **Widget** : sur piles, il affiche le prochain contact probable (« Prochain contact vers 17:30 »). Il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
 
+Quand la porte ou la mangeoire est ouverte, une poule peut apparaître quelques secondes sur le widget, au hasard : c'est un clin d'œil, sans rapport avec l'état de l'équipement. Elle n'apparaît pas si votre appareil est réglé pour réduire les animations.
+
 Une action proposée par l'API mais pas encore connue du plugin est aussi créée (masquée), avec le nom donné par Omlet.
 
 FAQ
