@@ -160,7 +160,7 @@ Pour tous les équipements :
 
 -   **En ligne** : 1 si l'équipement est connecté au cloud en ce moment. Sur piles, il dort presque tout le temps : 0 est normal
 -   **Dernier contact** : date du dernier signe de vie de l'équipement
--   **Prochain contact** (masquée) : prochain réveil annoncé d'un équipement sur piles
+-   **Prochain contact** (masquée) : prochain contact probable d'un équipement sur piles : son réveil annoncé par Omlet, ou sa prochaine ouverture ou fermeture programmée si elle arrive avant (l'équipement contacte aussi le cloud quand il bouge). En mode Luminosité, l'heure est estimée d'après le mouvement de la veille
 -   **Contact manqué** (masquée) : 1 si l'équipement n'a pas contacté le cloud au moment attendu (30 minutes sans connexion sur secteur, 1 heure après le réveil attendu sur piles). C'est la commande à utiliser pour détecter une panne ; le widget est grisé dans ce cas
 -   **Action en attente** (masquée) : action envoyée que l'équipement n'a pas encore exécutée (`open`, `close`, `on`, `off`...), vide sinon. Le widget affiche alors « Fermeture demandée, prochain contact vers 17:35 »
 -   **Vérification des commandes** (minutes, masquée) : intervalle entre deux réveils de l'équipement sur piles, selon son mode d'alimentation dans l'application Omlet : 10 en **Notifications et contrôle**, 1440 (une fois par jour) en **Notifications uniquement**
@@ -193,7 +193,7 @@ Lumière du poulailler :
 
 Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**, **Mangeoire en défaut** et **Nourriture basse** (binaires, niveau sous 25 %). Réglages masqués : mode, seuils de luminosité et les 4 heures d'ouverture et de fermeture, avec les commandes **Choisir** correspondantes.
 
-**Widget** : il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
+**Widget** : sur piles, il affiche le prochain contact probable (« Prochain contact vers 17:30 »). Il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
 
 Une action proposée par l'API mais pas encore connue du plugin est aussi créée (masquée), avec le nom donné par Omlet.
 

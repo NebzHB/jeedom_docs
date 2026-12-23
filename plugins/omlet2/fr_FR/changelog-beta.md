@@ -13,6 +13,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Après une panne du cloud ou un arrêt de Jeedom, les mouvements manqués de la porte sont relus en un seul appel (log et historique)
 - Fuseau horaire de l'équipement donné sous forme de décalage : l'heure d'été est prise en compte
 - Porte : option Suivre le soleil, qui règle chaque jour les heures d'ouverture et de fermeture d'après le lever et le coucher du soleil (décalages et limites réglables), en mode Heure ou Luminosité
+- Prochain contact : tient compte des ouvertures et fermetures programmées, et s'affiche sur le widget
 - Widget : heures de lever et de coucher du soleil
 - Périodicité en minutes, 5 au minimum. Vide (par défaut) : le plugin choisit selon l'alimentation et le rythme de réveil de chaque équipement. A la mise à jour, l'ancienne valeur est convertie, et 300 secondes devient « vide »
 - Alertes de la porte : message, et commande de notification au choix, si la porte n'est pas vue fermée le soir ou pas vue ouverte le matin (délai réglable, 30 minutes par défaut), ou si elle semble ouverte et ne donne plus de nouvelles depuis X heures. Fonctionne aussi quand le cloud ne répond plus
