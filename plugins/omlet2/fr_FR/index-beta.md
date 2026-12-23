@@ -9,7 +9,7 @@ Ce plugin permet de suivre et piloter vos équipements connectés [Omlet](https:
 
 Il passe par l'API cloud officielle d'Omlet (comme l'application Omlet) : Jeedom doit avoir accès à internet, mais il n'a pas besoin d'être sur le même réseau que vos équipements.
 
-> Version beta : la mangeoire est prise en charge d'après la documentation de l'API, sans avoir encore été testée sur un vrai équipement. Vos retours sont les bienvenus.
+> Version beta : la mangeoire est prise en charge d'après le SDK officiel d'Omlet (la documentation de l'API n'en parle pas), sans avoir encore été testée sur un vrai équipement. Vos retours sont les bienvenus.
 
 Configuration du plugin
 =======================
@@ -61,16 +61,20 @@ A savoir :
 
 **Quand le cloud Omlet ne répond plus**, le plugin espace ses essais : 5 minutes, 15 minutes, 1 heure, 3 heures, puis toutes les 6 heures. S'il demande de ralentir (erreur 429), le premier essai attend 15 minutes. Cet espacement est gardé quand Jeedom redémarre. Pendant ce temps, les commandes sont refusées et les webhooks n'appellent pas le cloud, pour ne pas prolonger le blocage. Une découverte manuelle reste possible toutes les 5 minutes.
 
+**Après une panne** du cloud ou un arrêt de Jeedom de plus de 30 minutes, le plugin demande une seule fois au cloud la liste des événements récents. Les mouvements de la porte manqués sont écrits dans le log **omlet2** et ajoutés à l'historique de **Porte ouverte** (si elle est historisée), à leur vraie date. Ils ne déclenchent pas de scénario.
+
 Le log **omlet2** indique chaque heure le nombre d'appels envoyés au cloud, aussi visible sur la page **Santé** avec le dernier webhook reçu et le dernier contact de chaque équipement.
 
 Alertes de la porte
 -------------------
 
-Le plugin prévient dans trois cas :
+Le plugin prévient dans cinq cas :
 
 -   le soir, la porte n'a **pas été vue fermée** après la fermeture prévue ;
 -   le matin, la porte n'a **pas été vue ouverte** après l'ouverture prévue ;
--   la porte n'a donné **aucune nouvelle depuis X heures** et son dernier état connu est ouvert. X se règle dans **Sans nouvelles depuis** (12 par défaut, 0 pour désactiver). En **Notifications uniquement**, la porte reste silencieuse entre l'ouverture et la fermeture : en été, prévoyez 18 heures.
+-   la porte n'a donné **aucune nouvelle depuis X heures** et son dernier état connu est ouvert. X se règle dans **Sans nouvelles depuis** (12 par défaut, 0 pour désactiver). En **Notifications uniquement**, la porte reste silencieuse entre l'ouverture et la fermeture : en été, prévoyez 18 heures ;
+-   la porte signale un **défaut** : bloquée (`blocked`), sécurité anti-écrasement (`crush`) ou câblage (`wiring`). L'alerte part dès que le plugin lit le défaut : tout de suite avec les webhooks, sinon au relevé suivant. Selon Omlet, c'est le défaut de la dernière fermeture : il peut rester affiché jusqu'à la suivante. Une seule alerte est envoyée tant qu'il ne change pas ;
+-   l'**horloge du boîtier** est fausse de plus de 10 minutes, ce qui décale les ouvertures et fermetures en mode Heure. Il faut deux lectures fausses de suite. Un petit retard peut passer inaperçu quand la porte contacte rarement le cloud.
 
 L'heure prévue est l'heure programmée ou, en mode lumière, celle de la dernière fois (ou l'heure limite de la porte, si elle vient dans les deux heures qui suivent). Le **Délai avant l'alerte** se règle en minutes (30 par défaut, 5 minimum). Il ne dépend pas des nouveaux essais du plugin : la porte est relue une dernière fois juste avant l'alerte, et l'alerte part même si cette relecture échoue. Gardez au moins 15 minutes pour éviter les fausses alertes. La vérification a lieu toutes les 5 minutes. Il n'y a pas d'alerte si la porte a été rouverte (ou refermée) après l'heure prévue, ni pour un mouvement en mode manuel.
 
@@ -156,7 +160,7 @@ Pour tous les équipements :
 
 -   **En ligne** : 1 si l'équipement est connecté au cloud en ce moment. Sur piles, il dort presque tout le temps : 0 est normal
 -   **Dernier contact** : date du dernier signe de vie de l'équipement
--   **Prochain contact** (masquée) : prochain réveil annoncé d'un équipement sur piles
+-   **Prochain contact** (masquée) : prochain contact probable d'un équipement sur piles : son réveil annoncé par Omlet, ou sa prochaine ouverture ou fermeture programmée si elle arrive avant (l'équipement contacte aussi le cloud quand il bouge). En mode Luminosité, l'heure est estimée d'après le mouvement de la veille
 -   **Contact manqué** (masquée) : 1 si l'équipement n'a pas contacté le cloud au moment attendu (30 minutes sans connexion sur secteur, 1 heure après le réveil attendu sur piles). C'est la commande à utiliser pour détecter une panne ; le widget est grisé dans ce cas
 -   **Action en attente** (masquée) : action envoyée que l'équipement n'a pas encore exécutée (`open`, `close`, `on`, `off`...), vide sinon. Le widget affiche alors « Fermeture demandée, prochain contact vers 17:35 »
 -   **Vérification des commandes** (minutes, masquée) : intervalle entre deux réveils de l'équipement sur piles, selon son mode d'alimentation dans l'application Omlet : 10 en **Notifications et contrôle**, 1440 (une fois par jour) en **Notifications uniquement**
@@ -189,7 +193,7 @@ Lumière du poulailler :
 
 Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**, **Mangeoire en défaut** et **Nourriture basse** (binaires, niveau sous 25 %). Réglages masqués : mode, seuils de luminosité et les 4 heures d'ouverture et de fermeture, avec les commandes **Choisir** correspondantes.
 
-**Widget** : il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
+**Widget** : sur piles, il affiche le prochain contact probable (« Prochain contact vers 17:30 »). Il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
 
 Une action proposée par l'API mais pas encore connue du plugin est aussi créée (masquée), avec le nom donné par Omlet.
 
