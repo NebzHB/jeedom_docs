@@ -9,6 +9,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
+- Porte : alerte immédiate quand elle signale un défaut (bloquée, anti-écrasement, câblage), et alerte si l'horloge du boîtier est fausse
+- Après une panne du cloud ou un arrêt de Jeedom, les mouvements manqués de la porte sont relus en un seul appel (log et historique)
+- Fuseau horaire de l'équipement donné sous forme de décalage : l'heure d'été est prise en compte
 - Porte : option Suivre le soleil, qui règle chaque jour les heures d'ouverture et de fermeture d'après le lever et le coucher du soleil (décalages et limites réglables), en mode Heure ou Luminosité
 - Widget : heures de lever et de coucher du soleil
 - Périodicité en minutes, 5 au minimum. Vide (par défaut) : le plugin choisit selon l'alimentation et le rythme de réveil de chaque équipement. A la mise à jour, l'ancienne valeur est convertie, et 300 secondes devient « vide »
@@ -34,7 +37,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Widget dashboard et mobile pour la porte et la mangeoire
 - Porte automatique (Smart Autodoor) : Porte ouverte, Ouvrir porte, Fermer porte, Arrêter porte, défaut, luminosité, dernières ouverture et fermeture, modes et horaires (modifiables)
 - Lumière du poulailler : état, allumer/éteindre, mode
-- Mangeoire : premières commandes d'après l'API (pas encore testées sur un vrai équipement)
+- Mangeoire : premières commandes d'après le SDK officiel d'Omlet (pas encore testées sur un vrai équipement)
 - Commande Vérification des commandes (minutes, masquée) : mode d'alimentation de l'application Omlet (10 en Notifications et contrôle, 1440 en Notifications uniquement)
 - Alimentation (Batterie ou Secteur) et niveau de batterie, sans alerte batterie quand l'équipement est sur secteur
 - Masquées par défaut : Etat porte (le détail reste disponible pour les scénarios) et les actions de maintenance (calibration, réinitialisation, recherche de mise à jour...). Signal wifi n'est pas historisé. Le titre de Choisir heure ouverture / fermeture est marqué « Non utilisé »

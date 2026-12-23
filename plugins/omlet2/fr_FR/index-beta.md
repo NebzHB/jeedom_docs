@@ -9,7 +9,7 @@ Ce plugin permet de suivre et piloter vos équipements connectés [Omlet](https:
 
 Il passe par l'API cloud officielle d'Omlet (comme l'application Omlet) : Jeedom doit avoir accès à internet, mais il n'a pas besoin d'être sur le même réseau que vos équipements.
 
-> Version beta : la mangeoire est prise en charge d'après la documentation de l'API, sans avoir encore été testée sur un vrai équipement. Vos retours sont les bienvenus.
+> Version beta : la mangeoire est prise en charge d'après le SDK officiel d'Omlet (la documentation de l'API n'en parle pas), sans avoir encore été testée sur un vrai équipement. Vos retours sont les bienvenus.
 
 Configuration du plugin
 =======================
@@ -61,16 +61,20 @@ A savoir :
 
 **Quand le cloud Omlet ne répond plus**, le plugin espace ses essais : 5 minutes, 15 minutes, 1 heure, 3 heures, puis toutes les 6 heures. S'il demande de ralentir (erreur 429), le premier essai attend 15 minutes. Cet espacement est gardé quand Jeedom redémarre. Pendant ce temps, les commandes sont refusées et les webhooks n'appellent pas le cloud, pour ne pas prolonger le blocage. Une découverte manuelle reste possible toutes les 5 minutes.
 
+**Après une panne** du cloud ou un arrêt de Jeedom de plus de 30 minutes, le plugin demande une seule fois au cloud la liste des événements récents. Les mouvements de la porte manqués sont écrits dans le log **omlet2** et ajoutés à l'historique de **Porte ouverte** (si elle est historisée), à leur vraie date. Ils ne déclenchent pas de scénario.
+
 Le log **omlet2** indique chaque heure le nombre d'appels envoyés au cloud, aussi visible sur la page **Santé** avec le dernier webhook reçu et le dernier contact de chaque équipement.
 
 Alertes de la porte
 -------------------
 
-Le plugin prévient dans trois cas :
+Le plugin prévient dans cinq cas :
 
 -   le soir, la porte n'a **pas été vue fermée** après la fermeture prévue ;
 -   le matin, la porte n'a **pas été vue ouverte** après l'ouverture prévue ;
--   la porte n'a donné **aucune nouvelle depuis X heures** et son dernier état connu est ouvert. X se règle dans **Sans nouvelles depuis** (12 par défaut, 0 pour désactiver). En **Notifications uniquement**, la porte reste silencieuse entre l'ouverture et la fermeture : en été, prévoyez 18 heures.
+-   la porte n'a donné **aucune nouvelle depuis X heures** et son dernier état connu est ouvert. X se règle dans **Sans nouvelles depuis** (12 par défaut, 0 pour désactiver). En **Notifications uniquement**, la porte reste silencieuse entre l'ouverture et la fermeture : en été, prévoyez 18 heures ;
+-   la porte signale un **défaut** : bloquée (`blocked`), sécurité anti-écrasement (`crush`) ou câblage (`wiring`). L'alerte part dès que le plugin lit le défaut : tout de suite avec les webhooks, sinon au relevé suivant. Selon Omlet, c'est le défaut de la dernière fermeture : il peut rester affiché jusqu'à la suivante. Une seule alerte est envoyée tant qu'il ne change pas ;
+-   l'**horloge du boîtier** est fausse de plus de 10 minutes, ce qui décale les ouvertures et fermetures en mode Heure. Il faut deux lectures fausses de suite. Un petit retard peut passer inaperçu quand la porte contacte rarement le cloud.
 
 L'heure prévue est l'heure programmée ou, en mode lumière, celle de la dernière fois (ou l'heure limite de la porte, si elle vient dans les deux heures qui suivent). Le **Délai avant l'alerte** se règle en minutes (30 par défaut, 5 minimum). Il ne dépend pas des nouveaux essais du plugin : la porte est relue une dernière fois juste avant l'alerte, et l'alerte part même si cette relecture échoue. Gardez au moins 15 minutes pour éviter les fausses alertes. La vérification a lieu toutes les 5 minutes. Il n'y a pas d'alerte si la porte a été rouverte (ou refermée) après l'heure prévue, ni pour un mouvement en mode manuel.
 
