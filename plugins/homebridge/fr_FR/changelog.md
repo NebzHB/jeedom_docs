@@ -14,6 +14,7 @@ Changelog
 
 - Page Santé de Jeedom : un simple avertissement (accessoires proches de la limite, modifications à prendre en compte…) ne met plus le plugin en NOK. Seuls les vrais problèmes le font (démon arrêté, plus de 149 accessoires, dépendances en échec…).
 - Après la sauvegarde d'une pièce, le plugin ne demande plus de redémarrer le démon pour un équipement sans pseudo.
+- Le plugin ne demande plus de redémarrer le démon quand seule la valeur d'une commande a changé (une heure de lever du soleil par exemple).
 - Log du plugin en debug : les détails de la synchronisation ne se répètent plus à chaque fois que Homebridge relit un équipement.
 
 22-12-2026
