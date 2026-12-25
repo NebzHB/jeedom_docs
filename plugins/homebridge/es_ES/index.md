@@ -153,7 +153,7 @@ La información simple (registro en debug, terminal Config-UI-X activo…) apare
 
 El banner y el estado de emparejamiento se actualizan solos cada 5 segundos (los controles más pesados, cada minuto): tras una corrección o un emparejamiento desde el iPhone, no hace falta refrescar la página.
 
-Estos controles también figuran en la página **Salud** de Jeedom (líneas *Acceso interno a Jeedom*, *Accesorios en la plataforma HomeKit* y *Control de Homebridge*, sin la información simple) y en la información de depuración (página de información del complemento y mensaje preparado por el botón *Comunidad*).
+Estos controles también figuran en la página **Salud** de Jeedom (líneas *Acceso interno a Jeedom*, *Accesorios en el puente HomeKit* y *Control de Homebridge*, sin la información simple) y en la información de depuración (página de información del complemento y mensaje preparado por el botón *Comunidad*).
 
 ### Emparejamiento
 
@@ -183,11 +183,11 @@ Para crear el puente, basta con darle un nombre y un código "PIN".
 
 * *Enviar los nuevos dispositivos Jeedom a Homebridge por defecto*: si desmarca esta casilla, cualquier dispositivo nuevo añadido a Jeedom no se añadirá a Homebridge en el próximo reinicio del demonio. Habrá que marcar manualmente la casilla delante del nombre del dispositivo (véase el capítulo siguiente). Marcada por defecto para mantener el comportamiento anterior.
 
-* *Habilitar gráficos en Eva (Alpha)*: permite recoger los datos para usarlos en Eve como gráficos. (Sin soporte) Solo funciona para Temperatura, Humedad, Presión, Puerta/Ventana y Presencia. Los gráficos se desarrollaron mediante ingeniería inversa de los componentes de Elgato Eve y puede haber incoherencias. Los datos de los gráficos son los recogidos mientras el demonio Homebridge está en marcha, por lo que puede faltar información. Los gráficos son meramente informativos.
+* *Activar los gráficos en Eve (Alpha)*: permite recoger los datos para usarlos en Eve como gráficos. (Sin soporte) Solo funciona para Temperatura, Humedad, Presión, Puerta/Ventana y Presencia. Los gráficos se desarrollaron mediante ingeniería inversa de los componentes de Elgato Eve y puede haber incoherencias. Los datos de los gráficos son los recogidos mientras el demonio Homebridge está en marcha, por lo que puede faltar información. Los gráficos son meramente informativos.
 
 * *Activar la depuración integrada de Homebridge y sus complementos*: muy detallado, solo debe activarse para un diagnóstico. Activa el modo de depuración completo de Homebridge y de los demás complementos (modo DEBUG=* de Homebridge, es necesario reiniciar el demonio). Está separado del nivel de registro del complemento para que el registro siga siendo legible, incluso en debug.
 
-* *Activer Terminal dans Config-UI-X*: da acceso a un terminal (shell) desde la interfaz Config-UI-X. Riesgo de seguridad: márquelo solo si lo necesita.
+* *Activar Terminal en Config-UI-X*: da acceso a un terminal (shell) desde la interfaz Config-UI-X. Riesgo de seguridad: márquelo solo si lo necesita.
 
 ### Herramientas
 
@@ -204,7 +204,7 @@ Para crear el puente, basta con darle un nombre y un código "PIN".
 
 * *Complementos para Homebridge*: permite instalar y gestionar otros complementos de Homebridge (módulos npm homebridge-xxx). Lea la documentación de cada complemento antes de añadirlo. La ventana muestra las versiones de Node.js y de Homebridge utilizadas y, después:
   * *Instalar un complemento*: escriba su nombre (`xxx`, `homebridge-xxx` o `@autor/homebridge-xxx`) y pulse *Buscar*. Una ficha indica su última versión, su descripción, enlaces a su página npm y a su GitHub, y si declara ser compatible con su Node.js y su Homebridge. Haga clic después en *Instalar*;
-  * *Complementos instalados*: una tarjeta por complemento, con su versión, sus enlaces npm / GitHub, su descripción y el botón *Desinstalar*. Las actualizaciones se comprueban automáticamente al abrir («comprobación…» junto a la versión, npm es lento): el borde de la tarjeta pasa a verde si el complemento está al día y a naranja si hay una nueva versión, y el botón *Actualizar* solo aparece en ese caso. *Verifica las actualizaciones* repite la comprobación;
+  * *Complementos instalados*: una tarjeta por complemento, con su versión, sus enlaces npm / GitHub, su descripción y el botón *Desinstalar*. Las actualizaciones se comprueban automáticamente al abrir («comprobación…» junto a la versión, npm es lento): el borde de la tarjeta pasa a verde si el complemento está al día y a naranja si hay una nueva versión, y el botón *Actualizar* solo aparece en ese caso. *Buscar actualizaciones* repite la comprobación;
   * *Configurar* (en los complementos que ofrecen un formulario, la mayoría): abre la página Plugins de Config-UI-X, donde el complemento se configura con un formulario, más sencillo que pegar JSON (solo en la red local). Tras instalar un complemento de este tipo, la ventana propone directamente abrir Config-UI-X; una vez configurado, reinicie el demonio. Sigue siendo posible pegar su configuración en *Plataformas y accesorios*;
   * durante una instalación, actualización o desinstalación, un recuadro «Instalación de …» lo indica: no cierre la ventana, puede tardar varios minutos;
   * al desinstalar, si una plataforma o un accesorio adicional usa este complemento, la confirmación lo indica y propone eliminar también su configuración (sin su complemento, Homebridge la ignora o se niega a iniciarse);
@@ -268,7 +268,7 @@ En la parte superior de la ventana, el interruptor **Habitación enviada a Homeb
 
 Cada dispositivo tiene su tarjeta. Plegada, muestra lo esencial:
 
-* el interruptor **Enviado a Homebridge**;
+* el interruptor **Enviar a Homebridge**;
 * las familias de los tipos genéricos elegidos (Iluminación, Persiana, Enchufe…) y el número de comandos que tienen un tipo genérico;
 * los avisos de Homebridge en el último inicio del demonio, por ejemplo « Pas de type générique "Info/Lumière Etat" » (estos mensajes están en francés: aquí falta el tipo genérico Info/Estado de Luz): la tarjeta pasa entonces a naranja (a rojo si hay un error). Al pasar el ratón por el distintivo de avisos se ve la fecha de ese inicio. Si ha modificado el dispositivo desde entonces, reinicie el demonio para comprobar que el aviso ha desaparecido.
 
@@ -294,7 +294,7 @@ El menú de tipos genéricos propone en **Recomendaciones** los que corresponden
 
 Si un comando de acción está vinculado a su estado (campo *Valor* de la acción en Jeedom) y sus tipos genéricos no son de la misma familia (una acción *Interruptor* sobre un estado *Enchufe*, por ejemplo), aparece un consejo debajo de la tabla. Cada acción solo se compara con su propio estado: un relé múltiple con una luz y un enchufe sigue siendo coherente.
 
-Si un dispositivo tiene varios *Estado interruptor*, cada acción *Encender / Apagar interruptor* debe tener su estado en el campo *Valor*: así sabe Homebridge qué interruptor controla (el orden de los comandos no importa). Una acción sin estado vinculado muestra «Ningún estado vinculado» en naranja y un consejo lo recuerda debajo de la tabla.
+Si un dispositivo tiene varios *Interruptor Estado*, cada acción *Interruptor Botón On/Off* debe tener su estado en el campo *Valor*: así sabe Homebridge qué interruptor controla (el orden de los comandos no importa). Una acción sin estado vinculado muestra «Ningún estado vinculado» en naranja y un consejo lo recuerda debajo de la tabla.
 
 Algunos tipos genéricos tienen ajustes adicionales (modos de alarma o de termostato, estados de un portón o de un garaje, umbrales de calidad del aire, botones de un interruptor programable, iluminación adaptativa): aparecen debajo de la tabla en cuanto se elige el tipo en cuestión.
 
@@ -347,15 +347,15 @@ Válvulas
 
 |Tipo genérico  | Obligatorio | Valores posibles |
 |----------------|:-----------:|------------|
-|Info/Estado Grifo|`SÍ`|0 = Apagado<br/>1 = Encendido|
-|Action/Grifo Botón de encendido|`SÍ`|Ref. a Info/Estado Grifo|
-|Action/Grifo botón de apagado|`SÍ`|Ref. a Info/Estado Grifo|
+|Info/Grifo Estado|`SÍ`|0 = Apagado<br/>1 = Encendido|
+|Action/Grifo Botón On|`SÍ`|Ref. a Info/Grifo Estado|
+|Action/Grifo Botón Off|`SÍ`|Ref. a Info/Grifo Estado|
 
 |Tipo genérico  | Obligatorio | Valores posibles |
 |----------------|:-----------:|------------|
-|Info/Estado riego|`SÍ`|0 = Apagado<br/>1 = Encendido|
-|Action/Activar riego|`SÍ`|Ref. a Info/Estado riego|
-|Action/Desactivar riego|`SÍ`|Ref. a Info/Estado riego|
+|Info/Riego Estado|`SÍ`|0 = Apagado<br/>1 = Encendido|
+|Action/Riego Botón On|`SÍ`|Ref. a Info/Riego Estado|
+|Action/Riego Botón Off|`SÍ`|Ref. a Info/Riego Estado|
 
 |Tipo genérico  | Obligatorio | Valores posibles |
 |----------------|:-----------:|------------|
@@ -370,9 +370,9 @@ Interruptores
 
 |Tipo genérico  | Obligatorio | Valores posibles |
 |----------------|:-----------:|------------|
-|Info/Estado interruptor|`SÍ`|0 = Apagado<br/>1 = Encendido|
-|Action/Encender interruptor|`SÍ`|Ref. a Info/Estado interruptor|
-|Action/Apagar interruptor|`SÍ`|Ref. a Info/Estado interruptor|
+|Info/Interruptor Estado|`SÍ`|0 = Apagado<br/>1 = Encendido|
+|Action/Interruptor Botón On|`SÍ`|Ref. a Info/Interruptor Estado|
+|Action/Interruptor Botón Off|`SÍ`|Ref. a Info/Interruptor Estado|
 
 Botón pulsador
 ----------
@@ -392,10 +392,10 @@ Persianas
 |Action/Botón de Bajar Persiana|`Si hay Subir`|Sin estado -> interruptor<br/>Con estado: ref. a Info/Persiana Estado|
 |Action/Botón de Parar Persiana|`NO se usa`|Sin estado -> interruptor<br/>Con estado: N/A|
 |Action/Regulador de Persiana|`Si está solo`|Ref. a Info/Persiana Estado|
-|Info/Persiana Estado Basculación Horizontal|`NO`|Ángulo 0->90°|
-|Action/Persiana deslizador Basculación Horizontal|`Si hay estado de inclinación H`|Ángulo 0->90°<br/>modificable con el mín.-máx. del control deslizante|
-|Info/Persiana Estado Basculación VErtical|`NO`|Ángulo 0->90°|
-|Action/Persiana deslizador Basculación Vertical|`Si hay estado de inclinación V`|Ángulo 0->90°<br/>modificable con el mín.-máx. del control deslizante|
+|Info/Persiana Estado Inclinación Horizontal|`NO`|Ángulo 0->90°|
+|Action/Persiana Slider Inclinación Horizontal|`Si hay estado de inclinación H`|Ángulo 0->90°<br/>modificable con el mín.-máx. del control deslizante|
+|Info/Persiana Estado Inclinación Vertical|`NO`|Ángulo 0->90°|
+|Action/Persiana Slider Inclinación Vertical|`Si hay estado de inclinación V`|Ángulo 0->90°<br/>modificable con el mín.-máx. del control deslizante|
 
 Persianas venecianas (BSO)
 ----------
@@ -410,7 +410,7 @@ Ventanas motorizadas
 |Info/Estado ventana motorizada|`SÍ`|0 = Cerrado<br/>100 = Abierto|
 |Action/Subir ventana motorizada|`Si hay Bajar`|Ref. a Info/Estado ventana motorizada|
 |Action/Bajar ventana motorizada|`Si hay Subir`|Ref. a Info/Estado ventana motorizada|
-|Action/Ventana motorizada|`Si está solo`|Ref. a Info/Estado ventana motorizada|
+|Action/Ventana motorizada Slider|`Si está solo`|Ref. a Info/Estado ventana motorizada|
 
 Calefacción por hilo piloto
 ---------------------
@@ -462,7 +462,7 @@ Termostatos
 |Info/Estado del termostato (BINARIO)|`NO`|0 = Apagado<br/>1 = En marcha (calienta o enfría según el modo)<br/>Solo se usa sin el estado (HUMANOS)|
 |Info/Estado del termostato (HUMANOS)|`NO`|'heat' o 'chauffage'<br/>'cool' o 'climatisation'<br/>otro valor ('off', 'arrêté'…) = apagado<br/>Sin estado (HUMANOS) ni (BINARIO), el estado mostrado se deduce del modo|
 |Info/Modo termostato|`SÍ, si está asociado a un modo HomeKit`|'Off' o 'Arret' = OFF<br/>'Aucun' o 'Thermostat' = AUTO<br/>Exactamente el nombre de un Action/Modo termostato<br/> que se asocia a HEAT o COOL|
-|Action/Modo termostato|`NO`|Modo que se asocia a un modo HomeKit: Calefacción, Climatizador, Apagado y Auto (véase la personalización de los modos en la configuración del dispositivo)|
+|Action/Modo termostato|`NO`|Modo que se asocia a un modo HomeKit: Calefacción, Refrigeración, Apagado y Auto (véase la personalización de los modos en la configuración del dispositivo)|
 |Info/Termostato de temperatura exterior|`NO se usa`|N/A|
 |Info/Temperatura Ambiente del Termostato|`NO`|-50 → 100|
 |Info/Temperatura de Consigna del Termostato|`SÍ`|10 → 38|
@@ -477,14 +477,14 @@ Termostatos HC
 |Tipo genérico  | Obligatorio | Valores posibles |
 |---------------|:----------------:|----------------|
 |Info/Estado Termostato HC (BINARIO)|`NO`|0 = Apagado<br/>1 = Encendido<br/>Sin él, el estado encendido / apagado se deduce del modo (Apagado o no)|
-|Info/Estado Termostato HC (HUMAIN)|`NO`|'heat' o 'chauffage'<br/>'cool' o 'climatisation'<br/>otro valor = en reposo<br/>Sin él, el estado mostrado (calienta / enfría) se deduce del modo|
+|Info/Estado Termostato HC (HUMANO)|`NO`|'heat' o 'chauffage'<br/>'cool' o 'climatisation'<br/>otro valor = en reposo<br/>Sin él, el estado mostrado (calienta / enfría) se deduce del modo|
 |Info/Modo Termostato HC|`SÍ, si está asociado a un modo HomeKit`|'Aucun' o 'Thermostat' = AUTO<br/>Exactamente el nombre de un Action/Modo Termostato HC<br/> que se asocia a HEAT o COOL|
-|Action/Modo Termostato HC|`NO`|Modo que se asocia a un modo HomeKit: Calefacción, Climatizador, Apagado y Auto (véase la personalización de los modos en la configuración del dispositivo)|
+|Action/Modo Termostato HC|`NO`|Modo que se asocia a un modo HomeKit: Calefacción, Refrigeración, Apagado y Auto (véase la personalización de los modos en la configuración del dispositivo)|
 |Info/Termostato HC Temperatura ambiente|`NO`|-50 → 100|
-|Info/Punto de ajuste en caliente del termostato HC|`SÍ`|10 → 38|
-|Info/Punto de ajuste en frío del termostato HC|`SÍ`|10 → 38|
-|Action/Punto de ajuste en caliente del termostato HC|`SÍ`|10 → 38<br/>(o el mín./máx. del comando de acción si están definidos)|
-|Action/Punto de ajuste en frío del termostato HC|`SÍ`|10 → 38<br/>(o el mín./máx. del comando de acción si están definidos)|
+|Info/Termostato HC consigna Calor|`SÍ`|10 → 38|
+|Info/Termostato HC consigna Frío|`SÍ`|10 → 38|
+|Action/Termostato HC consigna Calor|`SÍ`|10 → 38<br/>(o el mín./máx. del comando de acción si están definidos)|
+|Action/Termostato HC consigna Frío|`SÍ`|10 → 38<br/>(o el mín./máx. del comando de acción si están definidos)|
 |Info/Bloqueo del termostato HC|`NO`|0 = No bloqueado<br/>1 = Bloqueado|
 |Action/Bloqueo del termostato HC|`SÍ, si hay Info/Bloqueo`|N/A|
 |Action/Desbloqueo del termostato HC|`SÍ, si hay Info/Bloqueo`|N/A|
@@ -506,27 +506,27 @@ Altavoces (solo Eve)
 
 |Tipo genérico  | Obligatorio | Valores posibles |
 |---------------|:----------------:|----------------|
-|Info/Silenciar el altavoz|`NO`|1 = Sin sonido<br/>0 = Con sonido|
-|Action/Silenciar el altavoz|`Si no hay Toggle`|Ref. a Info/Silenciar el altavoz|
-|Action/Altavoz UnMute|`Si no hay Toggle`|Ref. a Info/Silenciar el altavoz|
-|Action/Silenciamiento del altavoz|`Si está solo`|Ref. a Info/Silenciar el altavoz|
-|Info/Volumen del altavoz|`SÍ`|%|
-|Action/Volumen del altavoz|`SÍ`|Ref. a Info/Volumen del altavoz|
+|Info/Altavoz Silenciar|`NO`|1 = Sin sonido<br/>0 = Con sonido|
+|Action/Altavoz Silenciar|`Si no hay Toggle`|Ref. a Info/Altavoz Silenciar|
+|Action/Altavoz Quitar silencio|`Si no hay Toggle`|Ref. a Info/Altavoz Silenciar|
+|Action/Altavoz Alternar silencio|`Si está solo`|Ref. a Info/Altavoz Silenciar|
+|Info/Altavoz Volumen|`SÍ`|%|
+|Action/Altavoz Volumen|`SÍ`|Ref. a Info/Altavoz Volumen|
 
 Multimedia (solo Eve)
 -----------------------------
 
 |Tipo genérico  | Obligatorio | Valores posibles |
 |---------------|:----------------:|----------------|
-|Info/Volumen|`SÍ`|Igual que Info/Volumen del altavoz|
-|Action/Volumen|`SÍ`|Ref. a Info/Volumen<br/>Igual que Action/Volumen del altavoz|
+|Info/Volumen|`SÍ`|Igual que Info/Altavoz Volumen|
+|Action/Volumen|`SÍ`|Ref. a Info/Volumen<br/>Igual que Action/Altavoz Volumen|
 
 Interruptor programable multivalor
 --------
 
 |Tipo genérico  | Obligatorio | Valores posibles |
 |---------------|:----------------:|----------------|
-|Info/Interruptor programable(multi-valor)|`NO`|Valores correspondientes<br/>(una columna por botón)<br/>Separar con ;|
+|Info/Interruptor programable (multi-valor)|`NO`|Valores correspondientes<br/>(una columna por botón)<br/>Separar con ;|
 
 Interruptores programables binarios
 --------
@@ -552,11 +552,11 @@ Genérico/Medio ambiente/Tiempo
 |Info/Presencia|`NO`|0 = Sin movimiento<br/>1 = Movimiento|
 |Info/Humedad|`NO`|%|
 |Info/CO2 (ppm)|`NO`|PPM|
-|Info/Índice meteorológico UV|`NO`|Genérico (solo Eve)|
+|Info/Tiempo Índice UV|`NO`|Genérico (solo Eve)|
 |Info/Radiación UV|`NO`|Índice UV (solo Eve)|
-|Info/Lluvia meteorológica|`NO`|0 = Sin lluvia<br/>1 = Lluvia<br/>(solo Eve)|
-|Info/Nieve meteorológica|`NO`|0 = Sin nieve<br/>1 = Nieve<br/>(solo Eve)|
-|Info/Visibilidad meteorológica|`NO`|Genérico (solo Eve)|
+|Info/Tiempo Lluvia|`NO`|0 = Sin lluvia<br/>1 = Lluvia<br/>(solo Eve)|
+|Info/Tiempo Nieve|`NO`|0 = Sin nieve<br/>1 = Nieve<br/>(solo Eve)|
+|Info/Tiempo Visibilidad|`NO`|Genérico (solo Eve)|
 |Info/Potencía Electrica|`NO`|Vatios (solo Eve), se acepta un valor negativo (inyección solar)<br/><br/>*debe añadirse a un dispositivo existente*<br/>*No como único comando de un dispositivo*|
 |Info/Consumo de Energia|`NO`|kWh (solo Eve)<br/><br/>*debe añadirse a un dispositivo existente*<br/>*No como único comando de un dispositivo*|
 |Info/Temperatura|`NO`|-270 → 100 °C (límites de HomeKit)|
@@ -810,9 +810,9 @@ Preguntas frecuentes
 
 **-> ¡Mi dispositivo no aparece en Homebridge!**
 
->Compruebe que la casilla "Enviado a Homebridge" está marcada en la configuración de la habitación del complemento Homebridge.
+>Compruebe que la casilla "Enviar a Homebridge" está marcada en la configuración de la habitación del complemento Homebridge.
 
-**-> ¡La casilla "Enviado a Homebridge" está marcada, pero mi dispositivo sigue sin aparecer!**
+**-> ¡La casilla "Enviar a Homebridge" está marcada, pero mi dispositivo sigue sin aparecer!**
 
 >Compruebe en la configuración de su dispositivo que está activado y en una habitación.
 
@@ -1459,7 +1459,7 @@ Complemento "Thermostat"
 
 ### Configuración #
 
-Hay que configurar los modos "Calefacción", "Climatizador", "Apagado" y "Auto": asigne un modo del complemento "Thermostat" a cada modo de HomeKit.
+Hay que configurar los modos "Calefacción", "Refrigeración", "Apagado" y "Auto": asigne un modo del complemento "Thermostat" a cada modo de HomeKit.
 
 Para "Apagado", se propone automáticamente el comando cuyo nombre significa parada (Off, Arrêt, Éteint, Stop…); se puede elegir otro. Sin comando para "Apagado", "Apagado" en Casa no hace nada (se escribe un aviso en el registro).
 
@@ -1502,7 +1502,7 @@ Complemento "Alarme" (alarma)
 
 ### Configuración #
 
-En HomeKit, la función de alarma tiene 4 modos: "Desactivada", "Noche", "Remotamente" (ausente) y "Domicilio".
+En HomeKit, la función de alarma tiene 4 modos: "Desactivada", "Noche", "Fuera de casa" y "Domicilio".
 
 ![alarme](../images/alarme.png)
 ![alarmeeve](../images/alarmeeve.png)
@@ -1567,7 +1567,7 @@ El complemento del tiempo es compatible con las apps Casa y Eve. Sin embargo, Ca
 
 ![config-meteo](../images/config-meteo.png)
 
-Para activar el complemento del tiempo, basta con marcar la casilla "Enviado a Homebridge". La configuración se hace sola.
+Para activar el complemento del tiempo, basta con marcar la casilla "Enviar a Homebridge". La configuración se hace sola.
 
 ![meteo-eve](../images/meteo-eve.png)
 ![meteo-home](../images/meteo-home.png)

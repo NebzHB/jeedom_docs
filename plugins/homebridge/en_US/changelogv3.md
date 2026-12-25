@@ -80,7 +80,7 @@ Changelog
 	* Shutter State Horizontal Tilt (Homebridge)
 	* Shutter Slider Horizontal Tilt (Homebridge)
 	* Shutter State Vertical Tilt (Homebridge)
-	* Shutter Slider Verticale Tilt (Homebridge)
+	* Shutter Slider Vertical Tilt (Homebridge)
 * "scheduledBackupDisable" in config-ui-x: jeedom takes care of the backup, no need for it.
 * Better fix for the NodeJS prefix problems.
 * Fixed a command order problem for automatic Shutters and Windows.
@@ -596,7 +596,7 @@ v1.0.16
 * Removed the Regenerate the configuration file button: no longer needed; when you save the configuration, the file is regenerated automatically and the daemon restarted.
 * Removed the Clear cache button: no longer needed; devices are deleted individually.
 
->If you still have a problem with a device: untick "Send in Homebridge" | restart the daemon | tick "Send in Homebridge" | restart the daemon: it is recreated cleanly (and in Home's default room).
+>If you still have a problem with a device: untick "Send to Homebridge" | restart the daemon | tick "Send to Homebridge" | restart the daemon: it is recreated cleanly (and in Home's default room).
 
 * Added warnings and caution messages when you get close to the fateful number of 100 accessories sent to Homebridge (HomeKit does not support more than 100 accessories).
 * When the daemon starts, checks that avahi-daemon and dbus are running; if not, starts them.
