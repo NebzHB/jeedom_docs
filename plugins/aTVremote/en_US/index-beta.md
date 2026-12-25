@@ -116,7 +116,8 @@ The **Pairing** line for the device indicates its overall status: **Paired** onl
 3. For each protocol, Apple TV displays a **4-digit code**: enter it into Jeedom (on your phone, the numeric keypad opens and the code is validated after the 4th digit).
 4. The keys are saved, and the connection is automatically reestablished without restarting the daemon. If the Apple TV was still turned off (immediately after detection), it is turned on and made visible.
 
-![Pairing Wizard, AirPlay step](../images/appairage-airplay.png) ![Pairing Wizard, Companion step](../images/appairage-companion.png)
+![Pairing Wizard, AirPlay step](../images/appairage-airplay.png)
+![Pairing Wizard, Companion step](../images/appairage-companion.png)
 
 If the code does not appear: make sure the TV is displaying the Apple TV and check the Apple TV's AirPlay settings (see the "Prerequisites" section). The code remains valid for about 3 minutes; the **New Code** button generates a new one. Once everything is paired, the button changes to **Re-pair**.
 
@@ -125,7 +126,8 @@ If the code does not appear: make sure the TV is displaying the Apple TV and che
 The HomePod widget
 =================
 
-![HomePod widget playing](../images/homepod-widget.png) ![HomePod widget info panel, showing “Playing via”](../images/homepod-info.png)
+![HomePod widget playing](../images/homepod-widget.png)
+![HomePod widget info panel, showing “Playing via”](../images/homepod-info.png)
 
 - **Cover art** for the track on a blurred background. It remains on screen when playback stops (Playback resumes this track).
 - **Progress bar** below the cover; when you hover over it: position, duration, percentage, and time remaining.
@@ -141,7 +143,8 @@ The HomePod widget
 The Apple TV widget
 ==================
 
-![Apple TV widget playing](../images/atv-widget.png) ![Apple TV Apps panel](../images/atv-apps.png)
+![Apple TV widget playing](../images/atv-widget.png)
+![Apple TV Apps panel](../images/atv-apps.png)
 
 - The height of **two HomePod widgets** stacked on top of each other, so they line up with them on the Dashboard.
 - **Album art** for the track on a blurred background, with the **remote control** over it (arrows when hovering, selection in the center). In the bottom right corner of the cover art, the **Apple icon** opens the track in Apple Music (only for Apple Music tracks, not for movies or TV shows), and the **Spotify icon** opens it in Spotify for Spotify tracks.
@@ -232,7 +235,8 @@ The **Outputs** panel in the Apple TV (4th generation and later) and HomePod wid
 - **HomePod stereo pair**: It plays as a single speaker; both HomePods are selected or deselected together, and adding or removing one adds or removes the pair. A pair often rejects the first attempt to add a speaker: the plugin tries again once. The widget for a HomePod in a pair displays a **chain** icon in the lower-right corner, with the other HomePod in the pair shown in a tooltip, and both widgets play the same song. A pair created or dissolved in the Home app is reflected immediately;
 - A HomePod that receives audio from another device (“Playing via …”) cannot create its own group: its control panel displays and adjusts the output of that device (for example, “Apple TV test · TV (HDMI)” at the top), just like on the iPhone. The same applies to its output commands.
 
-![Apple TV Outputs panel: two HomePods checked with their volume levels](../images/atv-outputs.png) ![Apple TV Outputs panel with Home Theater: Home Theater line still checked](../images/atv-outputs-home-theater.png)
+![Apple TV Outputs panel: two HomePods checked with their volume levels](../images/atv-sorties.png)
+![Apple TV Outputs panel with Home Theater: Home Theater line still checked](../images/atv-sorties-home-cinema.png)
 
 HomePods linked to an Apple TV (Home Theater, Default Audio Output) are not listed separately: they form the **Home Theater** or **Default Output** line, which is always checked. They also cannot be removed using scenario commands. They are reserved for their Apple TV: the Home Theater plays only as a single destination, and its HomePods do not appear in the Outputs panels or in the controls for other devices. A HomePod appears in the lists as soon as the plugin has connected to it for the first time. The same actions are available as commands for scenarios (see “Multiroom in Scenarios” below).
 

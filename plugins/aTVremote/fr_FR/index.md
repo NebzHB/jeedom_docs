@@ -116,7 +116,8 @@ La ligne **Appairage** de l'équipement indique l'état global : **Appairée** s
 3. Pour chaque protocole, l'Apple TV affiche un **code à 4 chiffres** : saisissez-le dans Jeedom (sur téléphone, le clavier numérique s'ouvre et le code est validé au 4e chiffre).
 4. Les clés sont enregistrées et la connexion est relancée automatiquement, sans redémarrer le démon. Si l'Apple TV était encore désactivée (juste après la détection), elle est activée et rendue visible.
 
-![Assistant d'appairage, étape AirPlay](../images/appairage-airplay.png) ![Assistant d'appairage, étape Companion](../images/appairage-companion.png)
+![Assistant d'appairage, étape AirPlay](../images/appairage-airplay.png)
+![Assistant d'appairage, étape Companion](../images/appairage-companion.png)
 
 Si le code ne s'affiche pas : vérifiez que la télé affiche bien l'Apple TV, et les réglages AirPlay de l'Apple TV (voir la partie « Prérequis »). Le code reste valable environ 3 minutes ; le bouton **Nouveau code** en redemande un. Quand tout est appairé, le bouton devient **Refaire l'appairage**.
 
@@ -125,7 +126,8 @@ Si le code ne s'affiche pas : vérifiez que la télé affiche bien l'Apple TV, e
 Le widget HomePod
 =================
 
-![Widget HomePod en lecture](../images/homepod-widget.png) ![Panneau Info du widget HomePod, avec « Lecture via »](../images/homepod-info.png)
+![Widget HomePod en lecture](../images/homepod-widget.png)
+![Panneau Info du widget HomePod, avec « Lecture via »](../images/homepod-info.png)
 
 - **Pochette** du morceau sur un fond flouté. Elle est gardée quand la lecture s'arrête (Lecture relance ce morceau).
 - **Barre de progression** sous la pochette ; au survol : position, durée, pourcentage et temps restant.
@@ -141,7 +143,8 @@ Le widget HomePod
 Le widget Apple TV
 ==================
 
-![Widget Apple TV en lecture](../images/atv-widget.png) ![Panneau Apps de l'Apple TV](../images/atv-apps.png)
+![Widget Apple TV en lecture](../images/atv-widget.png)
+![Panneau Apps de l'Apple TV](../images/atv-apps.png)
 
 - De la hauteur de **deux widgets HomePod** l'un sur l'autre, pour s'aligner avec eux sur le Dashboard.
 - **Pochette** du morceau sur un fond flouté, avec la **télécommande** par-dessus (flèches au survol, sélection au centre). En bas à droite de la pochette, l'**icône Apple** ouvre le morceau dans Apple Music (seulement pour un morceau d'Apple Music, pas pour un film ou une série), et l'**icône Spotify** l'ouvre dans Spotify pour un morceau de Spotify.
@@ -232,7 +235,8 @@ Le panneau **Sorties** des widgets Apple TV (4 et plus) et HomePod choisit les H
 - **paire stéréo** de HomePod : elle joue comme une seule enceinte ; ses deux HomePod sont cochés ou décochés ensemble, et ajouter ou retirer l'un ajoute ou retire la paire. Une paire refuse souvent le premier ajout : le plugin réessaie une fois. Le widget d'un HomePod en paire affiche une **chaîne** en bas à droite, avec l'autre HomePod de la paire en infobulle, et les deux widgets affichent le même morceau. Une paire créée ou défaite dans l'app Maison est vue tout de suite ;
 - un HomePod qui reçoit le son d'un autre appareil (« Lecture via … ») ne peut pas créer son propre groupe : son panneau affiche et règle la sortie de cet appareil (par exemple « AppleTV test · Télévision (HDMI) » en tête), comme sur l'iPhone. Ses commandes de sorties aussi.
 
-![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png) ![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)
+![Panneau Sorties d'une Apple TV : deux HomePod cochés avec leur volume](../images/atv-sorties.png)
+![Panneau Sorties d'une Apple TV avec Home Cinéma : ligne Home Cinéma toujours cochée](../images/atv-sorties-home-cinema.png)
 
 Les HomePod liés à une Apple TV (Home Cinéma, sortie audio par défaut) ne sont pas proposés séparément : ils forment la ligne **Home Cinéma** ou **Sortie par défaut**, toujours cochée. Ils ne peuvent pas non plus être retirés par les commandes de scénario. Ils sont réservés à leur Apple TV : le Home Cinéma ne joue que comme une seule destination, ses HomePod n'apparaissent pas dans les panneaux Sorties ni les commandes des autres appareils. Un HomePod apparaît dans les listes dès que le plugin s'y est connecté une première fois. Les mêmes actions existent en commandes pour les scénarios (voir « Multiroom dans les scénarios » ci-dessous).
 
