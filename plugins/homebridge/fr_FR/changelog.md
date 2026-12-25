@@ -14,7 +14,7 @@ En Beta
 
 **Nouveautés :**
 
-- Un historique garde les accessoires ajoutés, retirés ou recréés dans Maison à chaque démarrage, avec la date et la raison (décoché, désactivé, nom changé…). Il est dans le DebugInfo et dans le log *homebridge_historique*.
+- Un historique garde, à chaque démarrage, ce qui a changé et qui peut agir sur Homebridge : accessoires ajoutés, retirés ou recréés dans Maison, types génériques, réglages, configuration et versions. Il est dans le DebugInfo et dans le log *homebridge_historique*.
 
 **Corrections :**
 

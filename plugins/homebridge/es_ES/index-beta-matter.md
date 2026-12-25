@@ -101,7 +101,11 @@ Estos archivos pueden ser necesarios si el complemento no funciona bien.
 
 * Homebridge_start: contiene el registro de la creación de los dispositivos en HomeKit; puede indicarle por qué un dispositivo no aparece, o aparece mal, en HomeKit
 
-* Homebridge_historique: guarda la fecha y el motivo de cada accesorio añadido, retirado o recreado en Casa al iniciar el demonio (desmarcado, desactivado, nombre cambiado…). Ayuda a entender por qué un accesorio ha salido de su habitación o de una automatización. Es solo informativo: las habitaciones y las automatizaciones las guarda Apple, el complemento no puede restaurarlas. También se muestra en DebugInfo, lo más reciente primero.
+* Homebridge_historique: guarda, de un inicio del demonio a otro, la fecha de lo que ha cambiado y puede afectar a Homebridge. Ayuda a entender por qué un accesorio ha salido de su habitación o ya no funciona como antes. También se muestra en DebugInfo, lo más reciente primero.
+  * Accesorios añadidos, retirados o recreados en Casa, con el motivo (desmarcado, desactivado, nombre cambiado…).
+  * Tipos genéricos, ajustes de los comandos (inversión, mínimo, máximo…) y ajustes de la ventana de la habitación (garaje, calidad del aire, botones, modos…).
+  * Configuración del complemento (sin los códigos ni las contraseñas) y versiones instaladas.
+  * Es solo informativo: las habitaciones y las automatizaciones las guarda Apple, el complemento no puede restaurarlas. Los valores de los comandos no están aquí, están en el historial de Jeedom.
 
 * DebugInfo: no es realmente un registro, sino información de depuración que puede ayudar a diagnosticar su problema. Para obtenerla, ponga los registros del demonio en "Debug" o "Info" y actualice la ventana (F5). Junto a "Configuración", en el complemento Homebridge, aparece el icono DebugInfo. Basta con hacer clic en él.
   * Arriba, un resumen recoge el estado del banner de la página de configuración (problemas, versiones, número de accesorios).

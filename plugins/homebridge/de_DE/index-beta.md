@@ -99,7 +99,11 @@ Diese Dateien können bei einer Fehlfunktion des Plugins nötig sein.
 
 * Homebridge_start: enthält das Protokoll der Geräteerstellung in HomeKit und kann zeigen, warum ein Gerät in HomeKit nicht oder nicht richtig erscheint
 
-* Homebridge_historique: hält Datum und Grund für jedes Zubehör fest, das beim Start des Daemons in „Home“ hinzugefügt, entfernt oder neu erstellt wurde (abgewählt, deaktiviert, Name geändert…). So lässt sich nachvollziehen, warum ein Zubehör seinen Raum oder eine Automation verlassen hat. Er dient nur zur Information: Räume und Automationen werden von Apple gespeichert, das Plugin kann sie nicht wiederherstellen. Er wird auch in DebugInfo angezeigt, das Neueste zuerst.
+* Homebridge_historique: hält von einem Start des Daemons zum nächsten das Datum der Änderungen fest, die sich auf Homebridge auswirken können. So lässt sich nachvollziehen, warum ein Zubehör seinen Raum verlassen hat oder nicht mehr wie vorher funktioniert. Er wird auch in DebugInfo angezeigt, das Neueste zuerst.
+  * In „Home“ hinzugefügtes, entferntes oder neu erstelltes Zubehör, mit dem Grund (abgewählt, deaktiviert, Name geändert…).
+  * Generische Typen, Einstellungen der Befehle (Invertierung, Minimum, Maximum…) und Einstellungen im Fenster des Raums (Garage, Luftqualität, Tasten, Modi…).
+  * Konfiguration des Plugins (ohne Codes und Passwörter) und installierte Versionen.
+  * Er dient nur zur Information: Räume und Automationen werden von Apple gespeichert, das Plugin kann sie nicht wiederherstellen. Die Werte der Befehle stehen nicht darin, sie sind im Verlauf von Jeedom.
 
 * DebugInfo: Das ist eigentlich kein Log, sondern Debug-Informationen, die bei der Diagnose Ihres Problems helfen können. Stellen Sie dazu die Daemon-Logs auf "Debug" oder "Info" und aktualisieren Sie das Fenster (F5). Neben "Konfiguration" erscheint dann im Homebridge-Plugin das Symbol DebugInfo. Klicken Sie einfach darauf.
   * Oben fasst eine Übersicht den Stand des Banners der Konfigurationsseite zusammen (Probleme, Versionen, Anzahl des Zubehörs).

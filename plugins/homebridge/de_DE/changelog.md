@@ -14,7 +14,7 @@ In der Beta
 
 **Neu:**
 
-- Ein Verlauf hält fest, welches Zubehör bei jedem Start in „Home“ hinzugefügt, entfernt oder neu erstellt wurde, mit Datum und Grund (abgewählt, deaktiviert, Name geändert…). Er steht in DebugInfo und im Log *homebridge_historique*.
+- Bei jedem Start hält ein Verlauf fest, was sich geändert hat und sich auf Homebridge auswirken kann: in „Home“ hinzugefügtes, entferntes oder neu erstelltes Zubehör, generische Typen, Einstellungen, Konfiguration und Versionen. Er steht in DebugInfo und im Log *homebridge_historique*.
 
 **Korrekturen:**
 

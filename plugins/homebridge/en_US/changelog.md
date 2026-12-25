@@ -14,7 +14,7 @@ In Beta
 
 **New:**
 
-- A history keeps the accessories added, removed or recreated in Home at each startup, with the date and the reason (unticked, disabled, name changed…). It is in DebugInfo and in the *homebridge_historique* log.
+- At each startup, a history keeps what has changed and can affect Homebridge: accessories added, removed or recreated in Home, generic types, settings, configuration and versions. It is in DebugInfo and in the *homebridge_historique* log.
 
 **Fixes:**
 

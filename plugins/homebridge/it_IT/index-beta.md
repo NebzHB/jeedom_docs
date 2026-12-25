@@ -99,7 +99,11 @@ Questi file possono servire in caso di malfunzionamento del plugin.
 
 * Homebridge_start: contiene il log della creazione dei dispositivi in HomeKit; può indicarvi perché un dispositivo non appare, o appare male, in HomeKit
 
-* Homebridge_historique: conserva la data e il motivo di ogni accessorio aggiunto, rimosso o ricreato in Casa all'avvio del demone (deselezionato, disattivato, nome cambiato…). Aiuta a capire perché un accessorio ha lasciato la sua stanza o un'automazione. È solo indicativo: le stanze e le automazioni sono salvate da Apple, il plugin non può ripristinarle. È mostrato anche in DebugInfo, dal più recente.
+* Homebridge_historique: conserva, da un avvio del demone all'altro, la data di ciò che è cambiato e può influire su Homebridge. Aiuta a capire perché un accessorio ha lasciato la sua stanza o non funziona più come prima. È mostrato anche in DebugInfo, dal più recente.
+  * Accessori aggiunti, rimossi o ricreati in Casa, con il motivo (deselezionato, disattivato, nome cambiato…).
+  * Tipi generici, impostazioni dei comandi (inversione, minimo, massimo…) e impostazioni della finestra della stanza (garage, qualità dell'aria, pulsanti, modalità…).
+  * Configurazione del plugin (senza codici né password) e versioni installate.
+  * È solo indicativo: le stanze e le automazioni sono salvate da Apple, il plugin non può ripristinarle. I valori dei comandi non ci sono, si trovano nella cronologia di Jeedom.
 
 * DebugInfo: non è un vero e proprio log, ma informazioni di debug che possono aiutare a diagnosticare il problema. Per ottenerle, impostate i log del demone su "Debug" o "Info", poi aggiornate la finestra (F5). Accanto a "Configurazione", nel plugin Homebridge, appare l'icona DebugInfo. Basta cliccarci sopra.
   * In alto, un riepilogo riprende lo stato del banner della pagina di configurazione (problemi, versioni, numero di accessori).

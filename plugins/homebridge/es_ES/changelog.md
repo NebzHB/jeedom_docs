@@ -14,7 +14,7 @@ En beta
 
 **Novedades:**
 
-- Un historial guarda los accesorios añadidos, retirados o recreados en Casa en cada inicio, con la fecha y el motivo (desmarcado, desactivado, nombre cambiado…). Está en DebugInfo y en el registro *homebridge_historique*.
+- En cada inicio, un historial guarda lo que ha cambiado y puede afectar a Homebridge: accesorios añadidos, retirados o recreados en Casa, tipos genéricos, ajustes, configuración y versiones. Está en DebugInfo y en el registro *homebridge_historique*.
 
 **Correcciones:**
 

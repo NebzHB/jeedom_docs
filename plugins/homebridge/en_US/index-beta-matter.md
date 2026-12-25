@@ -101,7 +101,11 @@ These files may be needed if the plugin is not working properly.
 
 * Homebridge_start: contains the log of device creation in HomeKit; it can tell you why a device does not appear, or not correctly, in HomeKit
 
-* Homebridge_historique: keeps the date and the reason of each accessory added, removed or recreated in Home when the daemon starts (unticked, disabled, name changed…). It helps you understand why an accessory left its room or an automation. It is for information only: rooms and automations are stored by Apple, the plugin cannot restore them. It is also shown in DebugInfo, most recent first.
+* Homebridge_historique: keeps, from one daemon start to the next, the date of what has changed and can affect Homebridge. It helps you understand why an accessory left its room or no longer works as before. It is also shown in DebugInfo, most recent first.
+  * Accessories added, removed or recreated in Home, with the reason (unticked, disabled, name changed…).
+  * Generic types, command settings (inversion, minimum, maximum…) and settings of the room window (garage, air quality, buttons, modes…).
+  * Plugin configuration (without codes or passwords) and installed versions.
+  * It is for information only: rooms and automations are stored by Apple, the plugin cannot restore them. Command values are not in it, they are in Jeedom's own history.
 
 * DebugInfo: this is not really a log but debugging information that can help diagnose your problem. To get it, set the daemon logs to "Debug" or "Info", then refresh the window (F5). The DebugInfo icon then appears next to "Configuration" in the Homebridge plugin. Just click it.
   * At the top, a summary repeats the state of the banner of the configuration page (problems, versions, number of accessories).

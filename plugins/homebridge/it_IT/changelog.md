@@ -14,7 +14,7 @@ In beta
 
 **Novità:**
 
-- Una cronologia conserva gli accessori aggiunti, rimossi o ricreati in Casa a ogni avvio, con la data e il motivo (deselezionato, disattivato, nome cambiato…). Si trova in DebugInfo e nel log *homebridge_historique*.
+- A ogni avvio, una cronologia conserva ciò che è cambiato e può influire su Homebridge: accessori aggiunti, rimossi o ricreati in Casa, tipi generici, impostazioni, configurazione e versioni. Si trova in DebugInfo e nel log *homebridge_historique*.
 
 **Correzioni:**
 
