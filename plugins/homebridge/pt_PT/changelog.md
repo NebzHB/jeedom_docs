@@ -21,6 +21,8 @@ Em beta
 - Válvulas: a duração definida na Casa é agora enviada para o Jeedom (*Action/Válvula genérica Tempo*).
 - Altifalantes: o silêncio segue o estado do Jeedom, e silenciar já não atua sobre o volume quando existe um comando para isso.
 - Termóstatos HC: quando um cenário define as duas temperaturas ao mesmo tempo, o Jeedom recebe agora ambas.
+- Lâmpadas: quando um cenário define o brilho e a temperatura da cor ao mesmo tempo, o Jeedom recebe agora ambos. O mesmo se aplica às duas inclinações de um estore.
+- Lâmpadas: depois de ajustar o brilho na Casa, as alterações feitas a seguir a partir do Jeedom voltam a chegar à Casa. Bastava uma única lâmpada com iluminação adaptativa para as bloquear em todas.
 
 **Idiomas:**
 

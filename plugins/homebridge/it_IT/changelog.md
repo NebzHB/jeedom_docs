@@ -21,6 +21,8 @@ In beta
 - Valvole: la durata impostata in Casa viene ora inviata a Jeedom (*Action/Valvola generica Durata*).
 - Altoparlanti: il muto segue lo stato di Jeedom, e togliere l'audio non agisce più sul volume quando esiste un comando apposito.
 - Termostati HC: quando una scena imposta i due setpoint contemporaneamente, Jeedom ora li riceve entrambi.
+- Lampade: quando una scena imposta contemporaneamente la luminosità e la temperatura del colore, Jeedom ora le riceve entrambe. Lo stesso vale per le due inclinazioni di una tapparella.
+- Lampade: dopo una regolazione della luminosità in Casa, le modifiche fatte in seguito da Jeedom arrivano di nuovo in Casa. Bastava una sola lampada con l'illuminazione adattiva per bloccarle su tutte.
 
 **Lingue:**
 
