@@ -9,6 +9,24 @@ If nothing is mentioned, it is probably a small update for spelling, translation
 Changelog
 =========
 
+In Beta
+----------
+
+**Fixes:**
+
+- A device that causes an error at startup no longer prevents the others from working. It is left aside and its error is shown in red in the window of its room. If it was already in Home, it stays there with "No Response" until the error is fixed: it keeps its room and its automations.
+- Shutters with a binary state (open / closed): Home follows the position again when the shutter is moved from Jeedom.
+- Programmable switches: double and long presses are no longer taken for single presses. A "Multi-Value" button that was never set up uses the default values (0 single, 1 double, 2 long).
+- Doorbell: it no longer rings a second time when its state goes back to 0.
+- Valves: the duration set in Home is now sent to Jeedom (*Action/Generic valve Duration*).
+- Speakers: mute follows Jeedom's state, and muting no longer acts on the volume when there is a command for it.
+- HC thermostats: when a scene sets both setpoints at the same time, Jeedom now receives both.
+
+**Languages:**
+
+- The documentation and the changelog now exist in English, German, Spanish, Italian and Portuguese, and open in Jeedom's language.
+- Plugin translations corrected in these five languages. In Italian, the configuration page and the room window work again.
+
 23-12-2026
 ----------
 

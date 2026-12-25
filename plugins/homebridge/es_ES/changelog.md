@@ -9,6 +9,24 @@ Si no se indica nada, probablemente se trate de una pequeña actualización de o
 Registro de cambios
 =========
 
+En beta
+----------
+
+**Correcciones:**
+
+- Un dispositivo que provoca un error al iniciar ya no impide que los demás funcionen. Se deja de lado y su error se muestra en rojo en la ventana de su habitación. Si ya estaba en Casa, permanece allí «Sin respuesta» hasta que se corrija: conserva su habitación y sus automatizaciones.
+- Persianas con un estado binario (abierta / cerrada): Casa vuelve a seguir la posición cuando la persiana se mueve desde Jeedom.
+- Interruptores programables: las pulsaciones dobles y largas ya no se toman por pulsaciones simples. Un botón «Multi-valor» nunca configurado usa los valores predeterminados (0 simple, 1 doble, 2 larga).
+- Timbre: ya no suena una segunda vez cuando su estado vuelve a 0.
+- Válvulas: la duración ajustada en Casa se envía ahora a Jeedom (*Action/Válvula genérica Duración*).
+- Altavoces: el silencio sigue el estado de Jeedom, y silenciar ya no actúa sobre el volumen cuando existe un comando para ello.
+- Termostatos HC: cuando una escena ajusta las dos consignas a la vez, Jeedom recibe ahora ambas.
+
+**Idiomas:**
+
+- La documentación y el changelog existen ahora en inglés, alemán, español, italiano y portugués, y se abren en el idioma de Jeedom.
+- Traducciones del complemento corregidas en estos cinco idiomas. En italiano, la página de configuración y la ventana de las habitaciones vuelven a funcionar.
+
 23-12-2026
 ----------
 

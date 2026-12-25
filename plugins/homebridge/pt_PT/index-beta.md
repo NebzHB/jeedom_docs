@@ -822,6 +822,8 @@ Perguntas frequentes
 
 ![ypegelumi](../images/ypegelumi.png)
 
+>Veja o equipamento na janela da sua divisão. Se estiver a vermelho, um erro impediu a sua criação no arranque do daemon: está indicado no seu cartão. Se já estava na Casa, fica lá «Sem resposta», com a sua divisão e as suas automatizações, até à correção. Os outros equipamentos não são afetados.
+
 **-> O meu Homebridge não executa os comandos!**
 
 >É preciso ter o plugin atualizado. Verifique o tipo genérico do comando.

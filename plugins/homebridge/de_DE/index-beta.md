@@ -822,6 +822,8 @@ Häufig gestellte Fragen
 
 ![ypegelumi](../images/ypegelumi.png)
 
+>Sehen Sie sich das Gerät im Fenster seines Raums an. Ist es rot, hat ein Fehler verhindert, dass es beim Start des Daemons erstellt wird: Er steht auf seiner Karte. War es bereits in „Home“, bleibt es dort mit „Keine Antwort“, mit seinem Raum und seinen Automationen, bis der Fehler behoben ist. Die anderen Geräte sind nicht betroffen.
+
 **-> Mein Homebridge führt die Befehle nicht aus!**
 
 >Das Plugin muss auf dem neuesten Stand sein. Prüfen Sie den generischen Typ des Befehls.

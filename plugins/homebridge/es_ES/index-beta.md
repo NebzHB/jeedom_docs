@@ -822,6 +822,8 @@ Preguntas frecuentes
 
 ![ypegelumi](../images/ypegelumi.png)
 
+>Mire el dispositivo en la ventana de su habitación. Si está en rojo, un error impidió crearlo al iniciar el demonio: se indica en su tarjeta. Si ya estaba en Casa, permanece allí «Sin respuesta», con su habitación y sus automatizaciones, hasta que se corrija. Los demás dispositivos no se ven afectados.
+
 **-> ¡Mi Homebridge no ejecuta los comandos!**
 
 >Hay que tener el complemento actualizado. Compruebe el tipo genérico del comando.

@@ -822,6 +822,8 @@ FAQ
 
 ![ypegelumi](../images/ypegelumi.png)
 
+>Regardez l'équipement dans la fenêtre de sa pièce. S'il est en rouge, une erreur a empêché de le créer au démarrage du démon : elle est indiquée sur sa carte. S'il était déjà dans Maison, il y reste « Sans réponse », avec sa pièce et ses automatisations, jusqu'à la correction. Les autres équipements ne sont pas touchés.
+
 **-> J'ai mon Homebridge qui n'exécute pas les commandes !**
 
 >Il faut bien mettre à jour le plugin. Vérifiez le type générique de la commande.
