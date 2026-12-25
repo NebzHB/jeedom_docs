@@ -99,6 +99,8 @@ Diese Dateien können bei einer Fehlfunktion des Plugins nötig sein.
 
 * Homebridge_start: enthält das Protokoll der Geräteerstellung in HomeKit und kann zeigen, warum ein Gerät in HomeKit nicht oder nicht richtig erscheint
 
+* Homebridge_historique: hält Datum und Grund für jedes Zubehör fest, das beim Start des Daemons in „Home“ hinzugefügt, entfernt oder neu erstellt wurde (abgewählt, deaktiviert, Name geändert…). So lässt sich nachvollziehen, warum ein Zubehör seinen Raum oder eine Automation verlassen hat. Er dient nur zur Information: Räume und Automationen werden von Apple gespeichert, das Plugin kann sie nicht wiederherstellen. Er wird auch in DebugInfo angezeigt, das Neueste zuerst.
+
 * DebugInfo: Das ist eigentlich kein Log, sondern Debug-Informationen, die bei der Diagnose Ihres Problems helfen können. Stellen Sie dazu die Daemon-Logs auf "Debug" oder "Info" und aktualisieren Sie das Fenster (F5). Neben "Konfiguration" erscheint dann im Homebridge-Plugin das Symbol DebugInfo. Klicken Sie einfach darauf.
   * Oben fasst eine Übersicht den Stand des Banners der Konfigurationsseite zusammen (Probleme, Versionen, Anzahl des Zubehörs).
   * Jede Kategorie lässt sich per Klick aufklappen und hat eine eigene Schaltfläche zum Kopieren; die langsamsten (Avahi, Homebridge-Cache…) füllen sich einige Sekunden nach dem Öffnen.

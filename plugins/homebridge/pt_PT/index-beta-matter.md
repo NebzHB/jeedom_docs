@@ -101,6 +101,8 @@ Estes ficheiros podem ser necessários em caso de mau funcionamento do plugin.
 
 * Homebridge_start: contém o registo da criação dos equipamentos no HomeKit; pode indicar porque é que um equipamento não aparece, ou aparece mal, no HomeKit
 
+* Homebridge_historique: guarda a data e o motivo de cada acessório adicionado, retirado ou recriado na Casa no arranque do daemon (desmarcado, desativado, nome alterado…). Ajuda a perceber porque é que um acessório saiu da sua divisão ou de uma automatização. É apenas indicativo: as divisões e as automatizações são guardadas pela Apple, o plugin não as pode repor. Também é mostrado no DebugInfo, do mais recente para o mais antigo.
+
 * DebugInfo: não é propriamente um registo, mas sim informações de depuração que podem ajudar a diagnosticar o seu problema. Para as obter, ponha os registos do daemon em "Debug" ou "Info" e atualize a janela (F5). Ao lado de "Configuração", no plugin Homebridge, aparece o ícone DebugInfo. Basta clicar nele.
   * No topo, um resumo retoma o estado do banner da página de configuração (problemas, versões, número de acessórios).
   * Cada categoria abre-se com um clique e tem o seu próprio botão de cópia; as mais lentas (Avahi, cache Homebridge…) preenchem-se alguns segundos depois da abertura.

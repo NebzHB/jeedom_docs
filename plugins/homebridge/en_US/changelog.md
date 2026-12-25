@@ -12,6 +12,10 @@ Changelog
 In Beta
 ----------
 
+**New:**
+
+- A history keeps the accessories added, removed or recreated in Home at each startup, with the date and the reason (unticked, disabled, name changed…). It is in DebugInfo and in the *homebridge_historique* log.
+
 **Fixes:**
 
 - A device that causes an error at startup no longer prevents the others from working. It is left aside and its error is shown in red in the window of its room. If it was already in Home, it stays there with "No Response" until the error is fixed: it keeps its room and its automations.
@@ -23,6 +27,7 @@ In Beta
 - HC thermostats: when a scene sets both setpoints at the same time, Jeedom now receives both.
 - Lights: when a scene sets the brightness and the color temperature at the same time, Jeedom now receives both. The same goes for the two tilts of a shutter.
 - Lights: after a brightness change in Home, the changes made afterwards from Jeedom reach Home again. A single light with adaptive lighting was enough to block them for all lights.
+- The "Name changed" warning no longer appears by mistake when a scenario has the same number as a renamed device.
 
 **Languages:**
 

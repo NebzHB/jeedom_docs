@@ -12,6 +12,10 @@ Wenn nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Update 
 In der Beta
 ----------
 
+**Neu:**
+
+- Ein Verlauf hält fest, welches Zubehör bei jedem Start in „Home“ hinzugefügt, entfernt oder neu erstellt wurde, mit Datum und Grund (abgewählt, deaktiviert, Name geändert…). Er steht in DebugInfo und im Log *homebridge_historique*.
+
 **Korrekturen:**
 
 - Ein Gerät, das beim Start einen Fehler verursacht, hindert die anderen nicht mehr am Funktionieren. Es wird beiseitegelassen und sein Fehler erscheint rot im Fenster seines Raums. War es bereits in „Home“, bleibt es dort mit „Keine Antwort“, bis der Fehler behoben ist: Es behält seinen Raum und seine Automationen.
@@ -23,6 +27,7 @@ In der Beta
 - HC-Thermostate: Wenn eine Szene beide Sollwerte gleichzeitig einstellt, erhält Jeedom jetzt beide.
 - Lampen: Wenn eine Szene Helligkeit und Farbtemperatur gleichzeitig einstellt, erhält Jeedom jetzt beides. Das gilt auch für die beiden Neigungen eines Rollladens.
 - Lampen: Nach einer Helligkeitsänderung in „Home“ kommen spätere Änderungen aus Jeedom wieder in „Home“ an. Eine einzige Lampe mit adaptiver Beleuchtung reichte aus, um sie für alle Lampen zu blockieren.
+- Die Warnung „Name geändert“ erscheint nicht mehr irrtümlich, wenn ein Szenario dieselbe Nummer hat wie ein umbenanntes Gerät.
 
 **Sprachen:**
 

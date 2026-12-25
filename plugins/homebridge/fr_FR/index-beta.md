@@ -99,6 +99,8 @@ Ces fichiers peuvent être nécessaires en cas de dysfonctionnement du plugin.
 
 * Homebridge_start : Contient le log de création des équipements dans homekit, il peut vous indiquer la raison pour laquelle un équipement n'apparait pas ou pas bien dans homekit
 
+* Homebridge_historique : Garde la date et la raison de chaque accessoire ajouté, retiré ou recréé dans Maison au démarrage du démon (décoché, désactivé, nom changé…). Il aide à comprendre pourquoi un accessoire a quitté sa pièce ou une automatisation. Il est seulement indicatif : les pièces et les automatisations sont enregistrées par Apple, le plugin ne peut pas les remettre. Il est aussi affiché dans le DebugInfo, le plus récent en premier.
+
 * DebugInfo : Il ne s'agit pas vraiment d'un Log mais plutôt d'informations de debuggage qui peuvent aider à diagnostiquer votre problème.  Pour avoir ces informations, il faut passer les logs du démon en "Debug" ou en "Info" puis actualiser la fenêtre (F5). A côté de "Configuration" dans le plugin Homebridge, vous avez l'icône DebugInfo qui est apparue. Il vous suffit de cliquer dessus.
   * En haut, un résumé reprend l'état du bandeau de la page de configuration (problèmes, versions, nombre d'accessoires).
   * Chaque catégorie se déplie d'un clic et a son propre bouton de copie ; les plus lentes (Avahi, cache Homebridge…) se remplissent quelques secondes après l'ouverture.

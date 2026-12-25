@@ -99,6 +99,8 @@ Estos archivos pueden ser necesarios si el complemento no funciona bien.
 
 * Homebridge_start: contiene el registro de la creación de los dispositivos en HomeKit; puede indicarle por qué un dispositivo no aparece, o aparece mal, en HomeKit
 
+* Homebridge_historique: guarda la fecha y el motivo de cada accesorio añadido, retirado o recreado en Casa al iniciar el demonio (desmarcado, desactivado, nombre cambiado…). Ayuda a entender por qué un accesorio ha salido de su habitación o de una automatización. Es solo informativo: las habitaciones y las automatizaciones las guarda Apple, el complemento no puede restaurarlas. También se muestra en DebugInfo, lo más reciente primero.
+
 * DebugInfo: no es realmente un registro, sino información de depuración que puede ayudar a diagnosticar su problema. Para obtenerla, ponga los registros del demonio en "Debug" o "Info" y actualice la ventana (F5). Junto a "Configuración", en el complemento Homebridge, aparece el icono DebugInfo. Basta con hacer clic en él.
   * Arriba, un resumen recoge el estado del banner de la página de configuración (problemas, versiones, número de accesorios).
   * Cada categoría se despliega con un clic y tiene su propio botón de copia; las más lentas (Avahi, caché Homebridge…) se rellenan unos segundos después de abrir.

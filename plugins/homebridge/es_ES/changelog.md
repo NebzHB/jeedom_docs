@@ -12,6 +12,10 @@ Registro de cambios
 En beta
 ----------
 
+**Novedades:**
+
+- Un historial guarda los accesorios añadidos, retirados o recreados en Casa en cada inicio, con la fecha y el motivo (desmarcado, desactivado, nombre cambiado…). Está en DebugInfo y en el registro *homebridge_historique*.
+
 **Correcciones:**
 
 - Un dispositivo que provoca un error al iniciar ya no impide que los demás funcionen. Se deja de lado y su error se muestra en rojo en la ventana de su habitación. Si ya estaba en Casa, permanece allí «Sin respuesta» hasta que se corrija: conserva su habitación y sus automatizaciones.
@@ -23,6 +27,7 @@ En beta
 - Termostatos HC: cuando una escena ajusta las dos consignas a la vez, Jeedom recibe ahora ambas.
 - Lámparas: cuando una escena ajusta el brillo y la temperatura de color a la vez, Jeedom recibe ahora ambos. Lo mismo ocurre con las dos inclinaciones de una persiana.
 - Lámparas: tras ajustar el brillo en Casa, los cambios hechos después desde Jeedom vuelven a llegar a Casa. Bastaba una sola lámpara con iluminación adaptativa para bloquearlos en todas.
+- La advertencia «Nombre cambiado» ya no aparece por error cuando un escenario tiene el mismo número que un dispositivo renombrado.
 
 **Idiomas:**
 

@@ -12,6 +12,10 @@ Registo de alterações
 Em beta
 ----------
 
+**Novidades:**
+
+- Um histórico guarda os acessórios adicionados, retirados ou recriados na Casa em cada arranque, com a data e o motivo (desmarcado, desativado, nome alterado…). Está no DebugInfo e no registo *homebridge_historique*.
+
 **Correções:**
 
 - Um equipamento que provoca um erro no arranque já não impede os outros de funcionar. É deixado de lado e o seu erro aparece a vermelho na janela da sua divisão. Se já estava na Casa, fica lá «Sem resposta» até à correção: mantém a sua divisão e as suas automatizações.
@@ -23,6 +27,7 @@ Em beta
 - Termóstatos HC: quando um cenário define as duas temperaturas ao mesmo tempo, o Jeedom recebe agora ambas.
 - Lâmpadas: quando um cenário define o brilho e a temperatura da cor ao mesmo tempo, o Jeedom recebe agora ambos. O mesmo se aplica às duas inclinações de um estore.
 - Lâmpadas: depois de ajustar o brilho na Casa, as alterações feitas a seguir a partir do Jeedom voltam a chegar à Casa. Bastava uma única lâmpada com iluminação adaptativa para as bloquear em todas.
+- O aviso «Nome alterado» já não aparece por engano quando um cenário tem o mesmo número que um equipamento cujo nome mudou.
 
 **Idiomas:**
 
