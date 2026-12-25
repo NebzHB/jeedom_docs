@@ -12,6 +12,10 @@ Registro delle modifiche
 In beta
 ----------
 
+**Novità:**
+
+- A ogni avvio, una cronologia conserva ciò che è cambiato e può influire su Homebridge: accessori aggiunti, rimossi o ricreati in Casa, tipi generici, impostazioni, configurazione e versioni. Si trova in DebugInfo e nel log *homebridge_historique*.
+
 **Correzioni:**
 
 - Un dispositivo che provoca un errore all'avvio non impedisce più agli altri di funzionare. Viene lasciato da parte e il suo errore è mostrato in rosso nella finestra della sua stanza. Se era già in Casa, vi resta con «Nessuna risposta» fino alla correzione: mantiene la sua stanza e le sue automazioni.
@@ -23,6 +27,7 @@ In beta
 - Termostati HC: quando una scena imposta i due setpoint contemporaneamente, Jeedom ora li riceve entrambi.
 - Lampade: quando una scena imposta contemporaneamente la luminosità e la temperatura del colore, Jeedom ora le riceve entrambe. Lo stesso vale per le due inclinazioni di una tapparella.
 - Lampade: dopo una regolazione della luminosità in Casa, le modifiche fatte in seguito da Jeedom arrivano di nuovo in Casa. Bastava una sola lampada con l'illuminazione adattiva per bloccarle su tutte.
+- L'avviso «Nome cambiato» non appare più per errore quando uno scenario ha lo stesso numero di un dispositivo rinominato.
 
 **Lingue:**
 

@@ -101,6 +101,12 @@ Estes ficheiros podem ser necessários em caso de mau funcionamento do plugin.
 
 * Homebridge_start: contém o registo da criação dos equipamentos no HomeKit; pode indicar porque é que um equipamento não aparece, ou aparece mal, no HomeKit
 
+* Homebridge_historique: guarda, de um arranque do daemon para o outro, a data do que mudou e pode afetar o Homebridge. Ajuda a perceber porque é que um acessório saiu da sua divisão ou já não funciona como antes. Também é mostrado no DebugInfo, do mais recente para o mais antigo.
+  * Acessórios adicionados, retirados ou recriados na Casa, com o motivo (desmarcado, desativado, nome alterado…).
+  * Tipos genéricos, definições dos comandos (inversão, mínimo, máximo…) e definições da janela da divisão (garagem, qualidade do ar, botões, modos…).
+  * Configuração do plugin (sem os códigos nem as palavras-passe) e versões instaladas.
+  * É apenas indicativo: as divisões e as automatizações são guardadas pela Apple, o plugin não as pode repor. Os valores dos comandos não estão aqui, estão no histórico do Jeedom.
+
 * DebugInfo: não é propriamente um registo, mas sim informações de depuração que podem ajudar a diagnosticar o seu problema. Para as obter, ponha os registos do daemon em "Debug" ou "Info" e atualize a janela (F5). Ao lado de "Configuração", no plugin Homebridge, aparece o ícone DebugInfo. Basta clicar nele.
   * No topo, um resumo retoma o estado do banner da página de configuração (problemas, versões, número de acessórios).
   * Cada categoria abre-se com um clique e tem o seu próprio botão de cópia; as mais lentas (Avahi, cache Homebridge…) preenchem-se alguns segundos depois da abertura.

@@ -12,6 +12,10 @@ Changelog
 En Beta
 ----------
 
+**Nouveautés :**
+
+- Un historique garde, à chaque démarrage, ce qui a changé et qui peut agir sur Homebridge : accessoires ajoutés, retirés ou recréés dans Maison, types génériques, réglages, configuration et versions. Il est dans le DebugInfo et dans le log *homebridge_historique*.
+
 **Corrections :**
 
 - Un équipement qui provoque une erreur au démarrage n'empêche plus les autres de fonctionner. Il est laissé de côté et son erreur s'affiche en rouge dans la fenêtre de sa pièce. S'il était déjà dans Maison, il y reste « Sans réponse » jusqu'à la correction : il garde sa pièce et ses automatisations.
@@ -23,6 +27,7 @@ En Beta
 - Thermostats HC : quand une scène règle les deux consignes en même temps, Jeedom reçoit maintenant les deux.
 - Lampes : quand une scène règle la luminosité et la température de couleur en même temps, Jeedom reçoit maintenant les deux. Pareil pour les deux inclinaisons d'un volet.
 - Lampes : après un réglage de luminosité dans Maison, les changements faits ensuite depuis Jeedom arrivent à nouveau dans Maison. Une seule lampe avec l'éclairage adaptatif suffisait à les bloquer pour toutes.
+- L'avertissement « Nom changé » n'apparaît plus par erreur quand un scénario a le même numéro qu'un équipement renommé.
 
 **Langues :**
 
