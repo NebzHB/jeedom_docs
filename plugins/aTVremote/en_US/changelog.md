@@ -8,6 +8,9 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 
 # Changelog
 
+## 22-12-2026
+- Home Theater on an Apple TV: it is no longer lost while the Apple TV is receiving music via AirPlay from an iPhone or a Mac. Previously, its HomePods reappeared during playback (widgets, audio outputs, volume)
+
 ## 18-12-2026
 - homepTalk ads: At the end of an ad, only true music (or a video) that was playing beforehand resumes. An ad or sound that was playing just before (for example, sent by another Jeedom, or a notification lasting a few seconds) no longer causes the HomePod’s music to restart
 - Multiple Jeedom devices on the same HomePod: An announcement interrupted by audio from another Jeedom (or an iPhone, Mac, etc.) is replayed from the beginning as soon as the HomePod is free, for up to 30 seconds. Whatever was playing before the announcement resumes once the other one is finished, without interrupting it. A radio broadcast interrupted by an announcement from another Jeedom then resumes
