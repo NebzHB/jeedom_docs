@@ -20,6 +20,7 @@ En Beta
 - Sonnette : elle ne sonne plus une deuxième fois quand son état revient à 0.
 - Vannes : la durée réglée dans Maison est maintenant envoyée à Jeedom (*Action/Valve générique Durée*).
 - Haut-parleurs : le son coupé suit l'état de Jeedom, et couper le son n'agit plus sur le volume quand il existe une commande pour cela.
+- Thermostats HC : quand une scène règle les deux consignes en même temps, Jeedom reçoit maintenant les deux.
 
 **Langues :**
 

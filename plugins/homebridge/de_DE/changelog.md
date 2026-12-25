@@ -20,6 +20,7 @@ In der Beta
 - Türklingel: Sie klingelt nicht mehr ein zweites Mal, wenn ihr Zustand auf 0 zurückgeht.
 - Ventile: Die in „Home“ eingestellte Dauer wird jetzt an Jeedom gesendet (*Action/Generisches Ventil Dauer*).
 - Lautsprecher: Die Stummschaltung folgt dem Zustand in Jeedom, und Stummschalten verändert die Lautstärke nicht mehr, wenn es dafür einen Befehl gibt.
+- HC-Thermostate: Wenn eine Szene beide Sollwerte gleichzeitig einstellt, erhält Jeedom jetzt beide.
 
 **Sprachen:**
 

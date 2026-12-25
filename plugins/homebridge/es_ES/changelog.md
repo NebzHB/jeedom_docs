@@ -20,6 +20,7 @@ En beta
 - Timbre: ya no suena una segunda vez cuando su estado vuelve a 0.
 - Válvulas: la duración ajustada en Casa se envía ahora a Jeedom (*Action/Válvula genérica Duración*).
 - Altavoces: el silencio sigue el estado de Jeedom, y silenciar ya no actúa sobre el volumen cuando existe un comando para ello.
+- Termostatos HC: cuando una escena ajusta las dos consignas a la vez, Jeedom recibe ahora ambas.
 
 **Idiomas:**
 

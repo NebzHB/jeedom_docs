@@ -20,6 +20,7 @@ In beta
 - Campanello: non suona più una seconda volta quando il suo stato torna a 0.
 - Valvole: la durata impostata in Casa viene ora inviata a Jeedom (*Action/Valvola generica Durata*).
 - Altoparlanti: il muto segue lo stato di Jeedom, e togliere l'audio non agisce più sul volume quando esiste un comando apposito.
+- Termostati HC: quando una scena imposta i due setpoint contemporaneamente, Jeedom ora li riceve entrambi.
 
 **Lingue:**
 

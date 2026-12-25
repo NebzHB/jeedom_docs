@@ -20,6 +20,7 @@ In Beta
 - Doorbell: it no longer rings a second time when its state goes back to 0.
 - Valves: the duration set in Home is now sent to Jeedom (*Action/Generic valve Duration*).
 - Speakers: mute follows Jeedom's state, and muting no longer acts on the volume when there is a command for it.
+- HC thermostats: when a scene sets both setpoints at the same time, Jeedom now receives both.
 
 **Languages:**
 

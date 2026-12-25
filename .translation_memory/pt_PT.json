@@ -1596,6 +1596,7 @@
     "Thermostat : les modes Éteint et Auto proposés automatiquement dans la fenêtre de la pièce sont appliqués même sans sauvegarder.": "Termóstato: os modos Desligado e Auto propostos automaticamente na janela da divisão são aplicados mesmo sem guardar.",
     "Thermostats": "Termóstatos",
     "Thermostats HC": "Termóstatos HC",
+    "Thermostats HC : quand une scène règle les deux consignes en même temps, Jeedom reçoit maintenant les deux.": "Termóstatos HC: quando um cenário define as duas temperaturas ao mesmo tempo, o Jeedom recebe agora ambas.",
     "Thème noir par défaut si le thème configuré n'existe plus": "Tema preto por predefinição, caso o tema configurado já não exista",
     "Titre, artiste et album défilent en CSS quand ils sont trop longs (fonctionne aussi sous Safari)": "O título, o nome do artista e o nome do álbum aparecem em CSS quando são demasiado longos (também funciona no Safari)",
     "Titre, puis artiste, puis album, comme sur le widget HomePod ; le genre musical n'est plus affiché": "Título, depois artista, depois álbum, tal como no widget do HomePod; o género musical já não é apresentado",

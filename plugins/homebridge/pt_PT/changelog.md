@@ -20,6 +20,7 @@ Em beta
 - Campainha: já não toca uma segunda vez quando o seu estado volta a 0.
 - Válvulas: a duração definida na Casa é agora enviada para o Jeedom (*Action/Válvula genérica Tempo*).
 - Altifalantes: o silêncio segue o estado do Jeedom, e silenciar já não atua sobre o volume quando existe um comando para isso.
+- Termóstatos HC: quando um cenário define as duas temperaturas ao mesmo tempo, o Jeedom recebe agora ambas.
 
 **Idiomas:**
 
