@@ -21,6 +21,8 @@ In Beta
 - Valves: the duration set in Home is now sent to Jeedom (*Action/Generic valve Duration*).
 - Speakers: mute follows Jeedom's state, and muting no longer acts on the volume when there is a command for it.
 - HC thermostats: when a scene sets both setpoints at the same time, Jeedom now receives both.
+- Lights: when a scene sets the brightness and the color temperature at the same time, Jeedom now receives both. The same goes for the two tilts of a shutter.
+- Lights: after a brightness change in Home, the changes made afterwards from Jeedom reach Home again. A single light with adaptive lighting was enough to block them for all lights.
 
 **Languages:**
 

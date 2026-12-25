@@ -21,6 +21,8 @@ En beta
 - Válvulas: la duración ajustada en Casa se envía ahora a Jeedom (*Action/Válvula genérica Duración*).
 - Altavoces: el silencio sigue el estado de Jeedom, y silenciar ya no actúa sobre el volumen cuando existe un comando para ello.
 - Termostatos HC: cuando una escena ajusta las dos consignas a la vez, Jeedom recibe ahora ambas.
+- Lámparas: cuando una escena ajusta el brillo y la temperatura de color a la vez, Jeedom recibe ahora ambos. Lo mismo ocurre con las dos inclinaciones de una persiana.
+- Lámparas: tras ajustar el brillo en Casa, los cambios hechos después desde Jeedom vuelven a llegar a Casa. Bastaba una sola lámpara con iluminación adaptativa para bloquearlos en todas.
 
 **Idiomas:**
 

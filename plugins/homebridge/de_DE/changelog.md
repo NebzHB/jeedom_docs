@@ -21,6 +21,8 @@ In der Beta
 - Ventile: Die in „Home“ eingestellte Dauer wird jetzt an Jeedom gesendet (*Action/Generisches Ventil Dauer*).
 - Lautsprecher: Die Stummschaltung folgt dem Zustand in Jeedom, und Stummschalten verändert die Lautstärke nicht mehr, wenn es dafür einen Befehl gibt.
 - HC-Thermostate: Wenn eine Szene beide Sollwerte gleichzeitig einstellt, erhält Jeedom jetzt beide.
+- Lampen: Wenn eine Szene Helligkeit und Farbtemperatur gleichzeitig einstellt, erhält Jeedom jetzt beides. Das gilt auch für die beiden Neigungen eines Rollladens.
+- Lampen: Nach einer Helligkeitsänderung in „Home“ kommen spätere Änderungen aus Jeedom wieder in „Home“ an. Eine einzige Lampe mit adaptiver Beleuchtung reichte aus, um sie für alle Lampen zu blockieren.
 
 **Sprachen:**
 
