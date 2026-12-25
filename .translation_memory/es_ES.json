@@ -729,7 +729,6 @@
     "Correction d'un bug si Jeedom renvoie \"\" dans une commande info de type numérique.": "Corrección de un error si Jeedom devuelve \"\" en un comando info de tipo numérico.",
     "Correction d'un problème de ExpressJS 5. (Breaking change, changing \"query parser\" to \"extended\")": "Corrección de un problema de ExpressJS 5. (Breaking change, changing \"query parser\" to \"extended\")",
     "Correction d'un warning php si pas de user rules": "Corrección de un aviso de PHP si no hay reglas de usuario",
-    "Correction de apt-get update pour les vieux systèmes. Rappel : la V3 n'est plus mise à jour ! passez en jeedom v4 minimum pour profiter des nouveautés !": "Corrección de apt-get update para los sistemas antiguos. Recordatorio: ¡la V3 ya no se actualiza! ¡pase a jeedom v4 como mínimo para disfrutar de las novedades!",
     "Correction de la double assignation des services non nécessaire, démarrage plus rapide du démon": "Corrección de la doble asignación innecesaria de servicios, inicio más rápido del demonio",
     "Correction de la désactivation du HTTPS pour seulement le plugin homebridge-jeedom et pas les autres plugins pour Homebridge": "Corrección de la desactivación de HTTPS solo para el complemento homebridge-jeedom y no para los demás complementos para Homebridge",
     "Correction de la détection des erreurs réseau (PHP 8)": "Corrección de la detección de errores de red (PHP 8)",
