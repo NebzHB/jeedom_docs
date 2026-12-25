@@ -153,7 +153,7 @@ Mere information (debug log, active Config-UI-X terminal…) appears as blue tag
 
 The banner and the pairing state refresh by themselves every 5 seconds (every minute for the heaviest checks): after a fix, or after pairing from the iPhone, there is no need to refresh the page.
 
-These checks also appear in Jeedom's **Health** page (*Internal Access to Jeedom*, *Accessories on the HomeKit platform* and *Homebridge Control* rows, without the mere information) and in the debug information (plugin info page and message prepared by the *Community* button).
+These checks also appear in Jeedom's **Health** page (*Internal Access to Jeedom*, *Accessories on the HomeKit bridge* and *Homebridge Control* rows, without the mere information) and in the debug information (plugin info page and message prepared by the *Community* button).
 
 ### Pairing
 
@@ -181,7 +181,7 @@ To create the bridge, just give it a name and a "PIN" code.
 
 * *Homebridge Interface(s)*: shown if Jeedom has several network interfaces (or if an interface has already been ticked), one per line with its IP address: the interface(s) Homebridge listens on. If you select none, Homebridge decides for you. If you select several, beware of loops. A ticked interface that no longer exists is shown in red (*missing*) so that you can untick it.
 
-* *Send new Jeedom equipment in Homebridge by default*: if you untick this box, any new device added to Jeedom is not added to Homebridge at the next daemon restart. You will have to tick the box in front of the device name manually (see the next chapter). Ticked by default, to match the previous behavior.
+* *Send new Jeedom devices to Homebridge by default*: if you untick this box, any new device added to Jeedom is not added to Homebridge at the next daemon restart. You will have to tick the box in front of the device name manually (see the next chapter). Ticked by default, to match the previous behavior.
 
 * *Enable Graphs in Eve (Alpha)*: records data so that it can be shown as graphs in Eve. (No support) Only works for Temperature, Humidity, Pressure, Door/Window and Presence. The graphs were developed by reverse engineering the Elgato Eve components, so there may be inconsistencies. The graph data is what was collected while the Homebridge daemon was running, so some information may be missing. The graphs are for information only.
 
@@ -268,7 +268,7 @@ At the top of the window, the **Room sent to Homebridge** switch must be on. Nex
 
 Each device has its own card. Folded, it shows the essentials:
 
-* the **Send in Homebridge** switch;
+* the **Send to Homebridge** switch;
 * the families of the chosen generic types (Light, Shutter, Outlet…) and the number of commands that have a generic type;
 * Homebridge's warnings from the last daemon start, for example « Pas de type générique "Info/Lumière Etat" » (these messages are in French: here, the Info/Light State generic type is missing): the card then turns orange (red if there is an error). Hover over the warnings badge to see the date of that start. If you have changed the device since then, restart the daemon to check that the warning is gone.
 
@@ -395,7 +395,7 @@ Shutters
 |Info/Shutter State Horizontal Tilt|`NO`|Angle 0->90°|
 |Action/Shutter Slider Horizontal Tilt|`If H tilt state`|Angle 0->90°<br/>can be changed with the slider's min-max|
 |Info/Shutter State Vertical Tilt|`NO`|Angle 0->90°|
-|Action/Shutter Slider Verticale Tilt|`If V tilt state`|Angle 0->90°<br/>can be changed with the slider's min-max|
+|Action/Shutter Slider Vertical Tilt|`If V tilt state`|Angle 0->90°<br/>can be changed with the slider's min-max|
 
 Venetian blinds (BSO)
 ----------
@@ -480,7 +480,7 @@ HC Thermostats
 |Info/Thermostat HC State (HUMAN)|`NO`|'heat' or 'chauffage'<br/>'cool' or 'climatisation'<br/>any other value = idle<br/>Without it, the displayed state (heating / cooling) is deduced from the mode|
 |Info/Thermostat HC Mode|`YES if linked to a HomeKit mode`|'Aucun' or 'Thermostat' = AUTO<br/>Exactly the name of an Action/Thermostat HC Mode<br/> to be linked to HEAT or COOL|
 |Action/Thermostat HC Mode|`NO`|Mode to be linked to a HomeKit mode: Heat, Cool, Off and Auto (see the mode customization in the device configuration)|
-|Info/Thermostat HC ambiant Temperature|`NO`|-50 → 100|
+|Info/Thermostat HC ambient Temperature|`NO`|-50 → 100|
 |Info/Thermostat HC setpoint Hot|`YES`|10 → 38|
 |Info/Thermostat HC setpoint Cold|`YES`|10 → 38|
 |Action/Thermostat HC setpoint Hot|`YES`|10 → 38<br/>(or the min/max of the action command if they are set)|
@@ -810,9 +810,9 @@ FAQ
 
 **-> My device does not appear in Homebridge!**
 
->Check that the "Send in Homebridge" box is ticked in the room's configuration in the Homebridge plugin.
+>Check that the "Send to Homebridge" box is ticked in the room's configuration in the Homebridge plugin.
 
-**-> The "Send in Homebridge" box is ticked but my device still does not appear!**
+**-> The "Send to Homebridge" box is ticked but my device still does not appear!**
 
 >Check in your device's configuration that it is enabled and assigned to a room.
 
@@ -1464,7 +1464,7 @@ The "Heat", "Cool", "Off" and "Auto" modes have to be set up: assign a mode of t
 For "Off", the command whose name means off (Off, Arrêt, Éteint, Stop…) is suggested automatically; you can choose another one. Without a command for "Off", "Off" in Home does nothing (a warning is written in the log).
 
 The "Auto" line offers three choices:
-* **Reset the setpoint** (default): "Auto" in Home sends the current setpoint again, which puts the Thermostat plugin back into the "Aucun" (none) mode (see **E** below).
+* **Send the setpoint again** (default): "Auto" in Home sends the current setpoint again, which puts the Thermostat plugin back into the "Aucun" (none) mode (see **E** below).
 * **Hide**: "Auto" is no longer offered in Home (useful for an air conditioner without an automatic mode).
 * **A mode command**: "Auto" in Home runs this command (for example an air conditioner's Auto mode). A command named Auto, Automatic… is suggested automatically.
 
@@ -1567,7 +1567,7 @@ The weather plugin works with the Home and Eve apps. However, Home only shows th
 
 ![config-meteo](../images/config-meteo.png)
 
-To enable the weather plugin, simply tick the "Send in Homebridge" box. The configuration is automatic.
+To enable the weather plugin, simply tick the "Send to Homebridge" box. The configuration is automatic.
 
 ![meteo-eve](../images/meteo-eve.png)
 ![meteo-home](../images/meteo-home.png)

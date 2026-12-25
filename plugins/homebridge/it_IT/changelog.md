@@ -42,7 +42,7 @@ Registro delle modifiche
 - Dispositivo rinominato: il banner avverte prima del riavvio del demone che l'accessorio sarà ricreato in Casa (da rimettere nella sua stanza, automazioni da verificare), e propone di mettere il vecchio nome come nickname per evitarlo. Lo segnala anche il log di creazione.
 - Pulsanti di risoluzione dei problemi (Riparazione, Reinstallare…): la conferma spiega cosa succederà e cosa fare prima e dopo. Dopo una riparazione, conservate il nuovo nome del bridge («… Repaired xx»): evita che l'iPhone confonda il nuovo bridge con il vecchio.
 - Piattaforme e accessori aggiuntivi: un solo pulsante *Piattaforme e accessori* e una finestra con due schede, e ogni configurazione nel proprio blocco, verificato durante la digitazione (non serve più separarle con «&#124;», e un «&#124;» in una password o in un indirizzo non dà più problemi). Le vostre configurazioni attuali vengono riprese automaticamente.
-- Plugin per Homebridge: nuova finestra. Si cerca un plugin prima di installarlo (versione, descrizione, link npm e GitHub, compatibilità con la vostra installazione), i plugin installati sono presentati in schede con *Aggiornare* e *Disinstallare*, e gli aggiornamenti disponibili vengono controllati all'apertura. Alla disinstallazione, si può eliminare contemporaneamente la configurazione che usava il plugin. I plugin che offrono un modulo si configurano direttamente in Config-UI-X (pulsante *Configurazione*).
+- Plugin per Homebridge: nuova finestra. Si cerca un plugin prima di installarlo (versione, descrizione, link npm e GitHub, compatibilità con la vostra installazione), i plugin installati sono presentati in schede con *Aggiornare* e *Disinstallare*, e gli aggiornamenti disponibili vengono controllati all'apertura. Alla disinstallazione, si può eliminare contemporaneamente la configurazione che usava il plugin. I plugin che offrono un modulo si configurano direttamente in Config-UI-X (pulsante *Configurare*).
 - DebugInfo: riepilogo in alto, categorie espandibili e colorate, filtro per dispositivo e pulsante «Copia per il forum». Le password, il PIN e le chiavi non vengono più mostrati.
 
 **Stanze e dispositivi:**
@@ -363,7 +363,7 @@ Registro delle modifiche
 22-08-2023
 --------
 - Rimossa la migrazione sendToApp -> sendToHomebridge (vecchia migrazione non più necessaria)
-- L'inversione binaria viene considerata su *Occupazione di presenza (Homebridge)* e su *Presenza* (prima non sembrava necessario, ma alcune persone con IPX hanno questo caso...)
+- L'inversione binaria viene considerata su *Presenza Occupazione (Homebridge)* e su *Presenza* (prima non sembrava necessario, ma alcune persone con IPX hanno questo caso...)
 
 17-07-2023
 ----------
@@ -558,7 +558,7 @@ Registro delle modifiche
 17-08-2021
 ----------
 - Homebridge 1.3.4 (usando 'bonjour-hap' al posto di 'ciao' finché 'ciao' non è a punto)
-- Supporto di un nuovo tipo generico specifico di homebridge "Info/Pannello di stato di chiusura (homebridge)" che gestisce le tapparelle con una percentuale di chiusura (100% = chiusa / 0% = aperta) al posto di apertura
+- Supporto di un nuovo tipo generico specifico di homebridge "Info/Tapparella Stato Chiusura (homebridge)" che gestisce le tapparelle con una percentuale di chiusura (100% = chiusa / 0% = aperta) al posto di apertura
 - Codice QR mostrato più rapidamente (messa in cache)
 - Semplificazione del codice se jeedom >3.2.1 (cosa sempre vera dato che il plugin richiede 3.3.24)
 - Gestione di più interfacce di rete: in tal caso (diverse da tun), la configurazione del plugin permetterà di selezionare l'interfaccia su cui pubblicare l'mDNS di homebridge (attenzione ai loop!!! da usare solo se il sistema fa da ponte tra due reti!!!)
@@ -589,10 +589,10 @@ Registro delle modifiche
 -------------
 - Aggiornamento homebridge 1.1.7
 - Nuovi tipi generici per gestire l'inclinazione delle tapparelle, orizzontale o verticale. (uno stato e un'azione)
-	- Finestra di stato dell'inclinazione orizzontale (Homebridge)
-	- Cursore di inclinazione orizzontale (Homebridge)
-	- Otturatore di stato a inclinazione verticale (Homebridge)
-	- Cursore Inclinazione verticale (Homebridge)
+	- Tapparella Stato Inclinazione orizzontale (Homebridge)
+	- Tapparella Slider Inclinazione orizzontale (Homebridge)
+	- Tapparella Stato Inclinazione verticale (Homebridge)
+	- Tapparella Slider Inclinazione verticale (Homebridge)
 - "scheduledBackupDisable" in config-ui-x: del backup si occupa jeedom, non serve.
 - Migliore correzione per i problemi di prefix di NodeJS.
 - Correzione di un problema di ordine dei comandi per le Tapparelle e le Finestre automatiche.
@@ -749,7 +749,7 @@ Registro delle modifiche
 - Piattaforme aggiuntive: se un campo di una piattaforma contiene | nel suo valore, non funziona (a causa del separatore di piattaforme); si aggira lasciando la possibilità di mettere [pipe] nel campo. In questo caso funziona! (per homebridge-nest).
 - Correzione per le luci che usano Info/Lumière Etat (binaire) e Info/Lumière Etat e il caso particolare in cui Info/Lumière Etat (binaire) si trova dopo Info/Lumière Etat nell'ordine dei comandi
 - Correzione per i pulsanti (l'interruttore torna automaticamente su spento dopo l'accensione)
-- Aggiunti i tipi generici Info/Durata generica delle valvole e Info/Valvola generica Tempo residuo per le valvole in Eve
+- Aggiunti i tipi generici Info/Valvola generica Durata e Info/Valvola generica Durata residua per le valvole in Eve
 
 
 30-12-2019
@@ -998,14 +998,14 @@ v1.3 (30-10-2017)
     - Stato Difettoso (binario: 0:no/ 1:sì -> può essere associato a un binario che rappresenta per esempio un nodo morto in Z-Wave).
     - Stato Attivo (binario: 0:no/ 1:sì -> può essere associato allo stato "online" di una Xiaomi Yeelight per esempio).
 - Altoparlanti, dovrebbe funzionare automaticamente con il plugin Sonos per esempio (da testare), i tipi sono:
-    - Info/Silenziamento degli altoparlanti (binario)
-    - Info/Diffusore di volume (percentuale)
-    - Action/Silenziamento degli altoparlanti
-    - Action/Disattivazione dell'altoparlante
-    - Action/Disattivazione dell'altoparlante (o Toggle o Mute/Unmute, le due scelte sono possibili separatamente)
-    - Action/Diffusore di volume (tipicamente uno slider)
+    - Info/Altoparlante Muto (binario)
+    - Info/Altoparlante Volume (percentuale)
+    - Action/Altoparlante Muto
+    - Action/Altoparlante Riattiva audio
+    - Action/Altoparlante Alterna muto (o Toggle o Mute/Unmute, le due scelte sono possibili separatamente)
+    - Action/Altoparlante Volume (tipicamente uno slider)
 
->Info/Silenziamento degli altoparlanti è obbligatorio, è strano ma è un obbligo di HomeKit.
+>Info/Altoparlante Muto è obbligatorio, è strano ma è un obbligo di HomeKit.
 
 v1.2.1
 --------

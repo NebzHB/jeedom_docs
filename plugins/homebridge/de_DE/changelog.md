@@ -42,7 +42,7 @@ Wenn nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Update 
 - Umbenanntes Gerät: Das Banner warnt vor dem Neustart des Daemons, dass das Zubehör in „Home“ neu erstellt wird (wieder in seinen Raum legen, Automationen prüfen), und bietet an, den alten Namen als Pseudonym einzutragen, um das zu vermeiden. Auch das Erstellungsprotokoll weist darauf hin.
 - Schaltflächen zur Fehlerbehebung (Reparieren, Neu installieren…): Die Bestätigung erklärt, was passieren wird und was vorher und nachher zu tun ist. Behalten Sie nach einer Reparatur den neuen Namen der Bridge („… Repaired xx“): So verwechselt das iPhone die neue Bridge nicht mit der alten.
 - Zusätzliche Plattformen und zusätzliches Zubehör: eine einzige Schaltfläche *Plattformen und Zubehör* und ein Fenster mit zwei Reitern, jede Konfiguration in einem eigenen Block, der bei der Eingabe geprüft wird (kein Trennen mit „&#124;“ mehr nötig, und ein „&#124;“ in einem Passwort oder einer Adresse ist kein Problem mehr). Ihre bestehenden Konfigurationen werden automatisch übernommen.
-- Plugins für Homebridge: neues Fenster. Man sucht ein Plugin, bevor man es installiert (Version, Beschreibung, Links zu npm und GitHub, Kompatibilität mit Ihrer Installation), installierte Plugins erscheinen als Karten mit *Update* und *Deinstallieren Sie*, und verfügbare Updates werden beim Öffnen geprüft. Bei der Deinstallation kann die zugehörige Konfiguration gleich mit gelöscht werden. Plugins mit Formular werden direkt in Config-UI-X konfiguriert (Schaltfläche *Konfigurieren*).
+- Plugins für Homebridge: neues Fenster. Man sucht ein Plugin, bevor man es installiert (Version, Beschreibung, Links zu npm und GitHub, Kompatibilität mit Ihrer Installation), installierte Plugins erscheinen als Karten mit *Update* und *Deinstallieren*, und verfügbare Updates werden beim Öffnen geprüft. Bei der Deinstallation kann die zugehörige Konfiguration gleich mit gelöscht werden. Plugins mit Formular werden direkt in Config-UI-X konfiguriert (Schaltfläche *Konfigurieren*).
 - DebugInfo: Übersicht oben, aufklappbare farbige Kategorien, Filter nach Gerät und Schaltfläche „Für das Forum kopieren“. Passwörter, PIN und Schlüssel werden nicht mehr angezeigt.
 
 **Räume und Geräte:**
@@ -558,7 +558,7 @@ Wenn nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Update 
 17-08-2021
 ----------
 - Homebridge 1.3.4 (mit 'bonjour-hap' statt 'ciao', solange 'ciao' nicht ausgereift ist)
-- Unterstützung eines neuen homebridge-eigenen generischen Typs "Info/Klappe Status Schließen (homebridge)" für Rollläden mit Schließgrad (100 % = geschlossen / 0 % = offen) statt Öffnungsgrad
+- Unterstützung eines neuen homebridge-eigenen generischen Typs "Info/Rollladen Status Geschlossen (homebridge)" für Rollläden mit Schließgrad (100 % = geschlossen / 0 % = offen) statt Öffnungsgrad
 - QR-Code wird schneller angezeigt (Cache)
 - Vereinfachung des Codes bei jeedom >3.2.1 (immer der Fall, da das Plugin 3.3.24 verlangt)
 - Verwaltung mehrerer Netzwerkschnittstellen: Gibt es mehrere (außer tun), kann in der Plugin-Konfiguration die Schnittstelle gewählt werden, auf der homebridge sein mDNS veröffentlicht (Achtung vor Schleifen!!! nur verwenden, wenn das System zwei Netzwerke verbindet!!!)
@@ -589,10 +589,10 @@ Wenn nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Update 
 -------------
 - homebridge-Update 1.1.7
 - Neue generische Typen für die Neigung der Rollläden, entweder horizontal oder vertikal. (ein Zustand und eine Aktion)
-	- Klappe Status Horizontale Neigung (Homebridge)
-	- Slider Shutters Horizontale Neigung (Homebridge)
-	- Klappe Status Vertikale Neigung (Homebridge)
-	- Slider Rollladen Vertikale Neigung (Homebridge)
+	- Rollladen Status Horizontale Neigung (Homebridge)
+	- Rollladen Slider Horizontale Neigung (Homebridge)
+	- Rollladen Status Vertikale Neigung (Homebridge)
+	- Rollladen Slider Vertikale Neigung (Homebridge)
 - "scheduledBackupDisable" in config-ui-x: jeedom kümmert sich um das Backup, nicht nötig.
 - Bessere Korrektur der Probleme mit dem NodeJS-Prefix.
 - Korrektur eines Problems mit der Reihenfolge der Befehle bei automatischen Rollläden und Fenstern.
@@ -998,14 +998,14 @@ v1.3 (30-10-2017)
     - Status Defekt (binär: 0:nein/ 1:ja -> kann z. B. einem binären Wert für einen toten Knoten bei Z-Wave zugeordnet werden).
     - Status Aktiv (binär: 0:nein/ 1:ja -> kann z. B. dem Status "online" einer Xiaomi Yeelight zugeordnet werden).
 - Lautsprecher: Sollte z. B. mit dem Plugin Sonos automatisch funktionieren (zu testen), die Typen sind:
-    - Info/Lautsprecher Mute (binär)
+    - Info/Lautsprecher Stummschalten (binär)
     - Info/Lautsprecher Lautstärke (Prozentwert)
-    - Action/Lautsprecher Mute
-    - Action/UnMute-Lautsprecher
-    - Action/Toggle Mute-Lautsprecher (entweder Toggle oder Mute/Unmute, beides ist getrennt möglich)
+    - Action/Lautsprecher Stummschalten
+    - Action/Lautsprecher Stummschaltung aufheben
+    - Action/Lautsprecher Stumm umschalten (entweder Toggle oder Mute/Unmute, beides ist getrennt möglich)
     - Action/Lautsprecher Lautstärke (typischerweise ein Schieberegler)
 
->Info/Lautsprecher Mute ist Pflicht, das ist seltsam, aber von HomeKit vorgeschrieben.
+>Info/Lautsprecher Stummschalten ist Pflicht, das ist seltsam, aber von HomeKit vorgeschrieben.
 
 v1.2.1
 --------

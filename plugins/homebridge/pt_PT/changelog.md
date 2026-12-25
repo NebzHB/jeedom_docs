@@ -363,7 +363,7 @@ Registo de alterações
 22-08-2023
 --------
 - Removida a migração sendToApp -> sendToHomebridge (antiga migração que já não é necessária)
-- A inversão binária é tida em conta em *Presensa Oucupação (Homebridge)* e em *Presença* (antes não parecia necessário, mas algumas pessoas com IPX têm este caso...)
+- A inversão binária é tida em conta em *Presença Ocupação (Homebridge)* e em *Presença* (antes não parecia necessário, mas algumas pessoas com IPX têm este caso...)
 
 17-07-2023
 ----------
@@ -558,7 +558,7 @@ Registo de alterações
 17-08-2021
 ----------
 - Homebridge 1.3.4 (usando 'bonjour-hap' em vez de 'ciao' enquanto o 'ciao' não estiver afinado)
-- Suporte de um novo tipo genérico específico do homebridge "Info/Persiana Estado Feixamento (homebridge)" que gere os estores com percentagem de fecho (100% = fechado / 0% = aberto) em vez de abertura
+- Suporte de um novo tipo genérico específico do homebridge "Info/Estore Estado Fecho (homebridge)" que gere os estores com percentagem de fecho (100% = fechado / 0% = aberto) em vez de abertura
 - Código QR mostrado mais depressa (colocação em cache)
 - Simplificação do código se jeedom >3.2.1 (o que será sempre o caso, uma vez que o plugin requer 3.3.24)
 - Gestão de várias interfaces de rede: se for o caso (além de tun), a configuração do plugin permite selecionar a interface na qual publicar o mDNS do homebridge (atenção aos ciclos!!! só deve ser usado se o sistema fizer a ponte entre duas redes!!!)
@@ -589,10 +589,10 @@ Registo de alterações
 -------------
 - Atualização homebridge 1.1.7
 - Novos tipos genéricos para gerir a inclinação dos estores, horizontal ou vertical. (um estado e uma ação)
-	- Persiana Estado Inclinação Horizontal (Homebridge)
-	- Persiana Slider Inclinação Horizontal (Homebridge)
-	- Persiana Estado Inclinação Vertical (Homebridge)
-	- Persiana Slider Inclinação Vertical (Homebridge)
+	- Estore Estado Inclinação Horizontal (Homebridge)
+	- Estore Slider Inclinação Horizontal (Homebridge)
+	- Estore Estado Inclinação Vertical (Homebridge)
+	- Estore Slider Inclinação Vertical (Homebridge)
 - "scheduledBackupDisable" no config-ui-x: o jeedom trata da cópia de segurança, não é preciso.
 - Melhor correção para os problemas de prefix do NodeJS.
 - Correção de um problema com a ordem dos comandos nos Estores e Janelas automáticos.
@@ -998,14 +998,14 @@ v1.3 (30-10-2017)
     - Estado Defeituoso (binário: 0:não/ 1:sim -> pode ser associado a um binário que represente, por exemplo, um nó morto no Z-Wave).
     - Estado Ativo (binário: 0:não/ 1:sim -> pode ser associado ao estado "online" de uma Xiaomi Yeelight, por exemplo).
 - Colunas: deverá funcionar automaticamente com o plugin Sonos, por exemplo (a testar); os tipos são:
-    - Info/Caixa de som Ativar Mudo (binário)
-    - Info/Caixa de som Volume (percentagem)
-    - Action/Caixa de som Ativar Mudo
-    - Action/Caixa de som Desativar Mudo
-    - Action/Caixa de som Trocar Mudo (ou Toggle ou Mute/Unmute, ambas as escolhas são possíveis separadamente)
-    - Action/Caixa de som Volume (tipicamente um cursor)
+    - Info/Altifalante Silenciar (binário)
+    - Info/Altifalante Volume (percentagem)
+    - Action/Altifalante Silenciar
+    - Action/Altifalante Repor som
+    - Action/Altifalante Alternar silêncio (ou Toggle ou Mute/Unmute, ambas as escolhas são possíveis separadamente)
+    - Action/Altifalante Volume (tipicamente um cursor)
 
->Info/Caixa de som Ativar Mudo é obrigatório; é estranho, mas é uma exigência do HomeKit.
+>Info/Altifalante Silenciar é obrigatório; é estranho, mas é uma exigência do HomeKit.
 
 v1.2.1
 --------

@@ -589,10 +589,10 @@ Registro de cambios
 -------------
 - Actualización homebridge 1.1.7
 - Nuevos tipos genéricos para gestionar la inclinación de las persianas, horizontal o vertical. (un estado y una acción)
-	- Persiana Estado Basculación Horizontal (Homebridge)
-	- Persiana deslizador Basculación Horizontal (Homebridge)
-	- Persiana Estado Basculación VErtical (Homebridge)
-	- Persiana deslizador Basculación Vertical (Homebridge)
+	- Persiana Estado Inclinación Horizontal (Homebridge)
+	- Persiana Slider Inclinación Horizontal (Homebridge)
+	- Persiana Estado Inclinación Vertical (Homebridge)
+	- Persiana Slider Inclinación Vertical (Homebridge)
 - "scheduledBackupDisable" en config-ui-x: jeedom se encarga de la copia de seguridad, no hace falta.
 - Mejor corrección para los problemas de prefix de NodeJS.
 - Corrección de un problema con el orden de los comandos en las Persianas y Ventanas automáticas.
@@ -998,14 +998,14 @@ v1.3 (30-10-2017)
     - Estado Defectuoso (binario: 0:no/ 1:sí -> se puede asociar a un binario que represente, por ejemplo, un nodo muerto en Z-Wave).
     - Estado Activo (binario: 0:no/ 1:sí -> se puede asociar al estado "online" de una Xiaomi Yeelight, por ejemplo).
 - Altavoces: debería funcionar automáticamente con el complemento Sonos, por ejemplo (por probar); los tipos son:
-    - Info/Silenciar el altavoz (binario)
-    - Info/Volumen del altavoz (porcentaje)
-    - Action/Silenciar el altavoz
-    - Action/Altavoz UnMute
-    - Action/Silenciamiento del altavoz (o bien Toggle o bien Mute/Unmute, ambas opciones son posibles por separado)
-    - Action/Volumen del altavoz (normalmente un control deslizante)
+    - Info/Altavoz Silenciar (binario)
+    - Info/Altavoz Volumen (porcentaje)
+    - Action/Altavoz Silenciar
+    - Action/Altavoz Quitar silencio
+    - Action/Altavoz Alternar silencio (o bien Toggle o bien Mute/Unmute, ambas opciones son posibles por separado)
+    - Action/Altavoz Volumen (normalmente un control deslizante)
 
->Info/Silenciar el altavoz es obligatorio; es extraño, pero lo exige HomeKit.
+>Info/Altavoz Silenciar es obligatorio; es extraño, pero lo exige HomeKit.
 
 v1.2.1
 --------
@@ -1108,7 +1108,7 @@ v1.0.16
 - Eliminado el botón Regenerar el archivo de configuración: ya no hace falta; al guardar la configuración, el archivo se regenera automáticamente y se reinicia el daemon.
 - Eliminado el botón Borrar la caché: ya no hace falta, se gestiona la eliminación individual de los dispositivos.
 
->Si a pesar de todo tiene un problema con un dispositivo: desmarque "Enviado a Homebridge" | reinicie el daemon | vuelva a marcar "Enviado a Homebridge" | reinicie el daemon: se volverá a crear limpiamente (y en la habitación por defecto de Casa).
+>Si a pesar de todo tiene un problema con un dispositivo: desmarque "Enviar a Homebridge" | reinicie el daemon | vuelva a marcar "Enviar a Homebridge" | reinicie el daemon: se volverá a crear limpiamente (y en la habitación por defecto de Casa).
 
 - Añadidos avisos y mensajes de atención al acercarse al fatídico número de 100 accesorios enviados a Homebridge (HomeKit no admite más de 100 accesorios).
 - Al iniciar el daemon, se comprueba que avahi-daemon y dbus están en marcha; si no, se inician.
