@@ -116,7 +116,8 @@ Die Zeile **Kopplung** des Geräts gibt den Gesamtstatus an: **Gekoppelt** nur, 
 3. Für jedes Protokoll zeigt das Apple TV einen **vierstelligen Code** an: Geben Sie diesen in Jeedom ein (auf dem Smartphone öffnet sich die Zifferntastatur, und der Code wird nach Eingabe der vierten Ziffer bestätigt).
 4. Die Schlüssel werden gespeichert und die Verbindung wird automatisch wiederhergestellt, ohne den Daemon neu zu starten. Sollte das Apple TV noch deaktiviert sein (unmittelbar nach der Erkennung), wird es aktiviert und sichtbar gemacht.
 
-![Kopplungsassistent, Schritt „AirPlay“](../images/appairage-airplay.png) ![Kopplungsassistent, Schritt „Companion“](../images/appairage-companion.png)
+![Kopplungsassistent, Schritt „AirPlay“](../images/appairage-airplay.png)
+![Kopplungsassistent, Schritt „Companion“](../images/appairage-companion.png)
 
 Falls der Code nicht angezeigt wird: Überprüfen Sie, ob der Fernseher das Apple TV erkennt und ob die AirPlay-Einstellungen des Apple TV korrekt sind (siehe Abschnitt „Voraussetzungen“). Der Code ist etwa 3 Minuten lang gültig; über die Schaltfläche **Neuer Code** können Sie einen neuen Code anfordern. Sobald die Kopplung abgeschlossen ist, ändert sich die Schaltfläche zu **Kopplung wiederholen**.
 
@@ -125,7 +126,8 @@ Falls der Code nicht angezeigt wird: Überprüfen Sie, ob der Fernseher das Appl
 Das HomePod-Widget
 =================
 
-![HomePod-Widget bei der Wiedergabe](../images/homepod-widget.png) ![Info-Fenster des HomePod-Widgets mit „Wiedergabe über“](../images/homepod-info.png)
+![HomePod-Widget bei der Wiedergabe](../images/homepod-widget.png)
+![Info-Fenster des HomePod-Widgets mit „Wiedergabe über“](../images/homepod-info.png)
 
 - **Cover** des Titels vor einem unscharfen Hintergrund. Es bleibt sichtbar, wenn die Wiedergabe angehalten wird (bei erneuter Wiedergabe dieses Titels).
 - **Fortschrittsbalken** unter dem Cover; beim Darüberfahren mit der Maus: Position, Dauer, Prozentsatz und verbleibende Zeit.
@@ -141,7 +143,8 @@ Das HomePod-Widget
 Das Apple TV-Widget
 ==================
 
-![Apple TV-Widget bei der Wiedergabe](../images/atv-widget.png) ![Apps-Leiste des Apple TV](../images/atv-apps.png)
+![Apple TV-Widget bei der Wiedergabe](../images/atv-widget.png)
+![Apps-Leiste des Apple TV](../images/atv-apps.png)
 
 - So hoch wie **zwei HomePod-Widgets** übereinander, damit sie auf dem Dashboard bündig liegen.
 - **Cover** des Titels auf einem unscharfen Hintergrund, darüber die **Fernbedienung** (Pfeile beim Darüberfahren mit der Maus, Auswahl in der Mitte). Unten rechts auf dem Cover öffnet das **Apple-Symbol** den Titel in Apple Music (nur bei Titeln aus Apple Music, nicht bei Filmen oder Serien), und das **Spotify-Symbol** öffnet ihn in Spotify, wenn es sich um einen Titel aus Spotify handelt.
@@ -232,7 +235,8 @@ Im Bereich **Ausgänge** der Apple TV- (4 und höher) und HomePod-Widgets werden
 - **Stereopaar** aus HomePods: Es spielt wie ein einzelner Lautsprecher; beide HomePods werden gemeinsam aktiviert oder deaktiviert, und das Hinzufügen oder Entfernen eines Geräts führt zum Hinzufügen oder Entfernen des Paares. Ein Paar lehnt das erste Hinzufügen oft ab: Das Plugin versucht es einmal erneut. Das Widget eines HomePods in einem Paar zeigt unten rechts eine **Kette** an, wobei der andere HomePod des Paares als Tooltip erscheint, und beide Widgets zeigen denselben Titel an. Ein in der „Home“-App erstelltes oder aufgelöstes Paar wird sofort angezeigt;
 - Ein HomePod, der den Ton von einem anderen Gerät empfängt („Wiedergabe über …“), kann keine eigene Gruppe erstellen: Sein Bedienfeld zeigt die Ausgabe dieses Geräts an und regelt sie (z. B. „Apple TV Test · Fernseher (HDMI)“ ganz oben), genau wie auf dem iPhone. Das Gleiche gilt für seine Ausgabesteuerung.
 
-![Ausgangsbildschirm eines Apple TV: zwei HomePods mit angekreuzter Lautstärke](../images/atv-sorties.png) ![Ausgangsbildschirm eines Apple TV mit Heimkino: Zeile „Heimkino“ weiterhin angekreuzt](../images/atv-sorties-home-cinema.png)
+![Ausgangsbildschirm eines Apple TV: zwei HomePods mit angekreuzter Lautstärke](../images/atv-sorties.png)
+![Ausgangsbildschirm eines Apple TV mit Heimkino: Zeile „Heimkino“ weiterhin angekreuzt](../images/atv-sorties-home-cinema.png)
 
 HomePods, die mit einem Apple TV verbunden sind (Heimkino, Standard-Audioausgang), werden nicht separat angeboten: Sie bilden die Reihe **Heimkino** oder **Standardausgang**, die immer angekreuzt ist. Sie können auch nicht über Szenariobefehle entfernt werden. Sie sind ihrem jeweiligen Apple TV vorbehalten: Das Heimkino fungiert nur als ein einziges Ziel, seine HomePods erscheinen weder in den Ausgabebereichen noch in den Befehlen anderer Geräte. Ein HomePod erscheint in den Listen, sobald das Plugin zum ersten Mal eine Verbindung zu ihm hergestellt hat. Die gleichen Aktionen sind als Befehle für Szenarien verfügbar (siehe „Multiroom in Szenarien“ weiter unten).
 
