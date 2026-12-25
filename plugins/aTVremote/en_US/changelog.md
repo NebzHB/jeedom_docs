@@ -12,7 +12,7 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 - Home Theater on an Apple TV: it is no longer lost while the Apple TV is receiving music via AirPlay from an iPhone or a Mac. Previously, its HomePods reappeared during playback (widgets, audio outputs, volume)
 
 ## 18-12-2026
-- homepTalk ads: At the end of an ad, only true music (or a video) that was playing beforehand resumes. An ad or sound that was playing just before (for example, sent by another Jeedom, or a notification lasting a few seconds) no longer causes the HomePod’s music to restart
+- homepTalk announcements: At the end of an announcement, only actual music (or a video) that was playing beforehand resumes. An announcement or sound that was playing just before (for example, sent by another Jeedom, or a notification lasting a few seconds) no longer causes the HomePod’s music to restart
 - Multiple Jeedom devices on the same HomePod: An announcement interrupted by audio from another Jeedom (or an iPhone, Mac, etc.) is replayed from the beginning as soon as the HomePod is free, for up to 30 seconds. Whatever was playing before the announcement resumes once the other one is finished, without interrupting it. A radio broadcast interrupted by an announcement from another Jeedom then resumes
 - The sounds played by the plugin (announcements, radio) are named after the Jeedom, for example, “Jeedom Vacation Home”: this name appears in the widget when another Jeedom is playing the sound
 - Consecutive homepTalk announcements on the same HomePod: they play one after another; the previous radio station or music track resumes only after the last announcement (no more snippets of radio or waiting time between announcements)
@@ -21,7 +21,7 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 - A device that is turned off, unplugged, or restarting (such as a HomePod or Apple TV update) is no longer considered abandoned if it isn't detected right away: the plugin reconnects automatically as soon as the device comes back online. Previously, you had to restart the daemon
 
 ## 13-12-2026
-- homepTalk notifications sent in quick succession: the second one no longer resumes a song that was on pause when it ends
+- homepTalk announcements sent in quick succession: the second one no longer resumes a song that was on pause when it ends
 - Daemon: slightly lower priority on the machine (nice 10 instead of 19), to remain responsive when Jeedom is loaded (commands, announcements)
 - Updated translations (English, German, Spanish, Italian, Portuguese)
 
@@ -47,7 +47,7 @@ Internet radio (HomePod):
 
 homepTalk announcements:
 - With the **homepTalk** plugin, announcements on HomePods go through aTVremote without any configuration—they’re faster, and music, radio, Apple TV audio, or Home Theater movies resume afterward at the same volume
-- During an ad: media type **Ad**, and the homepTalk icon in the thumbnail
+- During an announcement: media type **Announcement**, and the homepTalk icon as the artwork
 - With Edge-TTS, homepTalk's voice is played as it is generated: the announcement starts within one to two seconds, even for long texts
 - Stereo Pair and Home Theater: The announcement refers to a single HomePod (the one leading the pair, or the one in the pair that plays the radio; a HomePod at the front of the Home Theater setup)
 - Announcements on multiple HomePods: A HomePod that is slow to adjust the volume no longer lags behind the others in making announcements
