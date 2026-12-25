@@ -822,6 +822,8 @@ Domande frequenti
 
 ![ypegelumi](../images/ypegelumi.png)
 
+>Guardate il dispositivo nella finestra della sua stanza. Se è in rosso, un errore ha impedito di crearlo all'avvio del demone: è indicato sulla sua scheda. Se era già in Casa, vi resta con «Nessuna risposta», con la sua stanza e le sue automazioni, fino alla correzione. Gli altri dispositivi non sono coinvolti.
+
 **-> Il mio Homebridge non esegue i comandi!**
 
 >Bisogna tenere aggiornato il plugin. Verificate il tipo generico del comando.

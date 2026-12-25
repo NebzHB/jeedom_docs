@@ -9,6 +9,23 @@ Se non è indicato nulla, si tratta probabilmente di un piccolo aggiornamento di
 Registro delle modifiche
 =========
 
+In beta
+----------
+
+**Correzioni:**
+
+- Un dispositivo che provoca un errore all'avvio non impedisce più agli altri di funzionare. Viene lasciato da parte e il suo errore è mostrato in rosso nella finestra della sua stanza. Se era già in Casa, vi resta con «Nessuna risposta» fino alla correzione: mantiene la sua stanza e le sue automazioni.
+- Tapparelle con uno stato binario (aperta / chiusa): Casa segue di nuovo la posizione quando la tapparella viene mossa da Jeedom.
+- Interruttori programmabili: le pressioni doppie e lunghe non vengono più scambiate per pressioni singole. Un pulsante «Multivalore» mai impostato usa i valori predefiniti (0 singola, 1 doppia, 2 lunga).
+- Campanello: non suona più una seconda volta quando il suo stato torna a 0.
+- Valvole: la durata impostata in Casa viene ora inviata a Jeedom (*Action/Valvola generica Durata*).
+- Altoparlanti: il muto segue lo stato di Jeedom, e togliere l'audio non agisce più sul volume quando esiste un comando apposito.
+
+**Lingue:**
+
+- La documentazione e il changelog esistono ora in inglese, tedesco, spagnolo, italiano e portoghese, e si aprono nella lingua di Jeedom.
+- Traduzioni del plugin corrette in queste cinque lingue. In italiano, la pagina di configurazione e la finestra delle stanze funzionano di nuovo.
+
 23-12-2026
 ----------
 

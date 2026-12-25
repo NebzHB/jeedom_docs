@@ -822,6 +822,8 @@ FAQ
 
 ![ypegelumi](../images/ypegelumi.png)
 
+>Look at the device in the window of its room. If it is red, an error prevented it from being created when the daemon started: it is shown on its card. If it was already in Home, it stays there with "No Response", with its room and its automations, until the error is fixed. The other devices are not affected.
+
 **-> My Homebridge does not run the commands!**
 
 >Make sure the plugin is up to date. Check the generic type of the command.

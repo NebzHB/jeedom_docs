@@ -9,6 +9,23 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+En Beta
+----------
+
+**Corrections :**
+
+- Un équipement qui provoque une erreur au démarrage n'empêche plus les autres de fonctionner. Il est laissé de côté et son erreur s'affiche en rouge dans la fenêtre de sa pièce. S'il était déjà dans Maison, il y reste « Sans réponse » jusqu'à la correction : il garde sa pièce et ses automatisations.
+- Volets avec un état binaire (ouvert / fermé) : Maison suit à nouveau la position quand le volet est bougé depuis Jeedom.
+- Interrupteurs programmables : les appuis doubles et longs ne sont plus pris pour des appuis simples. Un bouton « Multi-Valeur » jamais réglé utilise les valeurs par défaut (0 simple, 1 double, 2 long).
+- Sonnette : elle ne sonne plus une deuxième fois quand son état revient à 0.
+- Vannes : la durée réglée dans Maison est maintenant envoyée à Jeedom (*Action/Valve générique Durée*).
+- Haut-parleurs : le son coupé suit l'état de Jeedom, et couper le son n'agit plus sur le volume quand il existe une commande pour cela.
+
+**Langues :**
+
+- La documentation et le changelog existent maintenant en anglais, allemand, espagnol, italien et portugais, et s'ouvrent dans la langue de Jeedom.
+- Traductions du plugin corrigées dans ces cinq langues. En italien, la page de configuration et la fenêtre des pièces fonctionnent à nouveau.
+
 23-12-2026
 ----------
 
