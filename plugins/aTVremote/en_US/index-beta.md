@@ -172,13 +172,13 @@ HomePods can play internet radio streams sent via AirPlay audio. Radio stations 
 
 Logos are downloaded once by Jeedom and served from Jeedom (no calls to third-party sites each time they are displayed). A radio without a logo displays a radio icon.
 
-Ads featuring homepTalk
+Announcements with homepTalk
 =======================
 
 With the **homepTalk** plugin, its announcements on HomePods (**Speak** commands, sounds) automatically go through aTVremote when it's installed and its daemon is running. No configuration required.
 
-- **Faster**: The ad appears within 1 to 3 seconds after the action.
-- During the ad, the widget displays **Ad** as the media type, the ad text as the title, and the **homepTalk icon** as the thumbnail.
+- **Faster**: The announcement starts within 1 to 3 seconds after the action.
+- During the announcement, the widget displays **Announcement** as the media type, the announcement text as the title, and the **homepTalk icon** as the artwork.
 - After the announcement, the volume returns and **whatever was playing resumes**: music, radio, audio streamed from an Apple TV, or a movie from the home theater. A HomePod that was part of a multiroom group is added back to it.
 - **Stereo Pair**: The announcement comes from the HomePod that’s leading the pair. **Home Theater**: It comes from a front HomePod, and its volume applies to the entire home theater system for the duration of the announcement; the movie pauses and then resumes.
 - **Multiple announcements in a row** are played one after another, and whatever was playing before the first one resumes after the last one (music that was paused remains paused).

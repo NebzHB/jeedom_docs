@@ -172,7 +172,7 @@ HomePods können ein Webradio wiedergeben, das vom Daemon per AirPlay Audio gese
 
 Die Logos werden einmalig von Jeedom heruntergeladen und von Jeedom bereitgestellt (es erfolgt kein Aufruf von Drittanbieter-Websites bei jeder Anzeige). Ein Radio ohne Logo zeigt ein Radio-Symbol an.
 
-Anzeigen mit homepTalk
+Ansagen mit homepTalk
 =======================
 
 Mit dem Plugin **homepTalk** werden seine Ansagen auf den HomePods (Befehl **Sprich**, Töne) automatisch über aTVremote weitergeleitet, sofern dieses installiert ist und der Daemon läuft. Es sind keine Einstellungen erforderlich.
