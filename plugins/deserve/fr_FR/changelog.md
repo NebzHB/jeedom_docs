@@ -16,4 +16,5 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 - Sélecteur de mots-clés de scénario pour les actions (message, variable, scénario…)
 - Nouvelles commandes « Pourcentage du but » et « Manque »
 - Paliers configurables en pourcentage du but
+- Points réguliers : ajout ou retrait de points selon un cron, avec une condition facultative
 - Nettoyage du code et version minimale Jeedom 4.3

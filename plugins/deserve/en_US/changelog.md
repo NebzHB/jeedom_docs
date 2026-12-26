@@ -16,4 +16,5 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 - Scenario keyword selector for actions (message, variable, scenario, etc.)
 - New “Goal percentage” and “Missing” commands
 - Configurable steps as a percentage of the goal
+- Regular points: points added or removed on a cron schedule, with an optional condition
 - Code cleanup and minimum version of Jeedom 4.3

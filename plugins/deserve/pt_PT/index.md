@@ -25,6 +25,17 @@ Em **Plugins → Automatização → Mérite**, clique em **Adicionar** e dê um
 - **Reinício**: se esta caixa estiver marcada, o contador volta a 0 assim que o objetivo é atingido, logo após a execução das ações de mérito. *É merecedor* volta então também a 0, **sem** executar as ações de demérito. Cada vez que o objetivo é atingido comporta-se assim como um impulso, o que se adequa bem a um sistema de níveis ou de recompensas.
 - **Onde são utilizados os comandos**: lista de cenários, vistas, designs, etc., que utilizam os comandos deste equipamento.
 
+## Pontos regulares
+
+Os pontos regulares adicionam ou retiram pontos automaticamente, sem cenário. Cada linha contém:
+
+- **Mérito (+)** ou **Demérito (−)**, e o número de pontos.
+- Um **cron**, que define a frequência. O botão à direita do campo abre o assistente cron do Jeedom.
+- Uma **condição** opcional. Se estiver vazia, os pontos são aplicados em todos os casos. Se for falsa ou não puder ser avaliada, nada é aplicado nesse momento.
+- Uma caixa para desativar a linha sem a eliminar.
+
+Os níveis, as ações de mérito e de demérito e o reinício funcionam como com um Mérito ou um Demérito manual. Sem condição, uma adição regular continua depois do objetivo: para a parar, utilize por exemplo a condição *É merecedor* == 0.
+
 ## Níveis
 
 Os níveis permitem executar ações **antes** de atingir o objetivo, por exemplo para avisar que uma manutenção se aproxima.

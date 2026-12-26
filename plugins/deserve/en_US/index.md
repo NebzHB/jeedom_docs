@@ -25,6 +25,17 @@ In **Plugins → Automation → Mérite**, click **Add** and give your Deserving
 - **Reset**: if this box is checked, the counter goes back to 0 as soon as the goal is reached, right after the merit actions are executed. *Is Deserving* then also goes back to 0, **without** running the demerit actions. Each time the goal is reached therefore behaves like a pulse, which suits a step or reward system well.
 - **Where the commands are used**: a list of scenarios, views, designs, etc., that use the commands for this device.
 
+## Regular points
+
+Regular points add or remove points automatically, without a scenario. Each line contains:
+
+- **Merit (+)** or **Demerit (−)**, and the number of points.
+- A **cron**, which sets the frequency. The button to the right of the field opens Jeedom's cron assistant.
+- An optional **condition**. If it is empty, the points are applied in all cases. If it is false or cannot be evaluated, nothing is applied that time.
+- A checkbox to disable the line without deleting it.
+
+Steps, merit and demerit actions and the reset work as they do with a manual Merit or Demerit. With no condition, a regular addition continues past the goal: to stop it, use for example the condition *Is Deserving* == 0.
+
 ## Steps
 
 Steps let you trigger actions **before** the goal is reached, for example to warn that maintenance is coming up.

@@ -16,4 +16,5 @@ Se não for indicado nada, trata-se provavelmente de uma pequena atualização o
 - Seletor de palavras-chave de cenário para as ações (mensagem, variável, cenário…)
 - Novos comandos «Percentagem do objetivo» e «Em falta»
 - Níveis configuráveis em percentagem do objetivo
+- Pontos regulares: adição ou remoção de pontos segundo um cron, com uma condição opcional
 - Limpeza do código e versão mínima do Jeedom 4.3
