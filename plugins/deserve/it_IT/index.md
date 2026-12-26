@@ -25,6 +25,17 @@ In **Plugins → Automazione → Mérite**, cliccate su **Aggiungi** e date un n
 - **Reset**: se questa casella è spuntata, il contatore torna a 0 non appena l'obiettivo è raggiunto, subito dopo l'esecuzione delle azioni di merito. *È meritevole* torna quindi anch'esso a 0, **senza** eseguire le azioni di demerito. Ogni raggiungimento dell'obiettivo si comporta quindi come un impulso, adatto a un sistema di livelli o di ricompense.
 - **Dove vengono utilizzati i comandi**: elenco degli scenari, delle viste, dei design, ecc. che utilizzano i comandi di questo dispositivo.
 
+## Punti regolari
+
+I punti regolari aggiungono o tolgono punti automaticamente, senza scenario. Ogni riga contiene:
+
+- **Merito (+)** o **Demerito (−)**, e il numero di punti.
+- Un **cron**, che stabilisce la frequenza. Il pulsante a destra del campo apre l'assistente cron di Jeedom.
+- Una **condizione** facoltativa. Se è vuota, i punti vengono applicati in tutti i casi. Se è falsa o non può essere valutata, in quel momento non viene applicato nulla.
+- Una casella per disattivare la riga senza eliminarla.
+
+I livelli, le azioni di merito e di demerito e il reset funzionano come con un Merito o un Demerito manuale. Senza condizione, un'aggiunta regolare continua oltre l'obiettivo: per fermarla, usate ad esempio la condizione *È meritevole* == 0.
+
 ## Livelli
 
 I livelli permettono di eseguire azioni **prima** di raggiungere l'obiettivo, ad esempio per avvisare che una manutenzione si avvicina.
@@ -44,7 +55,7 @@ Le azioni vengono eseguite solo al **superamento** dell'obiettivo. Aggiungere pu
 
 Le azioni sono raggruppate in **eventi**:
 
-- Ogni evento ha una **condizione** facoltativa. Se è falsa, l'intero evento viene ignorato. Se viene lasciata vuota, l'evento viene sempre eseguito.
+- Ogni evento ha una **condizione** facoltativa. Se è falsa o non può essere valutata, l'intero evento viene ignorato. Se è lasciata vuota, l'evento viene sempre eseguito.
 - Ogni evento contiene una o più **azioni**. Per ciascuna di esse è possibile scegliere un comando di azione (pulsante "Elenco") o una parola chiave di scenario: messaggio, variabile, scenario, attesa, avviso… (pulsante "Parola chiave").
 - È possibile disattivare un'azione senza eliminarla deselezionando la relativa casella.
 - Gli eventi vengono eseguiti nell'ordine visualizzato, così come le azioni di ciascun evento. Le azioni possono essere riordinate utilizzando la maniglia.

@@ -25,6 +25,17 @@ Klicken Sie unter **Plugins → Automatisierung → Mérite** auf **Hinzufügen*
 - **Zurücksetzen**: Ist dieses Kästchen angekreuzt, wird der Zähler auf 0 zurückgesetzt, sobald das Ziel erreicht ist, direkt nach der Ausführung der Verdienst-Aktionen. *Ist verdienstvoll* geht dann ebenfalls auf 0, **ohne** die Abzugs-Aktionen auszuführen. Jedes Erreichen des Ziels wirkt also wie ein Impuls, was gut zu einem Stufen- oder Belohnungssystem passt.
 - **Wo werden die Befehle verwendet?**: Liste der Szenarien, Ansichten, Designs usw., in denen die Befehle dieses Geräts verwendet werden.
 
+## Regelmäßige Punkte
+
+Regelmäßige Punkte werden automatisch hinzugefügt oder abgezogen, ohne Szenario. Jede Zeile enthält:
+
+- **Verdienst (+)** oder **Abzug (−)** und die Anzahl der Punkte.
+- Einen **Cron**, der die Häufigkeit festlegt. Die Schaltfläche rechts neben dem Feld öffnet den Cron-Assistenten von Jeedom.
+- Eine optionale **Bedingung**. Ist sie leer, werden die Punkte in jedem Fall angewendet. Ist sie falsch oder nicht auswertbar, wird zu diesem Zeitpunkt nichts angewendet.
+- Ein Kontrollkästchen, um die Zeile zu deaktivieren, ohne sie zu löschen.
+
+Stufen, Verdienst- und Abzugs-Aktionen und das Zurücksetzen funktionieren wie bei einem manuellen Verdienst oder Abzug. Ohne Bedingung läuft ein regelmäßiges Hinzufügen über das Ziel hinaus weiter: Um es zu stoppen, verwenden Sie zum Beispiel die Bedingung *Ist verdienstvoll* == 0.
+
 ## Stufen
 
 Mit Stufen lassen sich Aktionen **vor** dem Erreichen des Ziels auslösen, zum Beispiel um anzukündigen, dass eine Wartung bevorsteht.
@@ -44,7 +55,7 @@ Die Aktionen werden nur beim **Überschreiten** des Ziels ausgeführt. Punkte zu
 
 Die Aktionen sind in **Ereignisse** zusammengefasst:
 
-- Jedes Ereignis verfügt über eine optionale **Bedingung**. Ist diese falsch, wird das gesamte Ereignis ignoriert. Wird sie leer gelassen, wird das Ereignis immer ausgeführt.
+- Jedes Ereignis hat eine optionale **Bedingung**. Ist sie falsch oder nicht auswertbar, wird das gesamte Ereignis ignoriert. Bleibt sie leer, wird das Ereignis immer ausgeführt.
 - Jedes Ereignis enthält eine oder mehrere **Aktionen**. Für jede davon kann man einen Aktionsbefehl (Schaltfläche „Liste“) oder ein Szenario-Schlüsselwort auswählen: Nachricht, Variable, Szenario, Warten, Alarm… (Schaltfläche „Schlüsselwort“).
 - Eine Aktion kann deaktiviert werden, ohne gelöscht zu werden, indem man das entsprechende Kontrollkästchen deaktiviert.
 - Die Ereignisse werden in der angezeigten Reihenfolge ausgeführt, ebenso wie die Aktionen der einzelnen Ereignisse. Die Reihenfolge der Aktionen kann mithilfe des Ziehbalkens geändert werden.

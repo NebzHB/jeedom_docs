@@ -16,4 +16,5 @@ Si no se indica nada, probablemente se trate de una pequeña actualización orto
 - Selector de palabras clave de escenario para las acciones (mensaje, variable, escenario…)
 - Nuevos comandos «Porcentaje del objetivo» y «Falta»
 - Niveles configurables en porcentaje del objetivo
+- Puntos regulares: suma o resta de puntos según un cron, con una condición opcional
 - Limpieza del código y versión mínima de Jeedom 4.3

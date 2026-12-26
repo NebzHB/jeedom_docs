@@ -16,4 +16,5 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 - Auswahl der Szenario-Schlüsselwörter für Aktionen (Meldung, Variable, Szenario…)
 - Neue Befehle „Prozent des Ziels“ und „Fehlend“
 - Konfigurierbare Stufen in Prozent des Ziels
+- Regelmäßige Punkte: Hinzufügen oder Abziehen von Punkten nach einem Cron, mit einer optionalen Bedingung
 - Code-Bereinigung und Minimalversion von Jeedom 4.3
