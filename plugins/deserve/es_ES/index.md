@@ -55,7 +55,7 @@ Las acciones solo se ejecutan al **cruzar** el objetivo. Sumar puntos a un equip
 
 Las acciones se agrupan en **eventos**:
 
-- Cada evento tiene una **condición** opcional. Si es falsa, se ignora todo el evento. Si se deja en blanco, el evento siempre se ejecuta.
+- Cada evento tiene una **condición** opcional. Si es falsa o no se puede evaluar, se ignora todo el evento. Si se deja vacía, el evento se ejecuta siempre.
 - Cada evento contiene una o varias **acciones**. Para cada una de ellas, se puede elegir un comando de acción (botón «Lista») o una palabra clave de escenario: mensaje, variable, escenario, esperar, alerta… (botón «Palabra clave»).
 - Una acción se puede desactivar sin eliminarla desmarcando su casilla.
 - Los eventos se ejecutan en el orden en que aparecen, al igual que las acciones de cada evento. Las acciones se pueden reordenar con el control deslizante.

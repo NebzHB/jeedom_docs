@@ -55,7 +55,7 @@ Actions only run when the goal is **crossed**. Adding points to a device that is
 
 Actions are grouped into **events**:
 
-- Each event has an optional **condition**. If it is false, the entire event is ignored. If it is left blank, the event always runs.
+- Each event has an optional **condition**. If it is false or cannot be evaluated, the whole event is ignored. If it is left empty, the event always runs.
 - Each event contains one or more **actions**. For each one, you can choose an action command (list button) or a scenario keyword: message, variable, scenario, wait, alert… (keyword button).
 - You can disable an action without deleting it by unchecking its box.
 - Events are executed in the order displayed, and so are the actions for each event. Actions can be reordered using the handle.

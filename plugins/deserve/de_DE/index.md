@@ -55,7 +55,7 @@ Die Aktionen werden nur beim **Überschreiten** des Ziels ausgeführt. Punkte zu
 
 Die Aktionen sind in **Ereignisse** zusammengefasst:
 
-- Jedes Ereignis verfügt über eine optionale **Bedingung**. Ist diese falsch, wird das gesamte Ereignis ignoriert. Wird sie leer gelassen, wird das Ereignis immer ausgeführt.
+- Jedes Ereignis hat eine optionale **Bedingung**. Ist sie falsch oder nicht auswertbar, wird das gesamte Ereignis ignoriert. Bleibt sie leer, wird das Ereignis immer ausgeführt.
 - Jedes Ereignis enthält eine oder mehrere **Aktionen**. Für jede davon kann man einen Aktionsbefehl (Schaltfläche „Liste“) oder ein Szenario-Schlüsselwort auswählen: Nachricht, Variable, Szenario, Warten, Alarm… (Schaltfläche „Schlüsselwort“).
 - Eine Aktion kann deaktiviert werden, ohne gelöscht zu werden, indem man das entsprechende Kontrollkästchen deaktiviert.
 - Die Ereignisse werden in der angezeigten Reihenfolge ausgeführt, ebenso wie die Aktionen der einzelnen Ereignisse. Die Reihenfolge der Aktionen kann mithilfe des Ziehbalkens geändert werden.

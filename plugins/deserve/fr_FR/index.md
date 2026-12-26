@@ -55,7 +55,7 @@ Les actions ne s'exécutent qu'au **franchissement** du but. Ajouter des points 
 
 Les actions sont regroupées en **évènements** :
 
-- Chaque évènement a une **condition** facultative. Si elle est fausse, l'évènement entier est ignoré. Si elle est laissée vide, l'évènement s'exécute toujours.
+- Chaque évènement a une **condition** facultative. Si elle est fausse ou ne peut pas être évaluée, l'évènement entier est ignoré. Si elle est laissée vide, l'évènement s'exécute toujours.
 - Chaque évènement contient une ou plusieurs **actions**. Pour chacune, on peut choisir une commande action (bouton liste) ou un mot-clé de scénario : message, variable, scénario, attendre, alerte… (bouton mot-clé).
 - Une action peut être désactivée sans être supprimée en décochant sa case.
 - Les évènements sont exécutés dans l'ordre affiché, et les actions de chaque évènement aussi. Les actions peuvent être réordonnées avec la poignée.

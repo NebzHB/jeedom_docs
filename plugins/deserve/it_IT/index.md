@@ -55,7 +55,7 @@ Le azioni vengono eseguite solo al **superamento** dell'obiettivo. Aggiungere pu
 
 Le azioni sono raggruppate in **eventi**:
 
-- Ogni evento ha una **condizione** facoltativa. Se è falsa, l'intero evento viene ignorato. Se viene lasciata vuota, l'evento viene sempre eseguito.
+- Ogni evento ha una **condizione** facoltativa. Se è falsa o non può essere valutata, l'intero evento viene ignorato. Se è lasciata vuota, l'evento viene sempre eseguito.
 - Ogni evento contiene una o più **azioni**. Per ciascuna di esse è possibile scegliere un comando di azione (pulsante "Elenco") o una parola chiave di scenario: messaggio, variabile, scenario, attesa, avviso… (pulsante "Parola chiave").
 - È possibile disattivare un'azione senza eliminarla deselezionando la relativa casella.
 - Gli eventi vengono eseguiti nell'ordine visualizzato, così come le azioni di ciascun evento. Le azioni possono essere riordinate utilizzando la maniglia.

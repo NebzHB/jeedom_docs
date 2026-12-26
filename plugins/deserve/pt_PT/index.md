@@ -55,7 +55,7 @@ As ações só são executadas ao **ultrapassar** o objetivo. Adicionar pontos a
 
 As ações estão agrupadas em **eventos**:
 
-- Cada evento tem uma **condição** opcional. Se for falsa, todo o evento é ignorado. Se for deixada em branco, o evento é sempre executado.
+- Cada evento tem uma **condição** opcional. Se for falsa ou não puder ser avaliada, todo o evento é ignorado. Se ficar vazia, o evento é sempre executado.
 - Cada evento contém uma ou mais **ações**. Para cada uma delas, é possível escolher um comando de ação (botão «Lista») ou uma palavra-chave de cenário: mensagem, variável, cenário, esperar, alerta… (botão «Palavra-chave»).
 - É possível desativar uma ação sem a eliminar, bastando para isso desmarcar a respetiva caixa de seleção.
 - Os eventos são executados na ordem apresentada, assim como as ações de cada evento. As ações podem ser reordenadas com o controlador.
