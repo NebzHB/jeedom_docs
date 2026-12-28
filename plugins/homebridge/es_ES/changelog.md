@@ -15,6 +15,7 @@ Registro de cambios
 **Novedades:**
 
 - En cada inicio, un historial guarda lo que ha cambiado y puede afectar a Homebridge: accesorios añadidos, retirados o recreados en Casa, tipos genéricos, ajustes, configuración y versiones. Está en DebugInfo y en el registro *homebridge_historique*.
+- Actualización de Homebridge (2.6.0): las dependencias deben reinstalarse después de actualizar el complemento.
 
 **Correcciones:**
 

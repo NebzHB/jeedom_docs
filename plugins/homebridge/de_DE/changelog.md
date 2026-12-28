@@ -15,6 +15,7 @@ Wenn nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Update 
 **Neu:**
 
 - Bei jedem Start hält ein Verlauf fest, was sich geändert hat und sich auf Homebridge auswirken kann: in „Home“ hinzugefügtes, entferntes oder neu erstelltes Zubehör, generische Typen, Einstellungen, Konfiguration und Versionen. Er steht in DebugInfo und im Log *homebridge_historique*.
+- Aktualisierung von Homebridge (2.6.0): Die Abhängigkeiten müssen nach der Aktualisierung des Plugins neu installiert werden.
 
 **Korrekturen:**
 
