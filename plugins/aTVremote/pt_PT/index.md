@@ -182,6 +182,7 @@ Com o plugin **homepTalk**, as suas notificações no HomePod (comando **Fala**,
 - Após o aviso, o volume volta ao normal e **o que estava a ser reproduzido recomeça**: música, rádio, som transmitido por uma Apple TV, filme no sistema de cinema em casa. Um HomePod que fazia parte de um grupo multiroom é reintegrado nesse grupo.
 - **Par estéreo**: o anúncio sai do HomePod que lidera o par. **Cinema em casa**: sai de um HomePod à frente, e o seu volume aplica-se a todo o sistema de cinema em casa durante o anúncio; o filme é pausado e depois retoma a reprodução.
 - **Vários anúncios consecutivos** são reproduzidos um após o outro, e o que estava a ser reproduzido antes do primeiro volta a ser reproduzido após o último (uma música em pausa permanece em pausa).
+- **Vários Jeedom nos mesmos HomePods**: um anúncio interrompido por outro Jeedom (ou por um iPhone, um Mac…) é reproduzido novamente desde o início assim que o HomePod fica livre, durante um máximo de 30 segundos. Quando é outro Jeedom que está a reproduzir, o seu nome aparece no widget: dê um nome diferente a cada um (**Definições → Sistema → Configuração**, «Nome do seu Jeedom»).
 - **Pausa** ou **Botão Stop** interrompem o anúncio.
 - Anúncio sobre o único HomePod que controla um sistema multiroom enquanto reproduz música do Apple Music: a música pode passar para outra faixa.
 
@@ -207,7 +208,7 @@ Informações
 - **Estado**: estado visível: A reproduzir, Em pausa, Parado, A carregar, Avanço/Retrocesso rápido, Inativo, Sem conteúdo multimédia.
 - **Reprodução em curso**: binário, 1 se o aparelho estiver a reproduzir.
 - **Fora do modo de espera** (Apple TV 4 e versões posteriores): binário, 1 se a Apple TV estiver ligada.
-- **Título**, **Artista**, **Álbum**, **Género**, **Tipo de mídia**: informações sobre a reprodução em curso, se disponíveis. **Tipo de mídia** pode ser «Música», «Vídeo» ou «TV».
+- **Título**, **Artista**, **Álbum**, **Género**, **Tipo de mídia**: informações sobre a reprodução em curso, se disponíveis. **Tipo de mídia** pode ser «Música», «Vídeo», «TV» ou «Anúncio».
 - **Posição**: posição e duração, por exemplo, `5s/03:50 (2%)`.
 - **URL da imagem da capa**: caminho para a capa.
 - **Repetição** / **Repetição Humana**, **Aleatória** / **Aleatória Humana**: estado dos modos.

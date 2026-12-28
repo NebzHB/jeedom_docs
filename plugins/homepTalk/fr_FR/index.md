@@ -178,8 +178,11 @@ Si le plugin **aTVremote** est installé, actif et que son démon tourne, homepT
 - **HomePod en multiroom** ou qui reçoit le son d'une Apple TV : il est remis dans son groupe ou dans la sortie de l'Apple TV après l'annonce, et le son reprend (quelques secondes pour une Apple TV).
 - Dans le widget aTVremote du HomePod : **Annonce** comme type de média et l'icône de homepTalk en pochette pendant l'annonce.
 - Le HomePod est retrouvé dans aTVremote par son adresse MAC, ou par son adresse IP si elle a changé (HomePod réinitialisé).
+- **Plusieurs Jeedom sur les mêmes HomePod** : si un autre Jeedom (ou un iPhone, un Mac…) envoie un son sur le HomePod pendant une annonce, l'annonce est rejouée depuis le début dès que le HomePod est libre, pendant 30 secondes au plus. Ce qui jouait avant l'annonce reprend une fois que l'autre a fini, sans le couper. Donnez un nom différent à chaque Jeedom (**Réglages → Système → Configuration**, « Nom de votre Jeedom ») : il s'affiche dans le widget aTVremote quand c'est un autre Jeedom qui joue. Pour que tout se passe bien dans les deux sens, les deux Jeedom doivent avoir une version récente d'aTVremote.
 
 Il faut une version d'aTVremote de décembre 2026 ou plus récente. Sans aTVremote (pas installé, désactivé ou démon arrêté), avec une version plus ancienne, ou pour un HomePod sans équipement aTVremote, homepTalk fonctionne comme avant, sans attente supplémentaire.
+
+Sans aTVremote, plusieurs lectures en même temps sur le même HomePod ne sont pas gérées : un son envoyé par un autre Jeedom pendant une annonce la coupe, et elle n'est pas rejouée.
 
 Limite : une annonce sur le seul HomePod qui mène un groupe multiroom pendant de la musique Apple Music peut faire reprendre la musique sur une autre chanson.
 
