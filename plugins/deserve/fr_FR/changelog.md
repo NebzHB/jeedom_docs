@@ -8,6 +8,9 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## 28-12-2026
+- Ajout d'un cron d'incrémentation ou de décrémentation avec condition.
+
 ## Etat initial
 - Exécution des actions méritantes (but atteint) et déméritantes (but perdu), dans l'ordre, avec une condition facultative par évènement
 - Sauvegarde des évènements et refonte de la mise en page de l'équipement
