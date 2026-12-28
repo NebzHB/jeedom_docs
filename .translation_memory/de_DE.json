@@ -1370,6 +1370,7 @@
     "Mise à jour de Config-ui-x via le paquet apt homebridge": "Update von Config-ui-x über das apt-Paket homebridge",
     "Mise à jour de Homebridge (2.5.0).": "Homebridge-Update (2.5.0).",
     "Mise à jour de Homebridge (2.5.1) : corrections de stabilité.": "Homebridge-Update (2.5.1): Stabilitätskorrekturen.",
+    "Mise à jour de Homebridge (2.6.0) : les dépendances doivent être réinstallées après la mise à jour du plugin.": "Aktualisierung von Homebridge (2.6.0): Die Abhängigkeiten müssen nach der Aktualisierung des Plugins neu installiert werden.",
     "Mise à jour de Homebridge en 0.4.32 et HAP-Nodejs en 0.4.36": "Homebridge auf 0.4.32 und HAP-Nodejs auf 0.4.36 aktualisiert",
     "Mise à jour de NPM si besoin.": "Update von NPM bei Bedarf.",
     "Mise à jour de la lib pyatv": "Aktualisierung der pyatv-Bibliothek",

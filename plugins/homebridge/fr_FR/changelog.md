@@ -15,6 +15,7 @@ Changelog
 **Nouveautés :**
 
 - Un historique garde, à chaque démarrage, ce qui a changé et qui peut agir sur Homebridge : accessoires ajoutés, retirés ou recréés dans Maison, types génériques, réglages, configuration et versions. Il est dans le DebugInfo et dans le log *homebridge_historique*.
+- Mise à jour de Homebridge (2.6.0) : les dépendances doivent être réinstallées après la mise à jour du plugin.
 
 **Corrections :**
 

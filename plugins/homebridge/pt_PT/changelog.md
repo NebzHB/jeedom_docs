@@ -15,6 +15,7 @@ Registo de alterações
 **Novidades:**
 
 - Em cada arranque, um histórico guarda o que mudou e pode afetar o Homebridge: acessórios adicionados, retirados ou recriados na Casa, tipos genéricos, definições, configuração e versões. Está no DebugInfo e no registo *homebridge_historique*.
+- Atualização do Homebridge (2.6.0): as dependências devem ser reinstaladas depois de atualizar o plugin.
 
 **Correções:**
 

@@ -15,6 +15,7 @@ Registro delle modifiche
 **Novità:**
 
 - A ogni avvio, una cronologia conserva ciò che è cambiato e può influire su Homebridge: accessori aggiunti, rimossi o ricreati in Casa, tipi generici, impostazioni, configurazione e versioni. Si trova in DebugInfo e nel log *homebridge_historique*.
+- Aggiornamento di Homebridge (2.6.0): le dipendenze devono essere reinstallate dopo l'aggiornamento del plugin.
 
 **Correzioni:**
 

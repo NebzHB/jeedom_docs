@@ -15,6 +15,7 @@ Changelog
 **New:**
 
 - At each startup, a history keeps what has changed and can affect Homebridge: accessories added, removed or recreated in Home, generic types, settings, configuration and versions. It is in DebugInfo and in the *homebridge_historique* log.
+- Homebridge update (2.6.0): the dependencies must be reinstalled after updating the plugin.
 
 **Fixes:**
 
