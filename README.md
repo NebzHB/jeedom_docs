@@ -18,7 +18,7 @@
 
 [piHole](https://nebzhb.github.io/jeedom_docs/plugins/piHole/fr_FR/)
 
-[Omlet2 (Beta)](https://nebzhb.github.io/jeedom_docs/plugins/omlet2/fr_FR/index-beta)
+[Omlet2](https://nebzhb.github.io/jeedom_docs/plugins/omlet2/fr_FR/)
 
 [Homebridge Inversé (reverseHomebridge)](https://nebzhb.github.io/jeedom_docs/plugins/reverseHomebridge/fr_FR/)
 
