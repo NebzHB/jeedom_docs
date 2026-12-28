@@ -182,6 +182,7 @@ Con il plugin **homepTalk**, i suoi comandi sugli HomePod (comando **Parla**, su
 - Dopo l'annuncio, il volume torna normale e **la riproduzione riprende**: musica, radio, audio trasmesso da una Apple TV, film dall'Home Cinema. Un HomePod che faceva parte di un gruppo multiroom viene reinserito nel gruppo.
 - **Coppia stereo**: l'annuncio proviene dall'HomePod che funge da capofila della coppia. **Home Cinema**: l'annuncio proviene da un HomePod in primo piano e il suo volume viene applicato all'intero sistema Home Cinema per tutta la durata dell'annuncio; il film viene messo in pausa e poi riprende.
 - **Più annunci consecutivi** vengono riprodotti uno dopo l'altro, e ciò che era in riproduzione prima del primo riprende dopo l'ultimo (un brano in pausa rimane in pausa).
+- **Più Jeedom sugli stessi HomePod**: un annuncio interrotto da un altro Jeedom (o da un iPhone, un Mac…) viene riprodotto di nuovo dall'inizio non appena l'HomePod è libero, per un massimo di 30 secondi. Quando è un altro Jeedom a riprodurre, il suo nome appare nel widget: assegnare un nome diverso a ciascuno (**Impostazioni → Sistema → Configurazione**, «Nome del tuo Jeedom»).
 - **Pausa** o **Pulsante Stop** interrompono l'annuncio.
 - Annuncio relativo all'unico HomePod in grado di gestire un gruppo multiroom durante la riproduzione di Apple Music: la musica può passare a un altro brano.
 
@@ -207,7 +208,7 @@ Informazioni
 - **Stato**: stato visualizzato: Riproduzione in corso, In pausa, Interrotta, Caricamento in corso, Avanti/Indietro veloce, Inattivo, Nessun contenuto multimediale.
 - **Riproduzione in corso**: valore binario, 1 se il dispositivo sta riproducendo.
 - **Fuori modalità standby** (Apple TV 4 e versioni successive): valore binario, 1 se l'Apple TV è accesa.
-- **Titolo**, **Artista**, **Album**, **Genere**, **Tipo di contenuto multimediale**: informazioni sul brano in riproduzione, se disponibili. **Tipo di contenuto multimediale** può essere «Musica», «Video» o «TV».
+- **Titolo**, **Artista**, **Album**, **Genere**, **Tipo di contenuto multimediale**: informazioni sul brano in riproduzione, se disponibili. **Tipo di contenuto multimediale** può essere «Musica», «Video», «TV» o «Annuncio».
 - **Posizione**: posizione e durata, ad esempio `5s/03:50 (2%)`.
 - **URL immagine di copertina**: percorso della copertina.
 - **Ripetizione** / **Ripetizione umana**, **Casuale** / **Casuale umana**: stato delle modalità.

@@ -182,6 +182,7 @@ Con el complemento **homepTalk**, sus avisos en los HomePod (comando **Habla**, 
 - Tras el aviso, vuelve el volumen y **se reanuda lo que se estaba reproduciendo**: música, radio, sonido enviado desde un Apple TV, película del Home Cinema. Se vuelve a incorporar un HomePod que formaba parte de un grupo multiroom.
 - **Pareja estéreo**: el anuncio sale del HomePod que lidera la pareja. **Home Cinema**: sale de un HomePod situado en la parte delantera, y su volumen se aplica a todo el Home Cinema mientras dura el anuncio; la película se pone en pausa y luego se reanuda.
 - **Varios anuncios consecutivos** se reproducen uno tras otro, y lo que se estaba reproduciendo antes del primero se reanuda tras el último (la música que estaba en pausa permanece en pausa).
+- **Varios Jeedom en los mismos HomePod**: un anuncio interrumpido por otro Jeedom (o por un iPhone, un Mac…) se reproduce de nuevo desde el principio en cuanto el HomePod queda libre, durante un máximo de 30 segundos. Cuando es otro Jeedom el que reproduce, su nombre aparece en el widget: ponga un nombre distinto a cada uno (**Ajustes → Sistema → Configuración**, «Nombre de su Jeedom»).
 - **Pausa** o **Botón de parada** detienen el anuncio.
 - Anuncio sobre el único HomePod que controla un grupo multiroom mientras se reproduce música de Apple Music: la música puede continuar con otra canción.
 
@@ -207,7 +208,7 @@ Información
 - **Estado**: estado visible: Reproducción en curso, En pausa, Detenido, Cargando, Avance/Retroceso rápido, Inactivo, Sin contenido multimedia.
 - **Reproducción en curso**: binario, 1 si el dispositivo está reproduciendo.
 - **Fuera de modo de suspensión** (Apple TV 4 y posteriores): binario, 1 si el Apple TV está encendido.
-- **Título**, **Artista**, **Álbum**, **Género**, **Tipo de medio**: información sobre la reproducción actual, si está disponible. **Tipo de medio** puede ser «Música», «Vídeo» o «TV».
+- **Título**, **Artista**, **Álbum**, **Género**, **Tipo de medio**: información sobre la reproducción actual, si está disponible. **Tipo de medio** puede ser «Música», «Vídeo», «TV» o «Anuncio».
 - **Posición**: posición y duración, por ejemplo, `5 s/03:50 (2 %)`.
 - **URL de la carátula**: ruta de acceso a la carátula.
 - **Repetición** / **Repetición humana**, **Aleatorio** / **Aleatorio humano**: estado de los modos.
