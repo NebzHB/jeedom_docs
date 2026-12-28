@@ -8,7 +8,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
-## Beta
+## Etat initial
 - Exécution des actions méritantes (but atteint) et déméritantes (but perdu), dans l'ordre, avec une condition facultative par évènement
 - Sauvegarde des évènements et refonte de la mise en page de l'équipement
 - Option « Remise à zéro » par équipement, sans déclencher les actions déméritantes
