@@ -153,7 +153,7 @@ As simples informações (registo em debug, terminal Config-UI-X ativo…) apare
 
 O banner e o estado de emparelhamento atualizam-se sozinhos a cada 5 segundos (as verificações mais pesadas, a cada minuto): após uma correção ou um emparelhamento a partir do iPhone, não é preciso atualizar a página.
 
-Estas verificações também aparecem na página **Estado** do Jeedom (linhas *Acesso interno ao Jeedom*, *Acessórios na plataforma HomeKit* e *Controlo Homebridge*, sem as simples informações) e nas informações de depuração (página de informações do plugin e mensagem preparada pelo botão *Comunidade*).
+Estas verificações também aparecem na página **Estado** do Jeedom (linhas *Acesso interno ao Jeedom*, *Acessórios na ponte HomeKit* e *Controlo Homebridge*, sem as simples informações) e nas informações de depuração (página de informações do plugin e mensagem preparada pelo botão *Comunidade*).
 
 ### Emparelhamento
 
@@ -183,7 +183,7 @@ Para criar a ponte, basta dar-lhe um nome e um código "PIN".
 
 * *Enviar novos dispositivos Jeedom para Homebridge por padrão*: ao desmarcar esta caixa, qualquer novo equipamento adicionado ao Jeedom não será adicionado ao Homebridge no próximo reinício do daemon. Terá de marcar manualmente a caixa em frente ao nome do equipamento (ver capítulo seguinte). Marcada por predefinição, para manter o comportamento anterior.
 
-* *Habilitação dos gráficos no app Eve (Alpha)*: permite recolher os dados para serem usados no Eve como gráficos. (Sem suporte) Só funciona para Temperatura, Humidade, Pressão, Porta/Janela e Presença. Os gráficos foram desenvolvidos por engenharia inversa dos componentes Elgato Eve e pode haver incoerências. Os dados dos gráficos são os recolhidos enquanto o daemon Homebridge está a funcionar, pelo que podem faltar algumas informações. Os gráficos são apenas informativos.
+* *Ativar os gráficos no Eve (Alpha)*: permite recolher os dados para serem usados no Eve como gráficos. (Sem suporte) Só funciona para Temperatura, Humidade, Pressão, Porta/Janela e Presença. Os gráficos foram desenvolvidos por engenharia inversa dos componentes Elgato Eve e pode haver incoerências. Os dados dos gráficos são os recolhidos enquanto o daemon Homebridge está a funcionar, pelo que podem faltar algumas informações. Os gráficos são apenas informativos.
 
 * *Ativar a depuração integrada do Homebridge e dos seus plugins*: muito detalhado, a ativar apenas para um diagnóstico. Ativa o modo de depuração completo do Homebridge e dos outros plugins (modo DEBUG=* do Homebridge, é necessário reiniciar o daemon). Está separado do nível de registo do plugin para manter o registo legível, mesmo em debug.
 
@@ -236,14 +236,14 @@ Para criar a ponte, basta dar-lhe um nome e um código "PIN".
 
 Os botões de reparação não são visíveis de imediato: a secção está recolhida no fundo da página; **clique em *Resolução de problemas* para a expandir** e mostrar os botões (ver a parte de baixo da captura da página de configuração, no início deste capítulo).
 
-* *Consertar*: recria a ponte HomeKit: novo identificador, novo nome («Jeedom Repaired xx»), cache dos acessórios apagada. O PIN não muda. Uma confirmação explica o que vai acontecer.
+* *Reparar*: recria a ponte HomeKit: novo identificador, novo nome («Jeedom Repaired xx»), cache dos acessórios apagada. O PIN não muda. Uma confirmação explica o que vai acontecer.
 
 
 >Remova primeiro a ponte da app Casa (Definições da casa > Pontes). Após a reparação, adicione-a de novo (código QR ou PIN) e volte a colocar os acessórios nas suas divisões: as cenas e automatizações HomeKit que os usavam têm de ser refeitas.
 
 >**Mantenha o novo nome da ponte** dado pela reparação, não volte a pôr o antigo em *Nome Homebridge*. Na rede, a ponte anuncia-se pelo nome (Bonjour/mDNS) e o iPhone guarda esse anúncio em memória durante algum tempo. Se a nova ponte retomar o nome antigo, a app Casa pode confundi-la com a anterior: a adição falha ou a ponte não é encontrada. Um nome novo obriga todos os aparelhos a aceitar o novo anúncio. Depois pode mudar o nome da ponte na app Casa sem risco: não altera nada na rede.
 
-* *Reparação e reinstalação*: repara como *Consertar* (novo identificador, novo nome a manter, cache eliminada) e depois reinstala completamente o Homebridge e as suas dependências.
+* *Reparar e reinstalar*: repara como *Reparar* (novo identificador, novo nome a manter, cache eliminada) e depois reinstala completamente o Homebridge e as suas dependências.
 
 >A efetuar apenas a conselho de um membro do fórum, e é preciso remover a ponte da app "Casa".
 
@@ -387,15 +387,15 @@ Estores
 |Tipo genérico  | Obrigatório | Valores possíveis |
 |---------------|:----------------:|----------------|
 |Info/Estado do Estore|`NÃO, mas um único estado`|Se for binário:<br/>0 = Fechado<br/>1 = Aberto<br/>Se for binário invertido:<br/>1 = Fechado<br/>0 = Aberto<br/>Se for numérico:<br/>mín. do controlo deslizante (senão 0) = Fechado <br/>máx. do controlo deslizante (senão 100) = Aberto|
-|Info/Persiana Estado Feixamento|`NÃO, mas um único estado`|Se for binário:<br/>1 = Fechado<br/>0 = Aberto<br/>Se for binário invertido:<br/>0 = Fechado<br/>1 = Aberto<br/>Se for numérico:<br/>mín. do controlo deslizante (senão 0) = Aberto<br/>máx. do controlo deslizante (senão 100) = Fechado|
+|Info/Estore Estado Fecho|`NÃO, mas um único estado`|Se for binário:<br/>1 = Fechado<br/>0 = Aberto<br/>Se for binário invertido:<br/>0 = Fechado<br/>1 = Aberto<br/>Se for numérico:<br/>mín. do controlo deslizante (senão 0) = Aberto<br/>máx. do controlo deslizante (senão 100) = Fechado|
 |Action/Botão Abrir Estore|`Se houver Descer`|Sem estado -> interruptor<br/>Com estado: ref. a Info/Estado do Estore|
 |Action/Botão Fechar Estore|`Se houver Subir`|Sem estado -> interruptor<br/>Com estado: ref. a Info/Estado do Estore|
 |Action/Botão Parar Estore|`NÃO utilizado`|Sem estado -> interruptor<br/>Com estado: N/A|
 |Action/Botão Deslizante do Estore|`Se estiver sozinho`|Ref. a Info/Estado do Estore|
-|Info/Persiana Estado Inclinação Horizontal|`NÃO`|Ângulo 0->90°|
-|Action/Persiana Slider Inclinação Horizontal|`Se houver estado de inclinação H`|Ângulo 0->90°<br/>modificável com o mín.-máx. do controlo deslizante|
-|Info/Persiana Estado Inclinação Vertical|`NÃO`|Ângulo 0->90°|
-|Action/Persiana Slider Inclinação Vertical|`Se houver estado de inclinação V`|Ângulo 0->90°<br/>modificável com o mín.-máx. do controlo deslizante|
+|Info/Estore Estado Inclinação Horizontal|`NÃO`|Ângulo 0->90°|
+|Action/Estore Slider Inclinação Horizontal|`Se houver estado de inclinação H`|Ângulo 0->90°<br/>modificável com o mín.-máx. do controlo deslizante|
+|Info/Estore Estado Inclinação Vertical|`NÃO`|Ângulo 0->90°|
+|Action/Estore Slider Inclinação Vertical|`Se houver estado de inclinação V`|Ângulo 0->90°<br/>modificável com o mín.-máx. do controlo deslizante|
 
 Estores venezianos (BSO)
 ----------
@@ -410,7 +410,7 @@ Janelas motorizadas
 |Info/Janela motorizada Estado|`SIM`|0 = Fechado<br/>100 = Aberto|
 |Action/Janela motorizada Subir|`Se houver Descer`|Ref. a Info/Janela motorizada Estado|
 |Action/Janela motorizada Descer|`Se houver Subir`|Ref. a Info/Janela motorizada Estado|
-|Action/Janela motorizada Deslizar|`Se estiver sozinho`|Ref. a Info/Janela motorizada Estado|
+|Action/Janela motorizada Slider|`Se estiver sozinho`|Ref. a Info/Janela motorizada Estado|
 
 Aquecimento por fio piloto
 ---------------------
@@ -480,14 +480,14 @@ Termóstatos HC
 |Info/Termostato HC Estado (HUMANO)|`NÃO`|'heat' ou 'chauffage'<br/>'cool' ou 'climatisation'<br/>outro valor = em repouso<br/>Sem ele, o estado mostrado (aquece / arrefece) é deduzido do modo|
 |Info/Termostato HC Modo|`SIM, se associado a um modo HomeKit`|'Aucun' ou 'Thermostat' = AUTO<br/>Exatamente o nome de um Action/Termostato HC Modo<br/> a associar a HEAT ou COOL|
 |Action/Termostato HC Modo|`NÃO`|Modo a associar a um modo HomeKit: aquecer, arrefecer, desligado e auto (ver a personalização dos modos na configuração do equipamento)|
-|Info/Termostato HC Temperatura ambiante|`NÃO`|-50 → 100|
+|Info/Termostato HC Temperatura ambiente|`NÃO`|-50 → 100|
 |Info/Termostato HC ponto de ajuste Quente|`SIM`|10 → 38|
 |Info/Termostato HC ponto de ajuste Frio|`SIM`|10 → 38|
 |Action/Termostato HC ponto de ajuste Quente|`SIM`|10 → 38<br/>(ou o mín./máx. do comando de ação, se estiverem preenchidos)|
 |Action/Termostato HC ponto de ajuste Frio|`SIM`|10 → 38<br/>(ou o mín./máx. do comando de ação, se estiverem preenchidos)|
-|Info/Termostato HC Bloqueado|`NÃO`|0 = Não bloqueado<br/>1 = Bloqueado|
-|Action/Termostato HC Bloqueado|`SIM, se houver Info/Bloqueio`|N/A|
-|Action/Termostato HC Desbloqueado|`SIM, se houver Info/Bloqueio`|N/A|
+|Info/Termostato HC Bloqueio|`NÃO`|0 = Não bloqueado<br/>1 = Bloqueado|
+|Action/Termostato HC Bloqueio|`SIM, se houver Info/Bloqueio`|N/A|
+|Action/Termostato HC Desbloqueio|`SIM, se houver Info/Bloqueio`|N/A|
 
 Portões ou garagens
 --------------------
@@ -506,20 +506,20 @@ Colunas (apenas Eve)
 
 |Tipo genérico  | Obrigatório | Valores possíveis |
 |---------------|:----------------:|----------------|
-|Info/Caixa de som Ativar Mudo|`NÃO`|1 = Sem som<br/>0 = Com som|
-|Action/Caixa de som Ativar Mudo|`Se não houver Toggle`|Ref. a Info/Caixa de som Ativar Mudo|
-|Action/Caixa de som Desativar Mudo|`Se não houver Toggle`|Ref. a Info/Caixa de som Ativar Mudo|
-|Action/Caixa de som Trocar Mudo|`Se estiver sozinho`|Ref. a Info/Caixa de som Ativar Mudo|
-|Info/Caixa de som Volume|`SIM`|%|
-|Action/Caixa de som Volume|`SIM`|Ref. a Info/Caixa de som Volume|
+|Info/Altifalante Silenciar|`NÃO`|1 = Sem som<br/>0 = Com som|
+|Action/Altifalante Silenciar|`Se não houver Toggle`|Ref. a Info/Altifalante Silenciar|
+|Action/Altifalante Repor som|`Se não houver Toggle`|Ref. a Info/Altifalante Silenciar|
+|Action/Altifalante Alternar silêncio|`Se estiver sozinho`|Ref. a Info/Altifalante Silenciar|
+|Info/Altifalante Volume|`SIM`|%|
+|Action/Altifalante Volume|`SIM`|Ref. a Info/Altifalante Volume|
 
 Multimédia (apenas Eve)
 -----------------------------
 
 |Tipo genérico  | Obrigatório | Valores possíveis |
 |---------------|:----------------:|----------------|
-|Info/Volume|`SIM`|Igual a Info/Caixa de som Volume|
-|Action/Volume|`SIM`|Ref. a Info/Volume<br/>Igual a Action/Caixa de som Volume|
+|Info/Volume|`SIM`|Igual a Info/Altifalante Volume|
+|Action/Volume|`SIM`|Ref. a Info/Volume<br/>Igual a Action/Altifalante Volume|
 
 Interruptor programável multivalor
 --------
@@ -542,7 +542,7 @@ Genérico/Ambiente/Meteorologia
 
 |Tipo genérico  | Obrigatório | Valores possíveis |
 |---------------|:----------------:|----------------|
-|Info/Presensa Oucupação|`NÃO`|0 = Ninguém<br/>1 = Alguém|
+|Info/Presença Ocupação|`NÃO`|0 = Ninguém<br/>1 = Alguém|
 |Info/Qualidade do ar (Índice AQI)|`NÃO`|índice AQI|
 |Info/Qualidade do ar (índice personalizado)|`NÃO`|ppb ou µg/m3<br/>Os limiares (Excelente, Bom, Médio, Inferior, Fraco) são definidos por baixo dos comandos do equipamento. O comando pode ser numérico ou um texto que contenha um número (como o MQTTDiscovery por vezes cria)|
 |Info/Qualidade do ar (PM2.5)|`NÃO`|µg/m3 (0 → 1000)<br/>Com Info/Qualidade do ar (Índice AQI) no equipamento: mostrado com o índice<br/>Sem índice: a qualidade do ar é calculada a partir do PM2.5 segundo o índice europeu (EAQI), com limiares fixos de 5, 15, 50 e 90 µg/m3 (de Excelente a Má)|
@@ -552,11 +552,11 @@ Genérico/Ambiente/Meteorologia
 |Info/Presença|`NÃO`|0 = Sem movimento<br/>1 = Movimento|
 |Info/Humidade|`NÃO`|%|
 |Info/CO2 (ppm)|`NÃO`|PPM|
-|Info/Previsão Índice UV|`NÃO`|Genérico (apenas Eve)|
+|Info/Meteorologia Índice UV|`NÃO`|Genérico (apenas Eve)|
 |Info/Ultravioleta|`NÃO`|Índice UV (apenas Eve)|
-|Info/Tempo de Chuva|`NÃO`|0 = Sem chuva<br/>1 = Chuva<br/>(apenas Eve)|
-|Info/Tempo de Neve|`NÃO`|0 = Sem neve<br/>1 = Neve<br/>(apenas Eve)|
-|Info/Previsão Visibilidade|`NÃO`|Genérico (apenas Eve)|
+|Info/Meteorologia Chuva|`NÃO`|0 = Sem chuva<br/>1 = Chuva<br/>(apenas Eve)|
+|Info/Meteorologia Neve|`NÃO`|0 = Sem neve<br/>1 = Neve<br/>(apenas Eve)|
+|Info/Meteorologia Visibilidade|`NÃO`|Genérico (apenas Eve)|
 |Info/Potência elétrica|`NÃO`|Watts (apenas Eve), valor negativo aceite (injeção solar)<br/><br/>*a adicionar a um equipamento existente*<br/>*Não como único comando de um equipamento*|
 |Info/Consumo elétrico|`NÃO`|kWh (apenas Eve)<br/><br/>*a adicionar a um equipamento existente*<br/>*Não como único comando de um equipamento*|
 |Info/Temperatura|`NÃO`|-270 → 100 °C (limites do HomeKit)|
@@ -804,7 +804,7 @@ Perguntas frequentes
 
 **-> O daemon Homebridge não quer arrancar!**
 
->Verifique se tem a última versão das dependências. Em caso de dúvida, pode reinstalá-las clicando em "Relançar". Se a reinstalação das dependências não funcionar ou indicar um erro no registo das dependências, expanda a secção *Resolução de problemas* no fundo da página de configuração do plugin e clique em *Reparação e reinstalação*.
+>Verifique se tem a última versão das dependências. Em caso de dúvida, pode reinstalá-las clicando em "Relançar". Se a reinstalação das dependências não funcionar ou indicar um erro no registo das dependências, expanda a secção *Resolução de problemas* no fundo da página de configuração do plugin e clique em *Reparar e reinstalar*.
 
 ![dependances-homebridge](../images/dependances-homebridge.png)
 
@@ -839,7 +839,7 @@ Perguntas frequentes
 3. Se não tiver nenhum hub HomeKit (iPad (se for a antiga arquitetura HomeKit)/Apple TV/HomePod), verifique se está ligado à mesma rede que o Jeedom. (O protocolo HomeKit não suporta encaminhamento)
 4. Se não ficar resolvido, reinicie o seu router.
 5. Se não ficar resolvido, verifique se o daemon está ativo. Se não estiver, reinicie-o. Verifique se não há nenhum erro no registo.
-6. Se não ficar resolvido, faça uma reparação: botão *Consertar* da secção *Resolução de problemas* (a expandir) no fundo da configuração do plugin (é preciso remover a ponte da Casa).
+6. Se não ficar resolvido, faça uma reparação: botão *Reparar* da secção *Resolução de problemas* (a expandir) no fundo da configuração do plugin (é preciso remover a ponte da Casa).
 7. Se não ficar resolvido, tem um problema de rede: garanta que o multicast/multicast DNS/mDNS está ativado em todo o percurso entre o Jeedom, o seu iPhone/iPad/... e o seu hub HomeKit (iPad (se for a antiga arquitetura HomeKit)/Apple TV/HomePod). Não é suportado qualquer encaminhamento entre estes três aparelhos. Teste também o parâmetro IGMP Snooping: se estiver ativado, desative-o e vice-versa (mas mantenha a coerência entre os seus aparelhos).
 
 >Os registos contêm muita informação; o próximo capítulo explica como os analisar.
@@ -1459,12 +1459,12 @@ Plugin "Thermostat"
 
 ### Configuração #
 
-É preciso configurar os modos aquecer ("Esquentar"), arrefecer ("Resfriar"), "Desligado" e "Auto": atribua um modo do plugin "Thermostat" a cada modo do HomeKit.
+É preciso configurar os modos "Aquecer", "Arrefecer", "Desligado" e "Auto": atribua um modo do plugin "Thermostat" a cada modo do HomeKit.
 
 Para "Desligado", é proposto automaticamente o comando cujo nome significa desligar (Off, Arrêt, Éteint, Stop…); pode escolher outro. Sem comando para "Desligado", "Desligado" na Casa não faz nada (é escrito um aviso no registo).
 
 A linha "Auto" propõe três escolhas:
-* **Reenviar a instrução** (predefinição): "Auto" na Casa volta a enviar a temperatura definida atual, o que repõe o plugin Thermostat no modo "Aucun" (nenhum) (ver **E** abaixo).
+* **Reenviar a temperatura desejada** (predefinição): "Auto" na Casa volta a enviar a temperatura definida atual, o que repõe o plugin Thermostat no modo "Aucun" (nenhum) (ver **E** abaixo).
 * **Ocultar**: "Auto" deixa de ser proposto na Casa (útil para um ar condicionado sem modo automático).
 * **Um comando de modo**: "Auto" na Casa executa esse comando (por exemplo, o modo Auto de um ar condicionado). Um comando chamado Auto, Automatique… é proposto automaticamente.
 
@@ -1502,7 +1502,7 @@ Plugin "Alarme"
 
 ### Configuração #
 
-No HomeKit, a função de alarme tem 4 modos: "Desativado", "Noite", "Remoto" (ausente) e "Home" (em casa).
+No HomeKit, a função de alarme tem 4 modos: "Desativado", "Noite", "Fora de casa" e "Casa".
 
 ![alarme](../images/alarme.png)
 ![alarmeeve](../images/alarmeeve.png)

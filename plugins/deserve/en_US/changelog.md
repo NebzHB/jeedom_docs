@@ -8,7 +8,10 @@ Unless otherwise noted, this is likely a minor update to correct spelling or ens
 
 # Changelog
 
-## Beta
+## 28-12-2026
+- Added an increment or decrement cron with a condition.
+
+## Initial state
 - Merit actions (goal reached) and demerit actions (goal lost) are executed in order, with an optional condition per event
 - Events are saved, and the device page layout was redesigned
 - “Reset” option per device, without running the demerit actions

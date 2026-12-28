@@ -153,7 +153,7 @@ Reine Informationen (Log im Debug-Modus, aktives Config-UI-X-Terminal…) ersche
 
 Banner und Kopplungsstatus aktualisieren sich alle 5 Sekunden von selbst (die aufwendigsten Prüfungen jede Minute): Nach einer Korrektur oder einer Kopplung vom iPhone aus muss die Seite nicht neu geladen werden.
 
-Diese Prüfungen erscheinen auch auf der Jeedom-Seite **Gesundheit** (Zeilen *Interner Zugriff auf Jeedom*, *Zubehör auf der HomeKit-Plattform* und *Homebridge-Steuerung*, ohne die reinen Informationen) und in den Debug-Informationen (Infoseite des Plugins und die von der Schaltfläche *Community* vorbereitete Nachricht).
+Diese Prüfungen erscheinen auch auf der Jeedom-Seite **Gesundheit** (Zeilen *Interner Zugriff auf Jeedom*, *Zubehör auf der HomeKit-Bridge* und *Homebridge-Steuerung*, ohne die reinen Informationen) und in den Debug-Informationen (Infoseite des Plugins und die von der Schaltfläche *Community* vorbereitete Nachricht).
 
 ### Kopplung
 
@@ -183,7 +183,7 @@ Um die Bridge zu erstellen, genügen ein Name und ein "PIN"-Code.
 
 * *Neue Jeedom-Geräte standardmäßig in Homebridge senden*: Ist dieses Kästchen nicht aktiviert, wird ein neu in Jeedom angelegtes Gerät beim nächsten Neustart des Daemons nicht zu Homebridge hinzugefügt. Sie müssen dann das Kästchen vor dem Gerätenamen selbst aktivieren (siehe nächstes Kapitel). Standardmäßig aktiviert, wie im bisherigen Verhalten.
 
-* *Grafiken in Eve aktivieren (Alpha)*: Zeichnet Daten auf, damit sie in Eve als Diagramme angezeigt werden können. (Kein Support) Funktioniert nur für Temperatur, Luftfeuchtigkeit, Druck, Tür/Fenster und Anwesenheit. Die Diagramme wurden durch Reverse Engineering der Elgato-Eve-Komponenten entwickelt, es kann zu Unstimmigkeiten kommen. Es werden nur Daten erfasst, während der Homebridge-Daemon läuft; einzelne Werte können also fehlen. Die Diagramme dienen nur zur Information.
+* *Diagramme in Eve aktivieren (Alpha)*: Zeichnet Daten auf, damit sie in Eve als Diagramme angezeigt werden können. (Kein Support) Funktioniert nur für Temperatur, Luftfeuchtigkeit, Druck, Tür/Fenster und Anwesenheit. Die Diagramme wurden durch Reverse Engineering der Elgato-Eve-Komponenten entwickelt, es kann zu Unstimmigkeiten kommen. Es werden nur Daten erfasst, während der Homebridge-Daemon läuft; einzelne Werte können also fehlen. Die Diagramme dienen nur zur Information.
 
 * *Das integrierte Debugging von Homebridge und seinen Plugins aktivieren*: sehr ausführlich, nur zur Diagnose aktivieren. Schaltet den vollständigen Debug-Modus von Homebridge und den anderen Plugins ein (Modus DEBUG=* von Homebridge, ein Neustart des Daemons ist nötig). Er ist vom Log-Level des Plugins getrennt, damit das Log auch im Debug-Modus lesbar bleibt.
 
@@ -203,8 +203,8 @@ Um die Bridge zu erstellen, genügen ein Name und ein "PIN"-Code.
 > **WICHTIG**: Die Oberfläche von Config-UI-X verlangt immer eine Anmeldung (die Option zum Deaktivieren der Authentifizierung wurde entfernt: Diese Oberfläche ist aus Ihrem gesamten Netzwerk erreichbar und kann Homebridge verändern). Wenn Sie sich noch nie angemeldet haben, gilt standardmäßig: Benutzer admin und Passwort admin. **Ändern Sie dieses Passwort** in Config-UI-X, Drei-Punkte-Menü oben rechts > Benutzerkonten. Waren Sie bereits angemeldet, bleibt Ihr Cookie gültig, bis Sie sich abmelden.
 
 * *Plugins für Homebridge*: Hier installieren und verwalten Sie weitere Homebridge-Plugins (npm-Module homebridge-xxx). Lesen Sie vor dem Hinzufügen die Dokumentation des jeweiligen Plugins. Das Fenster zeigt die verwendeten Versionen von Node.js und Homebridge, dann:
-  * *Ein Plugin installieren*: Geben Sie den Namen ein (`xxx`, `homebridge-xxx` oder `@autor/homebridge-xxx`) und klicken Sie auf *Suchen nach*. Eine Karte zeigt die neueste Version, die Beschreibung, Links zur npm-Seite und zu GitHub und ob es sich als kompatibel mit Ihrem Node.js und Homebridge ausweist. Klicken Sie dann auf *Installieren*;
-  * *Installierte Plugins*: eine Karte pro Plugin mit Version, npm-/GitHub-Links, Beschreibung und der Schaltfläche *Deinstallieren Sie*. Updates werden beim Öffnen automatisch geprüft („Überprüfung…“ neben der Version, npm ist langsam): Der Kartenrand wird grün, wenn das Plugin aktuell ist, orange, wenn es eine neue Version gibt; nur dann erscheint die Schaltfläche *Update*. *Suchen Sie nach Updates* startet die Prüfung erneut;
+  * *Ein Plugin installieren*: Geben Sie den Namen ein (`xxx`, `homebridge-xxx` oder `@autor/homebridge-xxx`) und klicken Sie auf *Suchen*. Eine Karte zeigt die neueste Version, die Beschreibung, Links zur npm-Seite und zu GitHub und ob es sich als kompatibel mit Ihrem Node.js und Homebridge ausweist. Klicken Sie dann auf *Installieren*;
+  * *Installierte Plugins*: eine Karte pro Plugin mit Version, npm-/GitHub-Links, Beschreibung und der Schaltfläche *Deinstallieren*. Updates werden beim Öffnen automatisch geprüft („Überprüfung…“ neben der Version, npm ist langsam): Der Kartenrand wird grün, wenn das Plugin aktuell ist, orange, wenn es eine neue Version gibt; nur dann erscheint die Schaltfläche *Update*. *Nach Updates suchen* startet die Prüfung erneut;
   * *Konfigurieren* (bei Plugins, die ein Formular anbieten, also den meisten): Öffnet die Seite Plugins von Config-UI-X, wo das Plugin per Formular konfiguriert wird, einfacher als JSON einzufügen (nur im lokalen Netzwerk). Nach der Installation eines solchen Plugins bietet das Fenster direkt an, Config-UI-X zu öffnen; starten Sie nach der Konfiguration den Daemon neu. Das Einfügen der Konfiguration unter *Plattformen und Zubehör* bleibt möglich;
   * während einer Installation, Aktualisierung oder Deinstallation weist ein Kasten „Installation von …“ darauf hin: Schließen Sie das Fenster nicht, das kann mehrere Minuten dauern;
   * wird das Plugin bei der Deinstallation von einer zusätzlichen Plattform oder einem Zubehör verwendet, weist die Bestätigung darauf hin und bietet an, auch dessen Konfiguration zu löschen (ohne das Plugin ignoriert Homebridge sie oder startet nicht);
@@ -243,7 +243,7 @@ Die Reparatur-Schaltflächen sind nicht sofort sichtbar: Der Abschnitt ist unten
 
 >**Behalten Sie den neuen Namen der Bridge** nach der Reparatur bei und tragen Sie unter *Name Homebridge* nicht den alten Namen ein. Im Netzwerk meldet sich die Bridge mit ihrem Namen (Bonjour/mDNS), und das iPhone merkt sich diese Meldung eine Zeit lang. Übernimmt die neue Bridge den alten Namen, kann die App „Home“ sie mit der alten verwechseln: Das Hinzufügen schlägt fehl oder die Bridge wird nicht gefunden. Ein neuer Name zwingt alle Geräte, die neue Meldung zu übernehmen. In der App „Home“ können Sie die Bridge danach gefahrlos umbenennen: Im Netzwerk ändert das nichts.
 
-* *Reparieren & Neuinstallation*: Repariert wie *Reparieren* (neue Kennung, neuer beizubehaltender Name, Cache gelöscht) und installiert dann Homebridge und seine Abhängigkeiten vollständig neu.
+* *Reparieren & neu installieren*: Repariert wie *Reparieren* (neue Kennung, neuer beizubehaltender Name, Cache gelöscht) und installiert dann Homebridge und seine Abhängigkeiten vollständig neu.
 
 >Nur auf Empfehlung eines Forumsmitglieds durchführen; die Bridge muss aus der App "Home" entfernt werden.
 
@@ -294,7 +294,7 @@ Das Menü der generischen Typen zeigt unter **Empfehlungen** die zum Befehl pass
 
 Ist ein Aktionsbefehl mit seinem Zustand verknüpft (Feld *Wert* der Aktion in Jeedom) und gehören ihre generischen Typen nicht zur selben Familie (z. B. eine Aktion *Schalter* auf einen Zustand *Steckdose*), erscheint unter der Tabelle ein Hinweis. Jede Aktion wird nur mit ihrem eigenen Zustand verglichen: Ein Mehrfachrelais mit einer Leuchte und einer Steckdose bleibt stimmig.
 
-Hat ein Gerät mehrere *Schalter Status*, muss jede Aktion *Schalter Knopf On/Off* ihren Zustand im Feld *Wert* haben: So weiß Homebridge, welchen Schalter sie steuert (die Reihenfolge der Befehle spielt keine Rolle). Eine Aktion ohne verknüpften Zustand zeigt in Orange „Kein verknüpfter Status“, und ein Hinweis unter der Tabelle erinnert daran.
+Hat ein Gerät mehrere *Schalter Status*, muss jede Aktion *Schalter Taste Ein/Aus* ihren Zustand im Feld *Wert* haben: So weiß Homebridge, welchen Schalter sie steuert (die Reihenfolge der Befehle spielt keine Rolle). Eine Aktion ohne verknüpften Zustand zeigt in Orange „Kein verknüpfter Status“, und ein Hinweis unter der Tabelle erinnert daran.
 
 Einige generische Typen haben zusätzliche Einstellungen (Alarm- oder Thermostatmodi, Zustände eines Tors oder einer Garage, Schwellenwerte der Luftqualität, Tasten eines programmierbaren Schalters, adaptive Beleuchtung): Sie erscheinen unter der Tabelle, sobald der betreffende Typ gewählt ist.
 
@@ -329,7 +329,7 @@ Steckdosen
 |Info/Zustandsstecker|`JA`|0 = Aus<br/>1 = Ein|
 |Action/Taste an der Buchse|`JA`|Verweis auf Info/Zustandsstecker|
 |Action/Button Off-Buchse|`JA`|Verweis auf Info/Zustandsstecker|
-|Info/Aufnahme In Verwendung|`NEIN`|0 = Nicht in Verwendung<br/>1 = In Verwendung<br/>Falls nicht vorhanden: aus Info/Elektrische Energie abgeleitet (> 1 W)|
+|Info/Steckdose In Verwendung|`NEIN`|0 = Nicht in Verwendung<br/>1 = In Verwendung<br/>Falls nicht vorhanden: aus Info/Elektrische Energie abgeleitet (> 1 W)|
 |Action/Schiebebuchse|`NICHT verwendet`|N/A|
 
 Ventilator
@@ -337,31 +337,31 @@ Ventilator
 
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |----------------|:-----------:|------------|
-|Info/Ventilator Staat|`JA`|0 = Aus<br/>1 = Ein<br/>oder Prozentwert bei Drehzahlregelung|
-|Action/Ventilator On Button|`JA`|Verweis auf Info/Ventilator Staat|
-|Action/Ventilator Aus-Schalter|`JA`|Verweis auf Info/Ventilator Staat|
-|Action/Ventilator Geschwindigkeit Rotation|`NEIN`|0-100<br/>Verweis auf Info/Ventilator Staat|
+|Info/Ventilator Status|`JA`|0 = Aus<br/>1 = Ein<br/>oder Prozentwert bei Drehzahlregelung|
+|Action/Ventilator Taste Ein|`JA`|Verweis auf Info/Ventilator Status|
+|Action/Ventilator Taste Aus|`JA`|Verweis auf Info/Ventilator Status|
+|Action/Ventilator Drehgeschwindigkeit|`NEIN`|0-100<br/>Verweis auf Info/Ventilator Status|
 
 Ventile
 ----------
 
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |----------------|:-----------:|------------|
-|Info/Wasserhahn Staat|`JA`|0 = Aus<br/>1 = Ein|
-|Action/Wasserhahn Knopf On|`JA`|Verweis auf Info/Wasserhahn Staat|
-|Action/Wasserhahn Aus-Knopf|`JA`|Verweis auf Info/Wasserhahn Staat|
+|Info/Wasserhahn Status|`JA`|0 = Aus<br/>1 = Ein|
+|Action/Wasserhahn Taste Ein|`JA`|Verweis auf Info/Wasserhahn Status|
+|Action/Wasserhahn Taste Aus|`JA`|Verweis auf Info/Wasserhahn Status|
 
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |----------------|:-----------:|------------|
-|Info/Bewässerung Staat|`JA`|0 = Aus<br/>1 = Ein|
-|Action/Irrigation Button On|`JA`|Verweis auf Info/Bewässerung Staat|
-|Action/Irrigation Knopf Aus|`JA`|Verweis auf Info/Bewässerung Staat|
+|Info/Bewässerung Status|`JA`|0 = Aus<br/>1 = Ein|
+|Action/Bewässerung Taste Ein|`JA`|Verweis auf Info/Bewässerung Status|
+|Action/Bewässerung Taste Aus|`JA`|Verweis auf Info/Bewässerung Status|
 
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |----------------|:-----------:|------------|
-|Info/Generisches Ventil Staat|`JA`|0 = Aus<br/>1 = Ein|
-|Action/Generisches Ventil On-Button|`JA`|Verweis auf Info/Generisches Ventil Staat|
-|Action/Generisches Ventil Aus-Taste|`JA`|Verweis auf Info/Generisches Ventil Staat|
+|Info/Generisches Ventil Status|`JA`|0 = Aus<br/>1 = Ein|
+|Action/Generisches Ventil Taste Ein|`JA`|Verweis auf Info/Generisches Ventil Status|
+|Action/Generisches Ventil Taste Aus|`JA`|Verweis auf Info/Generisches Ventil Status|
 |Action/Generisches Ventil Dauer|`NEIN`|0-3600 Sekunden|
 |Info/Generisches Ventil Verbleibende Zeit|`NEIN`|0-3600 Sekunden|
 
@@ -371,8 +371,8 @@ Schalter
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |----------------|:-----------:|------------|
 |Info/Schalter Status|`JA`|0 = Aus<br/>1 = Ein|
-|Action/Schalter Knopf On|`JA`|Verweis auf Info/Schalter Status|
-|Action/Schalter Aus-Knopf|`JA`|Verweis auf Info/Schalter Status|
+|Action/Schalter Taste Ein|`JA`|Verweis auf Info/Schalter Status|
+|Action/Schalter Taste Aus|`JA`|Verweis auf Info/Schalter Status|
 
 Taster
 ----------
@@ -387,15 +387,15 @@ Rollläden
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |---------------|:----------------:|----------------|
 |Info/Statusfenster|`NEIN, aber nur ein Zustand`|Wenn binär:<br/>0 = Geschlossen<br/>1 = Offen<br/>Wenn binär invertiert:<br/>1 = Geschlossen<br/>0 = Offen<br/>Wenn numerisch:<br/>Min. des Schiebereglers (sonst 0) = Geschlossen <br/>Max. des Schiebereglers (sonst 100) = Offen|
-|Info/Klappe Status Schließen|`NEIN, aber nur ein Zustand`|Wenn binär:<br/>1 = Geschlossen<br/>0 = Offen<br/>Wenn binär invertiert:<br/>0 = Geschlossen<br/>1 = Offen<br/>Wenn numerisch:<br/>Min. des Schiebereglers (sonst 0) = Offen<br/>Max. des Schiebereglers (sonst 100) = Geschlossen|
+|Info/Rollladen Status Geschlossen|`NEIN, aber nur ein Zustand`|Wenn binär:<br/>1 = Geschlossen<br/>0 = Offen<br/>Wenn binär invertiert:<br/>0 = Geschlossen<br/>1 = Offen<br/>Wenn numerisch:<br/>Min. des Schiebereglers (sonst 0) = Offen<br/>Max. des Schiebereglers (sonst 100) = Geschlossen|
 |Action/Up Button-Bereich|`Wenn Ab`|Ohne Zustand -> Schalter<br/>Mit Zustand: Verweis auf Info/Statusfenster|
 |Action/Unteres Schaltflächenfenster|`Wenn Auf`|Ohne Zustand -> Schalter<br/>Mit Zustand: Verweis auf Info/Statusfenster|
 |Action/Stop Button Pane|`NICHT verwendet`|Ohne Zustand -> Schalter<br/>Mit Zustand: N/A|
 |Action/Schieberegler|`Wenn allein`|Verweis auf Info/Statusfenster|
-|Info/Klappe Status Horizontale Neigung|`NEIN`|Winkel 0->90°|
-|Action/Slider Shutters Horizontale Neigung|`Wenn H-Neigungszustand`|Winkel 0->90°<br/>über Min./Max. des Schiebereglers änderbar|
-|Info/Klappe Status Vertikale Neigung|`NEIN`|Winkel 0->90°|
-|Action/Slider Rollladen Vertikale Neigung|`Wenn V-Neigungszustand`|Winkel 0->90°<br/>über Min./Max. des Schiebereglers änderbar|
+|Info/Rollladen Status Horizontale Neigung|`NEIN`|Winkel 0->90°|
+|Action/Rollladen Slider Horizontale Neigung|`Wenn H-Neigungszustand`|Winkel 0->90°<br/>über Min./Max. des Schiebereglers änderbar|
+|Info/Rollladen Status Vertikale Neigung|`NEIN`|Winkel 0->90°|
+|Action/Rollladen Slider Vertikale Neigung|`Wenn V-Neigungszustand`|Winkel 0->90°<br/>über Min./Max. des Schiebereglers änderbar|
 
 Außenjalousien (BSO)
 ----------
@@ -407,10 +407,10 @@ Motorisierte Fenster
 
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |---------------|:----------------:|----------------|
-|Info/Motorisiertes Fenster Staat|`JA`|0 = Geschlossen<br/>100 = Offen|
-|Action/Motorisiertes Fenster Montieren|`Wenn Ab`|Verweis auf Info/Motorisiertes Fenster Staat|
-|Action/Motorisiertes Fenster Abwärts|`Wenn Auf`|Verweis auf Info/Motorisiertes Fenster Staat|
-|Action/Motorisiertes Slider-Fenster|`Wenn allein`|Verweis auf Info/Motorisiertes Fenster Staat|
+|Info/Motorisiertes Fenster Status|`JA`|0 = Geschlossen<br/>100 = Offen|
+|Action/Motorisiertes Fenster Auf|`Wenn Ab`|Verweis auf Info/Motorisiertes Fenster Status|
+|Action/Motorisiertes Fenster Ab|`Wenn Auf`|Verweis auf Info/Motorisiertes Fenster Status|
+|Action/Motorisiertes Fenster Slider|`Wenn allein`|Verweis auf Info/Motorisiertes Fenster Status|
 
 Heizung mit Steuerleitung (Pilotdraht)
 ---------------------
@@ -476,7 +476,7 @@ HC-Thermostate
 
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |---------------|:----------------:|----------------|
-|Info/Thermostat HC Status (BINAIRE)|`NEIN`|0 = Aus<br/>1 = Ein<br/>Ohne ihn wird der Zustand Ein / Aus aus dem Modus abgeleitet (Aus oder nicht)|
+|Info/Thermostat HC Status (BINÄR)|`NEIN`|0 = Aus<br/>1 = Ein<br/>Ohne ihn wird der Zustand Ein / Aus aus dem Modus abgeleitet (Aus oder nicht)|
 |Info/Thermostat HC Status (MENSCH)|`NEIN`|'heat' oder 'chauffage'<br/>'cool' oder 'climatisation'<br/>anderer Wert = im Leerlauf<br/>Ohne ihn wird der angezeigte Zustand (heizt / kühlt) aus dem Modus abgeleitet|
 |Info/Thermostat HC Mode|`JA, wenn einem HomeKit-Modus zugeordnet`|'Aucun' oder 'Thermostat' = AUTO<br/>Exakt der Name eines Action/Thermostat HC Mode<br/> zuzuordnen zu HEAT oder COOL|
 |Action/Thermostat HC Mode|`NEIN`|Einem HomeKit-Modus zuzuordnender Modus: Heizen, Kühlen, Aus und Auto (siehe die Anpassung der Modi in der Gerätekonfiguration)|
@@ -506,10 +506,10 @@ Lautsprecher (nur Eve)
 
 |Generischer Typ  | Erforderlich | Mögliche Werte |
 |---------------|:----------------:|----------------|
-|Info/Lautsprecher Mute|`NEIN`|1 = Stumm<br/>0 = Ton an|
-|Action/Lautsprecher Mute|`Wenn kein Toggle`|Verweis auf Info/Lautsprecher Mute|
-|Action/UnMute-Lautsprecher|`Wenn kein Toggle`|Verweis auf Info/Lautsprecher Mute|
-|Action/Toggle Mute-Lautsprecher|`Wenn allein`|Verweis auf Info/Lautsprecher Mute|
+|Info/Lautsprecher Stummschalten|`NEIN`|1 = Stumm<br/>0 = Ton an|
+|Action/Lautsprecher Stummschalten|`Wenn kein Toggle`|Verweis auf Info/Lautsprecher Stummschalten|
+|Action/Lautsprecher Stummschaltung aufheben|`Wenn kein Toggle`|Verweis auf Info/Lautsprecher Stummschalten|
+|Action/Lautsprecher Stumm umschalten|`Wenn allein`|Verweis auf Info/Lautsprecher Stummschalten|
 |Info/Lautsprecher Lautstärke|`JA`|%|
 |Action/Lautsprecher Lautstärke|`JA`|Verweis auf Info/Lautsprecher Lautstärke|
 
@@ -556,7 +556,7 @@ Generisch/Umwelt/Wetter
 |Info/UV|`NEIN`|UV-Index (nur Eve)|
 |Info/Wetter Regen|`NEIN`|0 = Kein Regen<br/>1 = Regen<br/>(nur Eve)|
 |Info/Wetter Schnee|`NEIN`|0 = Kein Schnee<br/>1 = Schnee<br/>(nur Eve)|
-|Info/Wetter Sichtbarkeit|`NEIN`|Generisch (nur Eve)|
+|Info/Wetter Sichtweite|`NEIN`|Generisch (nur Eve)|
 |Info/Elektrische Energie|`NEIN`|Watt (nur Eve), negativer Wert zulässig (Solareinspeisung)<br/><br/>*einem vorhandenen Gerät hinzuzufügen*<br/>*Nicht als einziger Befehl eines Geräts*|
 |Info/Stromverbrauch|`NEIN`|kWh (nur Eve)<br/><br/>*einem vorhandenen Gerät hinzuzufügen*<br/>*Nicht als einziger Befehl eines Geräts*|
 |Info/Temperatur|`NEIN`|-270 → 100 °C (HomeKit-Grenzwerte)|
@@ -694,7 +694,7 @@ Um ein *Plugin für Homebridge* hinzuzufügen, müssen Sie zuerst das passende P
 
 Haben Sie das richtige gefunden, gehen Sie in die Konfiguration des *Homebridge-Plugins* und klicken Sie auf die Schaltfläche "*Plugins für Homebridge*". ![bouton-plugins](../images/hb2-bouton-plugins.png)
 
-Geben Sie den Namen des Plugins ein (mit oder ohne homebridge- am Anfang, oder @autor/homebridge-xxx für ein unter dem Namen seines Autors veröffentlichtes Plugin), klicken Sie auf "Suchen nach", prüfen Sie auf der Karte, ob es sich als kompatibel mit Ihrer Installation ausweist, und klicken Sie auf "Installieren".
+Geben Sie den Namen des Plugins ein (mit oder ohne homebridge- am Anfang, oder @autor/homebridge-xxx für ein unter dem Namen seines Autors veröffentlichtes Plugin), klicken Sie auf "Suchen", prüfen Sie auf der Karte, ob es sich als kompatibel mit Ihrer Installation ausweist, und klicken Sie auf "Installieren".
 
 ![fenetre-plugins](../images/hb2-fenetre-plugins.png)
 
@@ -804,7 +804,7 @@ Häufig gestellte Fragen
 
 **-> Der Homebridge-Daemon startet nicht!**
 
->Prüfen Sie, ob Sie die neueste Version der Abhängigkeiten haben. Im Zweifel können Sie sie mit einem Klick auf "Beleben" neu installieren. Funktioniert das nicht oder steht ein Fehler im Log der Abhängigkeiten, klappen Sie unten auf der Konfigurationsseite des Plugins den Abschnitt *Fehlerbehebung* auf und klicken Sie auf *Reparieren & Neuinstallation*.
+>Prüfen Sie, ob Sie die neueste Version der Abhängigkeiten haben. Im Zweifel können Sie sie mit einem Klick auf "Beleben" neu installieren. Funktioniert das nicht oder steht ein Fehler im Log der Abhängigkeiten, klappen Sie unten auf der Konfigurationsseite des Plugins den Abschnitt *Fehlerbehebung* auf und klicken Sie auf *Reparieren & neu installieren*.
 
 ![dependances-homebridge](../images/dependances-homebridge.png)
 
@@ -1464,8 +1464,8 @@ Die Modi "Heizen", "Kühlen", "Aus" und "Auto" sind zu konfigurieren: Ordnen Sie
 Für "Aus" wird automatisch der Befehl vorgeschlagen, dessen Name Ausschalten bedeutet (Off, Arrêt, Éteint, Stop…); Sie können einen anderen wählen. Ohne Befehl für "Aus" bewirkt "Aus" in „Home“ nichts (es wird eine Warnung ins Log geschrieben).
 
 Die Zeile "Auto" bietet drei Möglichkeiten:
-* **Sollwert zurücksetzen** (Standard): "Auto" in „Home“ sendet den aktuellen Sollwert erneut, wodurch das Plugin Thermostat wieder in den Modus "Aucun" (keiner) wechselt (siehe **E** unten).
-* **Auszublenden** (ausblenden): "Auto" wird in „Home“ nicht mehr angeboten (nützlich für eine Klimaanlage ohne Automatikmodus).
+* **Sollwert erneut senden** (Standard): "Auto" in „Home“ sendet den aktuellen Sollwert erneut, wodurch das Plugin Thermostat wieder in den Modus "Aucun" (keiner) wechselt (siehe **E** unten).
+* **Ausblenden**: "Auto" wird in „Home“ nicht mehr angeboten (nützlich für eine Klimaanlage ohne Automatikmodus).
 * **Ein Modusbefehl**: "Auto" in „Home“ führt diesen Befehl aus (zum Beispiel den Auto-Modus einer Klimaanlage). Ein Befehl namens Auto, Automatique… wird automatisch vorgeschlagen.
 
 ![thermostat](../images/thermostat.png)
@@ -1502,7 +1502,7 @@ Plugin "Alarme" (Alarm)
 
 ### Konfiguration #
 
-In HomeKit hat die Alarmfunktion 4 Modi: "Deaktiviert", "Nacht", "Aus der Ferne" (abwesend) und "Zuhause".
+In HomeKit hat die Alarmfunktion 4 Modi: "Deaktiviert", "Nacht", "Abwesend" und "Zuhause".
 
 ![alarme](../images/alarme.png)
 ![alarmeeve](../images/alarmeeve.png)

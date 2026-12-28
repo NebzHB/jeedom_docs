@@ -8,7 +8,10 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 
 # Änderungsprotokoll
 
-## Beta
+## 28-12-2026
+- Cron zum Erhöhen oder Verringern mit Bedingung hinzugefügt.
+
+## Anfangszustand
 - Ausführung der Verdienst-Aktionen (Ziel erreicht) und Abzugs-Aktionen (Ziel verloren), der Reihe nach, mit einer optionalen Bedingung pro Ereignis
 - Speicherung von Ereignissen und Neugestaltung des Layouts der Geräte
 - Option „Zurücksetzen“ pro Gerät, ohne die Abzugs-Aktionen auszulösen

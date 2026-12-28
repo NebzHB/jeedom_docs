@@ -8,7 +8,10 @@ Si no se indica nada, probablemente se trate de una pequeña actualización orto
 
 # Registro de cambios
 
-## Beta
+## 28-12-2026
+- Se ha añadido un cron de incremento o decremento con condición.
+
+## Estado inicial
 - Ejecución de las acciones de mérito (objetivo alcanzado) y de demérito (objetivo perdido), en orden, con una condición opcional por evento
 - Copia de seguridad de los eventos y rediseño de la presentación de los dispositivos
 - Opción «Reinicio» por equipo, sin ejecutar las acciones de demérito

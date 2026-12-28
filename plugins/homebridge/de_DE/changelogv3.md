@@ -46,7 +46,7 @@ description: Changelog des Homebridge-Plugins
 17-08-2021
 ----------
 * Homebridge 1.3.4 (mit 'bonjour-hap' statt 'ciao', solange 'ciao' nicht ausgereift ist)
-* Unterstützung eines neuen homebridge-eigenen generischen Typs "Info/Klappe Status Schließen (homebridge)" für Rollläden mit Schließgrad (100 % = geschlossen / 0 % = offen) statt Öffnungsgrad
+* Unterstützung eines neuen homebridge-eigenen generischen Typs "Info/Rollladen Status Geschlossen (homebridge)" für Rollläden mit Schließgrad (100 % = geschlossen / 0 % = offen) statt Öffnungsgrad
 * QR-Code wird schneller angezeigt (Cache)
 * Vereinfachung des Codes bei jeedom >3.2.1 (immer der Fall, da das Plugin 3.3.24 verlangt)
 * Verwaltung mehrerer Netzwerkschnittstellen: Gibt es mehrere (außer tun), kann in der Plugin-Konfiguration die Schnittstelle gewählt werden, auf der homebridge sein mDNS veröffentlicht (Achtung vor Schleifen!!! nur verwenden, wenn das System zwei Netzwerke verbindet!!!)
@@ -77,10 +77,10 @@ description: Changelog des Homebridge-Plugins
 -------------
 * homebridge-Update 1.1.7
 * Neue generische Typen für die Neigung der Rollläden, entweder horizontal oder vertikal. (ein Zustand und eine Aktion)
-	* Klappe Status Horizontale Neigung (Homebridge)
-	* Slider Shutters Horizontale Neigung (Homebridge)
-	* Klappe Status Vertikale Neigung (Homebridge)
-	* Slider Rollladen Vertikale Neigung (Homebridge)
+	* Rollladen Status Horizontale Neigung (Homebridge)
+	* Rollladen Slider Horizontale Neigung (Homebridge)
+	* Rollladen Status Vertikale Neigung (Homebridge)
+	* Rollladen Slider Vertikale Neigung (Homebridge)
 * "scheduledBackupDisable" in config-ui-x: jeedom kümmert sich um das Backup, nicht nötig.
 * Bessere Korrektur der Probleme mit dem NodeJS-Prefix.
 * Korrektur eines Problems mit der Reihenfolge der Befehle bei automatischen Rollläden und Fenstern.
@@ -486,14 +486,14 @@ v1.3 (30-10-2017)
     * Status Defekt (binär: 0:nein/ 1:ja -> kann z. B. einem binären Wert für einen toten Knoten bei Z-Wave zugeordnet werden).
     * Status Aktiv (binär: 0:nein/ 1:ja -> kann z. B. dem Status "online" einer Xiaomi Yeelight zugeordnet werden).
 * Lautsprecher: Sollte z. B. mit dem Plugin Sonos automatisch funktionieren (zu testen), die Typen sind:
-    * Info/Lautsprecher Mute (binär)
+    * Info/Lautsprecher Stummschalten (binär)
     * Info/Lautsprecher Lautstärke (Prozentwert)
-    * Action/Lautsprecher Mute
-    * Action/UnMute-Lautsprecher
-    * Action/Toggle Mute-Lautsprecher (entweder Toggle oder Mute/Unmute, beides ist getrennt möglich)
+    * Action/Lautsprecher Stummschalten
+    * Action/Lautsprecher Stummschaltung aufheben
+    * Action/Lautsprecher Stumm umschalten (entweder Toggle oder Mute/Unmute, beides ist getrennt möglich)
     * Action/Lautsprecher Lautstärke (typischerweise ein Schieberegler)
 
->Info/Lautsprecher Mute ist Pflicht, das ist seltsam, aber von HomeKit vorgeschrieben.
+>Info/Lautsprecher Stummschalten ist Pflicht, das ist seltsam, aber von HomeKit vorgeschrieben.
 
 v1.2.1
 --------

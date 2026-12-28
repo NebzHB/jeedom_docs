@@ -153,7 +153,7 @@ Le semplici informazioni (log in debug, terminale Config-UI-X attivo…) appaion
 
 Il banner e lo stato di accoppiamento si aggiornano da soli ogni 5 secondi (i controlli più pesanti, ogni minuto): dopo una correzione o un accoppiamento dall'iPhone non serve ricaricare la pagina.
 
-Questi controlli sono ripresi anche nella pagina **Salute** di Jeedom (righe *Accesso interno a Jeedom*, *Accessori su HomeKit* e *Controllo Homebridge*, senza le semplici informazioni) e nelle informazioni di debug (pagina informazioni del plugin e messaggio preparato dal pulsante *Comunità*).
+Questi controlli sono ripresi anche nella pagina **Salute** di Jeedom (righe *Accesso interno a Jeedom*, *Accessori sul bridge HomeKit* e *Controllo Homebridge*, senza le semplici informazioni) e nelle informazioni di debug (pagina informazioni del plugin e messaggio preparato dal pulsante *Comunità*).
 
 ### Accoppiamento
 
@@ -183,7 +183,7 @@ Per creare il bridge basta dargli un nome e un codice "PIN".
 
 * *Invia i nuovi dispositivi Jeedom a Homebridge per impostazione predefinita*: deselezionando questa casella, ogni nuovo dispositivo aggiunto a Jeedom non sarà aggiunto a Homebridge al prossimo riavvio del demone. Bisognerà selezionare manualmente la casella davanti al nome del dispositivo (vedi capitolo successivo). Selezionata per impostazione predefinita, come nel comportamento precedente.
 
-* *Attivare la grafica in Eve (Alpha)*: permette di raccogliere i dati per usarli in Eve come grafici. (Nessun supporto) Funziona solo per Temperatura, Umidità, Pressione, Porta/Finestra e Presenza. I grafici sono stati sviluppati tramite reverse engineering dei componenti Elgato Eve e possono esserci delle incongruenze. I dati dei grafici sono quelli raccolti mentre il demone Homebridge è in funzione, quindi possono mancare delle informazioni. I grafici sono solo a titolo informativo.
+* *Attivare i grafici in Eve (Alpha)*: permette di raccogliere i dati per usarli in Eve come grafici. (Nessun supporto) Funziona solo per Temperatura, Umidità, Pressione, Porta/Finestra e Presenza. I grafici sono stati sviluppati tramite reverse engineering dei componenti Elgato Eve e possono esserci delle incongruenze. I dati dei grafici sono quelli raccolti mentre il demone Homebridge è in funzione, quindi possono mancare delle informazioni. I grafici sono solo a titolo informativo.
 
 * *Attivare il debug integrato di Homebridge e dei suoi plugin*: molto dettagliato, da attivare solo per una diagnosi. Attiva la modalità di debug completa di Homebridge e degli altri plugin (modalità DEBUG=* di Homebridge, serve un riavvio del demone). È separato dal livello di log del plugin per mantenere il log leggibile, anche in debug.
 
@@ -203,9 +203,9 @@ Per creare il bridge basta dargli un nome e un codice "PIN".
 > **IMPORTANTE**: l'interfaccia Config-UI-X chiede sempre di accedere (l'opzione per disattivare l'autenticazione è stata rimossa: questa interfaccia è raggiungibile da tutta la rete e permette di modificare Homebridge). Se non avete mai effettuato l'accesso, i valori predefiniti sono: utente admin e password admin. **Cambiate questa password** in Config-UI-X, menu a tre puntini in alto a destra > Account utente. Se avevate già effettuato l'accesso, il cookie resta valido finché non vi disconnettete.
 
 * *Plugin per Homebridge*: permette di installare e gestire altri plugin Homebridge (moduli npm homebridge-xxx). Leggete la documentazione di ogni plugin prima di aggiungerlo. La finestra mostra le versioni di Node.js e di Homebridge usate, poi:
-  * *Installare un plugin*: digitate il nome (`xxx`, `homebridge-xxx` o `@autore/homebridge-xxx`), poi *Ricercare*. Una scheda indica l'ultima versione, la descrizione, i link alla pagina npm e al GitHub, e se dichiara di essere compatibile con il vostro Node.js e Homebridge. Cliccate poi su *Installare*;
+  * *Installare un plugin*: digitate il nome (`xxx`, `homebridge-xxx` o `@autore/homebridge-xxx`), poi *Cerca*. Una scheda indica l'ultima versione, la descrizione, i link alla pagina npm e al GitHub, e se dichiara di essere compatibile con il vostro Node.js e Homebridge. Cliccate poi su *Installare*;
   * *Plugin installati*: una scheda per plugin, con la versione, i link npm / GitHub, la descrizione e il pulsante *Disinstallare*. Gli aggiornamenti vengono controllati automaticamente all'apertura («verifica…» accanto alla versione, npm è lento): il bordo della scheda diventa verde se il plugin è aggiornato, arancione se esiste una nuova versione, e il pulsante *Aggiornare* appare solo in questo caso. *Controlla aggiornamenti* ripete la verifica;
-  * *Configurazione* (sui plugin che offrono un modulo, cioè la maggior parte): apre la pagina Plugin di Config-UI-X, dove il plugin si configura con un modulo, più semplice che incollare del JSON (solo dalla rete locale). Dopo l'installazione di un plugin di questo tipo, la finestra propone direttamente di aprire Config-UI-X; una volta configurato il plugin, riavviate il demone. Resta possibile incollare la configurazione in *Piattaforme e accessori*;
+  * *Configurare* (sui plugin che offrono un modulo, cioè la maggior parte): apre la pagina Plugin di Config-UI-X, dove il plugin si configura con un modulo, più semplice che incollare del JSON (solo dalla rete locale). Dopo l'installazione di un plugin di questo tipo, la finestra propone direttamente di aprire Config-UI-X; una volta configurato il plugin, riavviate il demone. Resta possibile incollare la configurazione in *Piattaforme e accessori*;
   * durante un'installazione, un aggiornamento o una disinstallazione, un riquadro «Installazione di …» lo indica: non chiudete la finestra, può richiedere diversi minuti;
   * alla disinstallazione, se una piattaforma o un accessorio aggiuntivo usa questo plugin, la conferma lo segnala e propone di eliminare anche la sua configurazione (senza il plugin, Homebridge la ignora o si rifiuta di avviarsi);
   * in basso, in piccolo: i plugin gestiti dal plugin Jeedom (homebridge-jeedom, Config-UI-X…), aggiornati insieme alle dipendenze.
@@ -215,9 +215,9 @@ Per creare il bridge basta dargli un nome e un codice "PIN".
 * *Piattaforme e accessori*: apre una finestra con due schede, *Piattaforme* e *Accessori*. Ogni configurazione (fornita dalla documentazione del suo plugin: homebridge-camera-ffmpeg o homebridge-nest per una piattaforma, homebridge-freemote per un accessorio, per esempio) è in un proprio blocco:
   * il titolo del blocco riporta il suo nome, con il plugin che lo gestisce quando è riconosciuto («probabile» se è solo dedotto dal nome);
   * ogni blocco viene controllato durante la digitazione: JSON non valido, array `"platforms"` incollato per intero invece dell'oggetto che contiene, piattaforma incollata nella scheda Accessori (o viceversa)…;
-  * *Formattazione* reindenta il JSON, la freccia chiude o apre il blocco, il cestino lo elimina;
+  * *Formattare* reindenta il JSON, la freccia chiude o apre il blocco, il cestino lo elimina;
   * *Aggiungi una piattaforma* (o *un accessorio*) crea un nuovo blocco vuoto;
-  * se il plugin offre un modulo, il pulsante *Configurazione in Config-UI-X* del blocco lo apre: spesso è più semplice. Ciò che viene salvato in Config-UI-X viene ripreso qui al riavvio del demone.
+  * se il plugin offre un modulo, il pulsante *Configurare in Config-UI-X* del blocco lo apre: spesso è più semplice. Ciò che viene salvato in Config-UI-X viene ripreso qui al riavvio del demone.
 
   *Salva* salva le due schede (impossibile finché un blocco contiene un errore), poi propone di riavviare il demone.
 
@@ -236,14 +236,14 @@ Per creare il bridge basta dargli un nome e un codice "PIN".
 
 I pulsanti di riparazione non sono subito visibili: la sezione è chiusa in fondo alla pagina; **cliccate su *Assistenza tecnica* per aprirla** e mostrare i pulsanti (vedi la parte bassa della schermata della pagina di configurazione, all'inizio di questo capitolo).
 
-* *Riparazione*: ricrea il bridge HomeKit: nuovo identificativo, nuovo nome («Jeedom Repaired xx»), cache degli accessori cancellata. Il PIN non cambia. Una conferma spiega cosa succederà.
+* *Riparare*: ricrea il bridge HomeKit: nuovo identificativo, nuovo nome («Jeedom Repaired xx»), cache degli accessori cancellata. Il PIN non cambia. Una conferma spiega cosa succederà.
 
 
 >Rimuovete prima il bridge dall'app Casa (Impostazioni casa > Bridge). Dopo la riparazione, aggiungetelo di nuovo (codice QR o PIN) e rimettete gli accessori nelle loro stanze: le scene e le automazioni HomeKit che li usavano sono da rifare.
 
 >**Conservate il nuovo nome del bridge** dato dalla riparazione, non rimettete il vecchio in *Nome Homebridge*. Sulla rete il bridge si annuncia con il suo nome (Bonjour/mDNS) e l'iPhone conserva per un po' questo annuncio in memoria. Se il nuovo bridge riprende il vecchio nome, l'app Casa può confonderlo con il precedente: l'aggiunta fallisce o il bridge resta introvabile. Un nome nuovo obbliga tutti i dispositivi a prendere il nuovo annuncio. Potete poi rinominare il bridge nell'app Casa senza rischi: sulla rete non cambia nulla.
 
-* *Riparazione e reinstallazione*: ripara come *Riparazione* (nuovo identificativo, nuovo nome da conservare, cache eliminata), poi reinstalla completamente Homebridge e le sue dipendenze.
+* *Riparare e reinstallare*: ripara come *Riparare* (nuovo identificativo, nuovo nome da conservare, cache eliminata), poi reinstalla completamente Homebridge e le sue dipendenze.
 
 >Da fare solo su consiglio di un membro del forum, e bisogna rimuovere il bridge dall'app "Casa".
 
@@ -294,7 +294,7 @@ Il menu dei tipi generici propone in **Suggerimenti** quelli che corrispondono a
 
 Se un comando azione è collegato al suo stato (campo *Valore* dell'azione in Jeedom) e i loro tipi generici non sono della stessa famiglia (un'azione *Interruttore* su uno stato *Presa*, per esempio), sotto la tabella appare un consiglio. Ogni azione viene confrontata solo con il proprio stato: un relè multiplo con una luce e una presa resta coerente.
 
-Se un dispositivo ha più *Interruttore di stato*, ogni azione *Pulsante di accensione / spegnimento* deve avere il suo stato nel campo *Valore*: è così che Homebridge sa quale interruttore comanda (l'ordine dei comandi non conta). Un'azione senza stato collegato mostra «Nessuno stato collegato» in arancione e un consiglio lo ricorda sotto la tabella.
+Se un dispositivo ha più *Interruttore Stato*, ogni azione *Interruttore Pulsante On/Off* deve avere il suo stato nel campo *Valore*: è così che Homebridge sa quale interruttore comanda (l'ordine dei comandi non conta). Un'azione senza stato collegato mostra «Nessuno stato collegato» in arancione e un consiglio lo ricorda sotto la tabella.
 
 Alcuni tipi generici hanno impostazioni aggiuntive (modalità di allarme o di termostato, stati di un cancello o di un garage, soglie di qualità dell'aria, pulsanti di un interruttore programmabile, illuminazione adattiva): appaiono sotto la tabella non appena si sceglie il tipo in questione.
 
@@ -329,7 +329,7 @@ Prese
 |Info/Presa Stato|`SÌ`|0 = Spento<br/>1 = Acceso|
 |Action/Presa con pulsante On|`SÌ`|Rif. a Info/Presa Stato|
 |Action/Presa con pulsante Off|`SÌ`|Rif. a Info/Presa Stato|
-|Info/Prise En Utilisation|`NO`|0 = Non in uso<br/>1 = In uso<br/>Se assente: dedotto da Info/Potenza elettrica (> 1 W)|
+|Info/Presa In uso|`NO`|0 = Non in uso<br/>1 = In uso<br/>Se assente: dedotto da Info/Potenza elettrica (> 1 W)|
 |Action/Presa Slider|`NON utilizzato`|N/A|
 
 Ventilatore
@@ -337,42 +337,42 @@ Ventilatore
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |----------------|:-----------:|------------|
-|Info/Stato del ventilatore|`SÌ`|0 = Spento<br/>1 = Acceso<br/>o percentuale se ha la velocità|
-|Action/Pulsante Fan On|`SÌ`|Rif. a Info/Stato del ventilatore|
-|Action/Pulsante di spegnimento del ventilatore|`SÌ`|Rif. a Info/Stato del ventilatore|
-|Action/Rotazione della velocità del ventilatore|`NO`|0-100<br/>Rif. a Info/Stato del ventilatore|
+|Info/Ventilatore Stato|`SÌ`|0 = Spento<br/>1 = Acceso<br/>o percentuale se ha la velocità|
+|Action/Ventilatore Pulsante On|`SÌ`|Rif. a Info/Ventilatore Stato|
+|Action/Ventilatore Pulsante Off|`SÌ`|Rif. a Info/Ventilatore Stato|
+|Action/Ventilatore Velocità di rotazione|`NO`|0-100<br/>Rif. a Info/Ventilatore Stato|
 
 Valvole
 ----------
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |----------------|:-----------:|------------|
-|Info/Rubinetto di Stato|`SÌ`|0 = Spento<br/>1 = Acceso|
-|Action/Pulsante On Tap|`SÌ`|Rif. a Info/Rubinetto di Stato|
-|Action/Pulsante di spegnimento|`SÌ`|Rif. a Info/Rubinetto di Stato|
+|Info/Rubinetto Stato|`SÌ`|0 = Spento<br/>1 = Acceso|
+|Action/Rubinetto Pulsante On|`SÌ`|Rif. a Info/Rubinetto Stato|
+|Action/Rubinetto Pulsante Off|`SÌ`|Rif. a Info/Rubinetto Stato|
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |----------------|:-----------:|------------|
-|Info/Stato dell'irrigazione|`SÌ`|0 = Spento<br/>1 = Acceso|
-|Action/Pulsante di attivazione dell'irrigazione|`SÌ`|Rif. a Info/Stato dell'irrigazione|
-|Action/Pulsante di spegnimento dell'irrigazione|`SÌ`|Rif. a Info/Stato dell'irrigazione|
+|Info/Irrigazione Stato|`SÌ`|0 = Spento<br/>1 = Acceso|
+|Action/Irrigazione Pulsante On|`SÌ`|Rif. a Info/Irrigazione Stato|
+|Action/Irrigazione Pulsante Off|`SÌ`|Rif. a Info/Irrigazione Stato|
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |----------------|:-----------:|------------|
-|Info/Valvola di stato generica|`SÌ`|0 = Spento<br/>1 = Acceso|
-|Action/Pulsante generico di accensione della valvola|`SÌ`|Rif. a Info/Valvola di stato generica|
-|Action/Pulsante generico di spegnimento della valvola|`SÌ`|Rif. a Info/Valvola di stato generica|
-|Action/Durata generica delle valvole|`NO`|0-3600 secondi|
-|Info/Valvola generica Tempo residuo|`NO`|0-3600 secondi|
+|Info/Valvola generica Stato|`SÌ`|0 = Spento<br/>1 = Acceso|
+|Action/Valvola generica Pulsante On|`SÌ`|Rif. a Info/Valvola generica Stato|
+|Action/Valvola generica Pulsante Off|`SÌ`|Rif. a Info/Valvola generica Stato|
+|Action/Valvola generica Durata|`NO`|0-3600 secondi|
+|Info/Valvola generica Durata residua|`NO`|0-3600 secondi|
 
 Interruttori
 ----------
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |----------------|:-----------:|------------|
-|Info/Interruttore di stato|`SÌ`|0 = Spento<br/>1 = Acceso|
-|Action/Pulsante di accensione|`SÌ`|Rif. a Info/Interruttore di stato|
-|Action/Interruttore di spegnimento|`SÌ`|Rif. a Info/Interruttore di stato|
+|Info/Interruttore Stato|`SÌ`|0 = Spento<br/>1 = Acceso|
+|Action/Interruttore Pulsante On|`SÌ`|Rif. a Info/Interruttore Stato|
+|Action/Interruttore Pulsante Off|`SÌ`|Rif. a Info/Interruttore Stato|
 
 Pulsante
 ----------
@@ -387,15 +387,15 @@ Tapparelle
 |Tipo generico  | Obbligatorio | Valori possibili |
 |---------------|:----------------:|----------------|
 |Info/Scheda Stato|`NO, ma un solo stato`|Se binario:<br/>0 = Chiuso<br/>1 = Aperto<br/>Se binario invertito:<br/>1 = Chiuso<br/>0 = Aperto<br/>Se numerico:<br/>min dello slider (altrimenti 0) = Chiuso <br/>max dello slider (altrimenti 100) = Aperto|
-|Info/Pannello di stato di chiusura|`NO, ma un solo stato`|Se binario:<br/>1 = Chiuso<br/>0 = Aperto<br/>Se binario invertito:<br/>0 = Chiuso<br/>1 = Aperto<br/>Se numerico:<br/>min dello slider (altrimenti 0) = Aperto<br/>max dello slider (altrimenti 100) = Chiuso|
+|Info/Tapparella Stato Chiusura|`NO, ma un solo stato`|Se binario:<br/>1 = Chiuso<br/>0 = Aperto<br/>Se binario invertito:<br/>0 = Chiuso<br/>1 = Aperto<br/>Se numerico:<br/>min dello slider (altrimenti 0) = Aperto<br/>max dello slider (altrimenti 100) = Chiuso|
 |Action/Tapparella Pulsante Montare|`Se c'è Giù`|Senza stato -> interruttore<br/>Con stato: rif. a Info/Scheda Stato|
 |Action/Tasto per abbassare la tapparella|`Se c'è Su`|Senza stato -> interruttore<br/>Con stato: rif. a Info/Scheda Stato|
 |Action/Tapparella Pulsante Stop|`NON utilizzato`|Senza stato -> interruttore<br/>Con stato: N/A|
 |Action/Tenda a scorrimento|`Se da solo`|Rif. a Info/Scheda Stato|
-|Info/Finestra di stato dell'inclinazione orizzontale|`NO`|Angolo 0->90°|
-|Action/Cursore di inclinazione orizzontale|`Se c'è lo stato inclinazione O`|Angolo 0->90°<br/>modificabile con il min-max dello slider|
-|Info/Otturatore di stato a inclinazione verticale|`NO`|Angolo 0->90°|
-|Action/Cursore Inclinazione verticale|`Se c'è lo stato inclinazione V`|Angolo 0->90°<br/>modificabile con il min-max dello slider|
+|Info/Tapparella Stato Inclinazione orizzontale|`NO`|Angolo 0->90°|
+|Action/Tapparella Slider Inclinazione orizzontale|`Se c'è lo stato inclinazione O`|Angolo 0->90°<br/>modificabile con il min-max dello slider|
+|Info/Tapparella Stato Inclinazione verticale|`NO`|Angolo 0->90°|
+|Action/Tapparella Slider Inclinazione verticale|`Se c'è lo stato inclinazione V`|Angolo 0->90°<br/>modificabile con il min-max dello slider|
 
 Veneziane (BSO)
 ----------
@@ -407,10 +407,10 @@ Finestre motorizzate
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |---------------|:----------------:|----------------|
-|Info/Stato delle finestre motorizzate|`SÌ`|0 = Chiuso<br/>100 = Aperto|
-|Action/Finestre motorizzate|`Se c'è Giù`|Rif. a Info/Stato delle finestre motorizzate|
-|Action/Finestra motorizzata verso il basso|`Se c'è Su`|Rif. a Info/Stato delle finestre motorizzate|
-|Action/Finestra scorrevole motorizzata|`Se da solo`|Rif. a Info/Stato delle finestre motorizzate|
+|Info/Finestra motorizzata Stato|`SÌ`|0 = Chiuso<br/>100 = Aperto|
+|Action/Finestra motorizzata Su|`Se c'è Giù`|Rif. a Info/Finestra motorizzata Stato|
+|Action/Finestra motorizzata Giù|`Se c'è Su`|Rif. a Info/Finestra motorizzata Stato|
+|Action/Finestra motorizzata Slider|`Se da solo`|Rif. a Info/Finestra motorizzata Stato|
 
 Riscaldamento a filo pilota
 ---------------------
@@ -476,15 +476,15 @@ Termostati HC
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |---------------|:----------------:|----------------|
-|Info/Stato HC del termostato (BINARIO)|`NO`|0 = Spento<br/>1 = Acceso<br/>Senza, lo stato acceso / spento è dedotto dalla modalità (Spento o no)|
-|Info/Stato del termostato HC (HUMAN)|`NO`|'heat' o 'chauffage'<br/>'cool' o 'climatisation'<br/>altro valore = a riposo<br/>Senza, lo stato mostrato (riscalda / raffredda) è dedotto dalla modalità|
-|Info/Termostato HC Mode|`SÌ se associato a una modalità HomeKit`|'Aucun' o 'Thermostat' = AUTO<br/>Esattamente il nome di un Action/Termostato HC Mode<br/> da associare a HEAT o COOL|
-|Action/Termostato HC Mode|`NO`|Modalità da associare a una modalità HomeKit: Riscaldamento, Raffreddamento, Spento e Auto (vedi la personalizzazione delle modalità nella configurazione del dispositivo)|
+|Info/Termostato HC Stato (BINARIO)|`NO`|0 = Spento<br/>1 = Acceso<br/>Senza, lo stato acceso / spento è dedotto dalla modalità (Spento o no)|
+|Info/Termostato HC Stato (UMANO)|`NO`|'heat' o 'chauffage'<br/>'cool' o 'climatisation'<br/>altro valore = a riposo<br/>Senza, lo stato mostrato (riscalda / raffredda) è dedotto dalla modalità|
+|Info/Termostato HC Modalità|`SÌ se associato a una modalità HomeKit`|'Aucun' o 'Thermostat' = AUTO<br/>Esattamente il nome di un Action/Termostato HC Modalità<br/> da associare a HEAT o COOL|
+|Action/Termostato HC Modalità|`NO`|Modalità da associare a una modalità HomeKit: Riscaldamento, Raffreddamento, Spento e Auto (vedi la personalizzazione delle modalità nella configurazione del dispositivo)|
 |Info/Termostato HC Temperatura ambiente|`NO`|-50 → 100|
-|Info/Termostato con set point HC|`SÌ`|10 → 38|
-|Info/Termostato con set point HC|`SÌ`|10 → 38|
-|Action/Termostato con set point HC|`SÌ`|10 → 38<br/>(o il min/max del comando azione se impostati)|
-|Action/Termostato con set point HC|`SÌ`|10 → 38<br/>(o il min/max del comando azione se impostati)|
+|Info/Termostato HC setpoint Caldo|`SÌ`|10 → 38|
+|Info/Termostato HC setpoint Freddo|`SÌ`|10 → 38|
+|Action/Termostato HC setpoint Caldo|`SÌ`|10 → 38<br/>(o il min/max del comando azione se impostati)|
+|Action/Termostato HC setpoint Freddo|`SÌ`|10 → 38<br/>(o il min/max del comando azione se impostati)|
 |Info/Blocco del termostato HC|`NO`|0 = Non bloccato<br/>1 = Bloccato|
 |Action/Blocco del termostato HC|`SÌ se c'è Info/Blocco`|N/A|
 |Action/Sblocco del termostato HC|`SÌ se c'è Info/Blocco`|N/A|
@@ -506,20 +506,20 @@ Altoparlanti (solo Eve)
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |---------------|:----------------:|----------------|
-|Info/Silenziamento degli altoparlanti|`NO`|1 = Muto<br/>0 = Audio attivo|
-|Action/Silenziamento degli altoparlanti|`Se non c'è Toggle`|Rif. a Info/Silenziamento degli altoparlanti|
-|Action/Disattivazione dell'altoparlante|`Se non c'è Toggle`|Rif. a Info/Silenziamento degli altoparlanti|
-|Action/Disattivazione dell'altoparlante|`Se da solo`|Rif. a Info/Silenziamento degli altoparlanti|
-|Info/Diffusore di volume|`SÌ`|%|
-|Action/Diffusore di volume|`SÌ`|Rif. a Info/Diffusore di volume|
+|Info/Altoparlante Muto|`NO`|1 = Muto<br/>0 = Audio attivo|
+|Action/Altoparlante Muto|`Se non c'è Toggle`|Rif. a Info/Altoparlante Muto|
+|Action/Altoparlante Riattiva audio|`Se non c'è Toggle`|Rif. a Info/Altoparlante Muto|
+|Action/Altoparlante Alterna muto|`Se da solo`|Rif. a Info/Altoparlante Muto|
+|Info/Altoparlante Volume|`SÌ`|%|
+|Action/Altoparlante Volume|`SÌ`|Rif. a Info/Altoparlante Volume|
 
 Multimedia (solo Eve)
 -----------------------------
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |---------------|:----------------:|----------------|
-|Info/Volume|`SÌ`|Come Info/Diffusore di volume|
-|Action/Volume|`SÌ`|Rif. a Info/Volume<br/>Come Action/Diffusore di volume|
+|Info/Volume|`SÌ`|Come Info/Altoparlante Volume|
+|Action/Volume|`SÌ`|Rif. a Info/Volume<br/>Come Action/Altoparlante Volume|
 
 Interruttore programmabile multivalore
 --------
@@ -542,7 +542,7 @@ Generico/Ambiente/Meteo
 
 |Tipo generico  | Obbligatorio | Valori possibili |
 |---------------|:----------------:|----------------|
-|Info/Occupazione di presenza|`NO`|0 = Nessuno<br/>1 = Qualcuno|
+|Info/Presenza Occupazione|`NO`|0 = Nessuno<br/>1 = Qualcuno|
 |Info/Qualità dell'aria (indice AQI)|`NO`|indice AQI|
 |Info/Qualità dell'aria (indice personalizzato)|`NO`|ppb o µg/m3<br/>Le soglie (Eccellente, Buona, Media, Inferiore, Scarsa) si impostano sotto i comandi del dispositivo. Il comando può essere numerico o un testo che contiene un numero (come lo crea a volte MQTTDiscovery)|
 |Info/Qualità dell'aria (PM2.5)|`NO`|µg/m3 (0 → 1000)<br/>Con Info/Qualità dell'aria (indice AQI) sul dispositivo: mostrato insieme all'indice<br/>Senza indice: la qualità dell'aria è calcolata dal PM2.5 secondo l'indice europeo (EAQI), con soglie fisse 5, 15, 50 e 90 µg/m3 (da Eccellente a Scarsa)|
@@ -552,11 +552,11 @@ Generico/Ambiente/Meteo
 |Info/Presenza|`NO`|0 = Nessun movimento<br/>1 = Movimento|
 |Info/Umidità|`NO`|%|
 |Info/CO2 (ppm)|`NO`|PPM|
-|Info/Indice UV del tempo|`NO`|Generico (solo Eve)|
+|Info/Meteo Indice UV|`NO`|Generico (solo Eve)|
 |Info/UV|`NO`|Indice UV (solo Eve)|
-|Info/Tempo di pioggia|`NO`|0 = Niente pioggia<br/>1 = Pioggia<br/>(solo Eve)|
-|Info/Tempo di neve|`NO`|0 = Niente neve<br/>1 = Neve<br/>(solo Eve)|
-|Info/Visibilità meteo|`NO`|Generico (solo Eve)|
+|Info/Meteo Pioggia|`NO`|0 = Niente pioggia<br/>1 = Pioggia<br/>(solo Eve)|
+|Info/Meteo Neve|`NO`|0 = Niente neve<br/>1 = Neve<br/>(solo Eve)|
+|Info/Meteo Visibilità|`NO`|Generico (solo Eve)|
 |Info/Potenza elettrica|`NO`|Watt (solo Eve), valore negativo accettato (immissione solare)<br/><br/>*da aggiungere a un dispositivo esistente*<br/>*Non come unico comando di un dispositivo*|
 |Info/Consumo elettrico|`NO`|kWh (solo Eve)<br/><br/>*da aggiungere a un dispositivo esistente*<br/>*Non come unico comando di un dispositivo*|
 |Info/Temperatura|`NO`|-270 → 100 °C (limiti di HomeKit)|
@@ -694,7 +694,7 @@ Per aggiungere un *plugin per Homebridge*, bisogna prima trovare quello adatto..
 
 Una volta trovato quello adatto, andate nella configurazione del *plugin Homebridge* e cliccate sul pulsante "*Plugin per Homebridge*". ![bouton-plugins](../images/hb2-bouton-plugins.png)
 
-Digitate il nome del plugin (con o senza homebridge- all'inizio, oppure @autore/homebridge-xxx per un plugin pubblicato con il nome del suo autore), cliccate su "Ricercare", verificate sulla scheda che si dichiari compatibile con la vostra installazione, poi cliccate su "Installare".
+Digitate il nome del plugin (con o senza homebridge- all'inizio, oppure @autore/homebridge-xxx per un plugin pubblicato con il nome del suo autore), cliccate su "Cerca", verificate sulla scheda che si dichiari compatibile con la vostra installazione, poi cliccate su "Installare".
 
 ![fenetre-plugins](../images/hb2-fenetre-plugins.png)
 
@@ -702,7 +702,7 @@ Primo passo fatto ;-) Sulla pagina GitHub del *plugin per Homebridge* che avete 
 
 ![noNPM](../images/noNPM.png)
 
-Secondo passo: bisogna fornire la configurazione del *plugin per Homebridge*... Sul loro GitHub, la maggior parte dei plugin indica una struttura JSON di configurazione. Se il plugin offre un modulo in Config-UI-X (pulsante *Configurazione* in *Plugin per Homebridge*), è la via più semplice, dalla rete locale. Altrimenti bisogna copiarla in un nuovo blocco della scheda **Piattaforme** o **Accessori** (pulsante *Piattaforme e accessori* della configurazione del plugin Homebridge, poi *Aggiungi una piattaforma* o *Aggiungi un accessorio*).
+Secondo passo: bisogna fornire la configurazione del *plugin per Homebridge*... Sul loro GitHub, la maggior parte dei plugin indica una struttura JSON di configurazione. Se il plugin offre un modulo in Config-UI-X (pulsante *Configurare* in *Plugin per Homebridge*), è la via più semplice, dalla rete locale. Altrimenti bisogna copiarla in un nuovo blocco della scheda **Piattaforme** o **Accessori** (pulsante *Piattaforme e accessori* della configurazione del plugin Homebridge, poi *Aggiungi una piattaforma* o *Aggiungi un accessorio*).
 
 ![bouton-plateformes](../images/hb2-bouton-plateformes.png)
 
@@ -804,7 +804,7 @@ Domande frequenti
 
 **-> Il demone Homebridge non vuole avviarsi!**
 
->Verificate di avere l'ultima versione delle dipendenze. In caso di dubbio, potete reinstallarle cliccando su "Rivivere". Se la reinstallazione delle dipendenze non funziona o indica un errore nel log delle dipendenze, aprite la sezione *Assistenza tecnica* in fondo alla pagina di configurazione del plugin e cliccate su *Riparazione e reinstallazione*.
+>Verificate di avere l'ultima versione delle dipendenze. In caso di dubbio, potete reinstallarle cliccando su "Rivivere". Se la reinstallazione delle dipendenze non funziona o indica un errore nel log delle dipendenze, aprite la sezione *Assistenza tecnica* in fondo alla pagina di configurazione del plugin e cliccate su *Riparare e reinstallare*.
 
 ![dependances-homebridge](../images/dependances-homebridge.png)
 
@@ -839,7 +839,7 @@ Domande frequenti
 3. Se non avete alcun hub HomeKit (iPad (se vecchia architettura HomeKit)/Apple TV/HomePod), verificate di essere collegati alla stessa rete di Jeedom. (Il protocollo HomeKit non supporta il routing)
 4. Se non si risolve, riavviate il vostro modem/router.
 5. Se non si risolve, verificate che il demone sia attivo. Se non lo è, riavviatelo. Verificate che non ci siano errori nel log.
-6. Se non si risolve, avviate una riparazione: pulsante *Riparazione* della sezione *Assistenza tecnica* (da aprire) in fondo alla configurazione del plugin (bisogna rimuovere il bridge da Casa).
+6. Se non si risolve, avviate una riparazione: pulsante *Riparare* della sezione *Assistenza tecnica* (da aprire) in fondo alla configurazione del plugin (bisogna rimuovere il bridge da Casa).
 7. Se non si risolve, avete un problema di rete: assicuratevi di attivare il multicast/multicast DNS/mDNS su tutto il percorso tra Jeedom, il vostro iPhone/iPad/... e l'hub HomeKit (iPad (se vecchia architettura HomeKit)/Apple TV/HomePod). Nessun routing tra questi tre dispositivi è supportato. Provate anche il parametro IGMP Snooping: se è attivo, disattivatelo e viceversa (ma mantenete la coerenza tra i vostri apparati).
 
 >Nei log ci sono molte informazioni; il prossimo capitolo vi spiega come analizzarli.
@@ -1464,7 +1464,7 @@ Bisogna configurare le modalità "Riscaldamento", "Raffreddamento", "Spento" e "
 Per "Spento", viene proposto automaticamente il comando il cui nome indica lo spegnimento (Off, Arrêt, Éteint, Stop…); se ne può scegliere un altro. Senza un comando per "Spento", "Spento" in Casa non fa nulla (viene scritto un avviso nel log).
 
 La riga "Auto" propone tre scelte:
-* **Reimpostare il valore di riferimento** (predefinito): "Auto" in Casa invia di nuovo il setpoint attuale, il che riporta il plugin Thermostat in modalità "Aucun" (nessuna) (vedi **E** qui sotto).
+* **Inviare di nuovo il setpoint** (predefinito): "Auto" in Casa invia di nuovo il setpoint attuale, il che riporta il plugin Thermostat in modalità "Aucun" (nessuna) (vedi **E** qui sotto).
 * **Nascondere**: "Auto" non viene più proposto in Casa (utile per un climatizzatore senza modalità automatica).
 * **Un comando di modalità**: "Auto" in Casa esegue questo comando (per esempio la modalità Auto di un climatizzatore). Un comando chiamato Auto, Automatique… viene proposto automaticamente.
 
@@ -1502,7 +1502,7 @@ Plugin "Alarme" (allarme)
 
 ### Configurazione #
 
-In HomeKit, la funzione allarme ha 4 modalità: "Disattivato", "Notte", "A distanza" e "Casa".
+In HomeKit, la funzione allarme ha 4 modalità: "Disattivato", "Notte", "Fuori casa" e "Casa".
 
 ![alarme](../images/alarme.png)
 ![alarmeeve](../images/alarmeeve.png)
