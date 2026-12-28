@@ -99,6 +99,12 @@ Questi file possono servire in caso di malfunzionamento del plugin.
 
 * Homebridge_start: contiene il log della creazione dei dispositivi in HomeKit; può indicarvi perché un dispositivo non appare, o appare male, in HomeKit
 
+* Homebridge_historique: conserva, da un avvio del demone all'altro, la data di ciò che è cambiato e può influire su Homebridge. Aiuta a capire perché un accessorio ha lasciato la sua stanza o non funziona più come prima. È mostrato anche in DebugInfo, dal più recente.
+  * Accessori aggiunti, rimossi o ricreati in Casa, con il motivo (deselezionato, disattivato, nome cambiato…).
+  * Tipi generici, impostazioni dei comandi (inversione, minimo, massimo…) e impostazioni della finestra della stanza (garage, qualità dell'aria, pulsanti, modalità…).
+  * Configurazione del plugin (senza codici né password) e versioni installate.
+  * È solo indicativo: le stanze e le automazioni sono salvate da Apple, il plugin non può ripristinarle. I valori dei comandi non ci sono, si trovano nella cronologia di Jeedom.
+
 * DebugInfo: non è un vero e proprio log, ma informazioni di debug che possono aiutare a diagnosticare il problema. Per ottenerle, impostate i log del demone su "Debug" o "Info", poi aggiornate la finestra (F5). Accanto a "Configurazione", nel plugin Homebridge, appare l'icona DebugInfo. Basta cliccarci sopra.
   * In alto, un riepilogo riprende lo stato del banner della pagina di configurazione (problemi, versioni, numero di accessori).
   * Ogni categoria si apre con un clic e ha il proprio pulsante di copia; le più lente (Avahi, cache Homebridge…) si riempiono qualche secondo dopo l'apertura.
@@ -821,6 +827,8 @@ Domande frequenti
 >Verificate che i tipi generici siano configurati bene. Ogni dispositivo inviato a Homebridge deve avere almeno un tipo generico "Stato".
 
 ![ypegelumi](../images/ypegelumi.png)
+
+>Guardate il dispositivo nella finestra della sua stanza. Se è in rosso, un errore ha impedito di crearlo all'avvio del demone: è indicato sulla sua scheda. Se era già in Casa, vi resta con «Nessuna risposta», con la sua stanza e le sue automazioni, fino alla correzione. Gli altri dispositivi non sono coinvolti.
 
 **-> Il mio Homebridge non esegue i comandi!**
 
