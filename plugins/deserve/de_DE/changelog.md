@@ -8,7 +8,10 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 
 # Änderungsprotokoll
 
-## Beta
+## 28-12-2026
+- Cron zum Erhöhen oder Verringern mit Bedingung hinzugefügt.
+
+## Anfangszustand
 - Ausführung der Verdienst-Aktionen (Ziel erreicht) und Abzugs-Aktionen (Ziel verloren), der Reihe nach, mit einer optionalen Bedingung pro Ereignis
 - Speicherung von Ereignissen und Neugestaltung des Layouts der Geräte
 - Option „Zurücksetzen“ pro Gerät, ohne die Abzugs-Aktionen auszulösen
@@ -16,4 +19,5 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 - Auswahl der Szenario-Schlüsselwörter für Aktionen (Meldung, Variable, Szenario…)
 - Neue Befehle „Prozent des Ziels“ und „Fehlend“
 - Konfigurierbare Stufen in Prozent des Ziels
+- Regelmäßige Punkte: Hinzufügen oder Abziehen von Punkten nach einem Cron, mit einer optionalen Bedingung
 - Code-Bereinigung und Minimalversion von Jeedom 4.3

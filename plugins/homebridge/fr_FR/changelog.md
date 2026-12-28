@@ -9,6 +9,31 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+28-12-2026
+----------
+
+**Nouveautés :**
+
+- Un historique garde, à chaque démarrage, ce qui a changé et qui peut agir sur Homebridge : accessoires ajoutés, retirés ou recréés dans Maison, types génériques, réglages, configuration et versions. Il est dans le DebugInfo et dans le log *homebridge_historique*.
+
+**Corrections :**
+
+- Un équipement qui provoque une erreur au démarrage n'empêche plus les autres de fonctionner. Il est laissé de côté et son erreur s'affiche en rouge dans la fenêtre de sa pièce. S'il était déjà dans Maison, il y reste « Sans réponse » jusqu'à la correction : il garde sa pièce et ses automatisations.
+- Volets avec un état binaire (ouvert / fermé) : Maison suit à nouveau la position quand le volet est bougé depuis Jeedom.
+- Interrupteurs programmables : les appuis doubles et longs ne sont plus pris pour des appuis simples. Un bouton « Multi-Valeur » jamais réglé utilise les valeurs par défaut (0 simple, 1 double, 2 long).
+- Sonnette : elle ne sonne plus une deuxième fois quand son état revient à 0.
+- Vannes : la durée réglée dans Maison est maintenant envoyée à Jeedom (*Action/Valve générique Durée*).
+- Haut-parleurs : le son coupé suit l'état de Jeedom, et couper le son n'agit plus sur le volume quand il existe une commande pour cela.
+- Thermostats HC : quand une scène règle les deux consignes en même temps, Jeedom reçoit maintenant les deux.
+- Lampes : quand une scène règle la luminosité et la température de couleur en même temps, Jeedom reçoit maintenant les deux. Pareil pour les deux inclinaisons d'un volet.
+- Lampes : après un réglage de luminosité dans Maison, les changements faits ensuite depuis Jeedom arrivent à nouveau dans Maison. Une seule lampe avec l'éclairage adaptatif suffisait à les bloquer pour toutes.
+- L'avertissement « Nom changé » n'apparaît plus par erreur quand un scénario a le même numéro qu'un équipement renommé.
+
+**Langues :**
+
+- La documentation et le changelog existent maintenant en anglais, allemand, espagnol, italien et portugais, et s'ouvrent dans la langue de Jeedom.
+- Traductions du plugin corrigées dans ces cinq langues. En italien, la page de configuration et la fenêtre des pièces fonctionnent à nouveau.
+
 23-12-2026
 ----------
 

@@ -172,16 +172,17 @@ HomePods können ein Webradio wiedergeben, das vom Daemon per AirPlay Audio gese
 
 Die Logos werden einmalig von Jeedom heruntergeladen und von Jeedom bereitgestellt (es erfolgt kein Aufruf von Drittanbieter-Websites bei jeder Anzeige). Ein Radio ohne Logo zeigt ein Radio-Symbol an.
 
-Anzeigen mit homepTalk
+Ansagen mit homepTalk
 =======================
 
 Mit dem Plugin **homepTalk** werden seine Ansagen auf den HomePods (Befehl **Sprich**, Töne) automatisch über aTVremote weitergeleitet, sofern dieses installiert ist und der Daemon läuft. Es sind keine Einstellungen erforderlich.
 
 - **Schneller**: Die Anzeige erscheint 1 bis 3 Sekunden nach der Aktion.
-- Während der Ansage zeigt das Widget **Ansage** als Medientyp, den angesagten Text als Titel und das **homepTalk-Symbol** als Miniaturbild an.
+- Während der Ansage zeigt das Widget **Durchsage** als Medientyp, den angesagten Text als Titel und das **homepTalk-Symbol** als Miniaturbild an.
 - Nach der Ansage kehrt die Lautstärke zurück und **die Wiedergabe wird fortgesetzt**: Musik, Radio, Tonübertragung über Apple TV, Film aus dem Heimkino. Ein HomePod, der Teil einer Multiroom-Gruppe war, wird wieder in diese integriert.
 - **Stereopaar**: Die Ansage kommt vom HomePod, der das Paar anführt. **Heimkino**: Die Ansage kommt von einem vorderen HomePod, und die Lautstärke gilt für das gesamte Heimkino, solange die Ansage läuft; der Film wird angehalten und anschließend fortgesetzt.
 - **Mehrere aufeinanderfolgende Ansagen** werden nacheinander abgespielt, und das, was vor der ersten Ansage lief, wird nach der letzten wieder fortgesetzt (eine angehaltene Musik bleibt angehalten).
+- **Mehrere Jeedom auf denselben HomePods**: Eine Ansage, die von einem anderen Jeedom (oder von einem iPhone, einem Mac…) unterbrochen wird, wird von vorne abgespielt, sobald der HomePod frei ist, höchstens 30 Sekunden lang. Wenn ein anderes Jeedom spielt, erscheint dessen Name im Widget: Geben Sie jedem einen anderen Namen (**Einstellungen → System → Konfiguration**, „Name Ihres Jeedom“).
 - **Pause** oder **Stopp-Taste** unterbrechen die Ansage.
 - Ankündigung zum einzigen HomePod, der eine Multiroom-Gruppe bei der Wiedergabe von Apple Music-Musik anführt: Die Musikwiedergabe kann mit einem anderen Titel fortgesetzt werden.
 
@@ -207,7 +208,7 @@ Infos
 - **Status**: Klartext-Anzeige: Wird gerade abgespielt, Auf Pause, Gestoppt, Wird geladen, Schnellvorlauf/Rücklauf, Inaktiv, Keine Medien.
 - **Aktuelle Wiedergabe**: Binärwert, 1, wenn das Gerät spielt.
 - **Nicht im Standby-Modus** (Apple TV 4 und höher): Binärwert, 1, wenn das Apple TV eingeschaltet ist.
-- **Titel**, **Interpret**, **Album**, **Genre**, **Medientyp**: Informationen zur aktuell wiedergegebenen Datei, sofern verfügbar. **Medientyp** kann „Musik“, „Video“ oder „TV“ lauten.
+- **Titel**, **Interpret**, **Album**, **Genre**, **Medientyp**: Informationen zur aktuell wiedergegebenen Datei, sofern verfügbar. **Medientyp** kann „Musik“, „Video“, „TV“ oder „Durchsage“ lauten.
 - **Position**: Position und Dauer, zum Beispiel `5s/03:50 (2%)`.
 - **URL Artwork**: Pfad zum Cover.
 - **Wiederholung** / **Wiederholung durch den Benutzer**, **Zufällig** / **Zufällig durch den Benutzer**: Status der Modi.

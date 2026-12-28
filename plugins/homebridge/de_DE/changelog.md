@@ -9,6 +9,31 @@ Wenn nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Update 
 Änderungsprotokoll
 =========
 
+28-12-2026
+----------
+
+**Neu:**
+
+- Bei jedem Start hält ein Verlauf fest, was sich geändert hat und sich auf Homebridge auswirken kann: in „Home“ hinzugefügtes, entferntes oder neu erstelltes Zubehör, generische Typen, Einstellungen, Konfiguration und Versionen. Er steht in DebugInfo und im Log *homebridge_historique*.
+
+**Korrekturen:**
+
+- Ein Gerät, das beim Start einen Fehler verursacht, hindert die anderen nicht mehr am Funktionieren. Es wird beiseitegelassen und sein Fehler erscheint rot im Fenster seines Raums. War es bereits in „Home“, bleibt es dort mit „Keine Antwort“, bis der Fehler behoben ist: Es behält seinen Raum und seine Automationen.
+- Rollläden mit binärem Zustand (offen / geschlossen): „Home“ folgt wieder der Position, wenn der Rollladen von Jeedom aus bewegt wird.
+- Programmierbare Schalter: Doppelte und lange Klicks werden nicht mehr als einfache Klicks gewertet. Eine nie eingestellte „Multi-Wert“-Taste verwendet die Standardwerte (0 einfach, 1 doppelt, 2 lang).
+- Türklingel: Sie klingelt nicht mehr ein zweites Mal, wenn ihr Zustand auf 0 zurückgeht.
+- Ventile: Die in „Home“ eingestellte Dauer wird jetzt an Jeedom gesendet (*Action/Generisches Ventil Dauer*).
+- Lautsprecher: Die Stummschaltung folgt dem Zustand in Jeedom, und Stummschalten verändert die Lautstärke nicht mehr, wenn es dafür einen Befehl gibt.
+- HC-Thermostate: Wenn eine Szene beide Sollwerte gleichzeitig einstellt, erhält Jeedom jetzt beide.
+- Lampen: Wenn eine Szene Helligkeit und Farbtemperatur gleichzeitig einstellt, erhält Jeedom jetzt beides. Das gilt auch für die beiden Neigungen eines Rollladens.
+- Lampen: Nach einer Helligkeitsänderung in „Home“ kommen spätere Änderungen aus Jeedom wieder in „Home“ an. Eine einzige Lampe mit adaptiver Beleuchtung reichte aus, um sie für alle Lampen zu blockieren.
+- Die Warnung „Name geändert“ erscheint nicht mehr irrtümlich, wenn ein Szenario dieselbe Nummer hat wie ein umbenanntes Gerät.
+
+**Sprachen:**
+
+- Die Dokumentation und das Changelog gibt es jetzt auf Englisch, Deutsch, Spanisch, Italienisch und Portugiesisch, und sie öffnen sich in der Sprache von Jeedom.
+- Übersetzungen des Plugins in diesen fünf Sprachen korrigiert. Auf Italienisch funktionieren die Konfigurationsseite und das Raumfenster wieder.
+
 23-12-2026
 ----------
 

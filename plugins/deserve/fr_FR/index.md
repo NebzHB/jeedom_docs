@@ -25,6 +25,17 @@ Dans **Plugins → Automatisme → Mérite**, cliquez sur **Ajouter** et donnez 
 - **Remise à zéro** : si cette case est cochée, le compteur repasse à 0 dès que le but est atteint, juste après l'exécution des actions méritantes. *Est Méritant* repasse alors aussi à 0, **sans** lancer les actions déméritantes. Chaque franchissement du but se comporte donc comme une impulsion, ce qui convient bien à un système de paliers ou de récompenses.
 - **Où sont utilisées les commandes** : liste des scénarios, vues, designs, etc. qui utilisent les commandes de cet équipement.
 
+## Points réguliers
+
+Les points réguliers ajoutent ou retirent des points automatiquement, sans scénario. Chaque ligne contient :
+
+- **Mérite (+)** ou **Démérite (−)**, et le nombre de points.
+- Un **cron**, qui fixe la régularité. Le bouton à droite du champ ouvre l'assistant cron de Jeedom.
+- Une **condition** facultative. Si elle est vide, les points sont appliqués dans tous les cas. Si elle est fausse ou ne peut pas être évaluée, rien n'est appliqué à cette échéance.
+- Une case pour désactiver la ligne sans la supprimer.
+
+Les paliers, les actions méritantes et déméritantes et la remise à zéro fonctionnent comme avec un Mérite ou un Démérite manuel. Sans condition, un ajout régulier continue après le but : pour l'arrêter, utilisez par exemple la condition *Est Méritant* == 0.
+
 ## Paliers
 
 Les paliers permettent de déclencher des actions **avant** d'atteindre le but, par exemple pour prévenir qu'un entretien approche.
@@ -44,7 +55,7 @@ Les actions ne s'exécutent qu'au **franchissement** du but. Ajouter des points 
 
 Les actions sont regroupées en **évènements** :
 
-- Chaque évènement a une **condition** facultative. Si elle est fausse, l'évènement entier est ignoré. Si elle est laissée vide, l'évènement s'exécute toujours.
+- Chaque évènement a une **condition** facultative. Si elle est fausse ou ne peut pas être évaluée, l'évènement entier est ignoré. Si elle est laissée vide, l'évènement s'exécute toujours.
 - Chaque évènement contient une ou plusieurs **actions**. Pour chacune, on peut choisir une commande action (bouton liste) ou un mot-clé de scénario : message, variable, scénario, attendre, alerte… (bouton mot-clé).
 - Une action peut être désactivée sans être supprimée en décochant sa case.
 - Les évènements sont exécutés dans l'ordre affiché, et les actions de chaque évènement aussi. Les actions peuvent être réordonnées avec la poignée.

@@ -8,6 +8,9 @@ Se non è specificato nulla, probabilmente si tratta di un piccolo aggiornamento
 
 # Registro delle modifiche
 
+## 22-12-2026 - beta
+- Home Cinema di un'Apple TV: non viene più perso mentre l'Apple TV riceve musica in AirPlay da un iPhone o da un Mac. Prima, i suoi HomePod ricomparivano durante la riproduzione (widget, uscite audio, volume)
+
 ## 18-12-2026 - beta
 - Annunci homepTalk: al termine di un annuncio, viene riprodotta nuovamente solo la musica (o il video) che era in riproduzione in precedenza. Un annuncio o un suono che era in riproduzione immediatamente prima (ad esempio inviato da un altro Jeedom o una notifica di pochi secondi) non fa ripartire la musica dell'HomePod
 - Più dispositivi Jeedom collegati allo stesso HomePod: un annuncio interrotto dal suono proveniente da un altro dispositivo Jeedom (o da un iPhone, un Mac…) viene riprodotto dall’inizio non appena l’HomePod è libero, per un massimo di 30 secondi. Ciò che stava suonando prima dell’annuncio riprende una volta che l’altro è terminato, senza interromperlo. Una radio interrotta da un annuncio proveniente da un altro dispositivo Jeedom riprende quindi la riproduzione

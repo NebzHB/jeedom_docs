@@ -9,6 +9,31 @@ Se nada for indicado, trata-se provavelmente de uma pequena atualização de ort
 Registo de alterações
 =========
 
+28-12-2026
+----------
+
+**Novidades:**
+
+- Em cada arranque, um histórico guarda o que mudou e pode afetar o Homebridge: acessórios adicionados, retirados ou recriados na Casa, tipos genéricos, definições, configuração e versões. Está no DebugInfo e no registo *homebridge_historique*.
+
+**Correções:**
+
+- Um equipamento que provoca um erro no arranque já não impede os outros de funcionar. É deixado de lado e o seu erro aparece a vermelho na janela da sua divisão. Se já estava na Casa, fica lá «Sem resposta» até à correção: mantém a sua divisão e as suas automatizações.
+- Estores com um estado binário (aberto / fechado): a Casa volta a acompanhar a posição quando o estore é movido a partir do Jeedom.
+- Interruptores programáveis: os cliques duplos e longos já não são confundidos com cliques simples. Um botão «Multi-Valor» nunca configurado usa os valores predefinidos (0 simples, 1 duplo, 2 longo).
+- Campainha: já não toca uma segunda vez quando o seu estado volta a 0.
+- Válvulas: a duração definida na Casa é agora enviada para o Jeedom (*Action/Válvula genérica Tempo*).
+- Altifalantes: o silêncio segue o estado do Jeedom, e silenciar já não atua sobre o volume quando existe um comando para isso.
+- Termóstatos HC: quando um cenário define as duas temperaturas ao mesmo tempo, o Jeedom recebe agora ambas.
+- Lâmpadas: quando um cenário define o brilho e a temperatura da cor ao mesmo tempo, o Jeedom recebe agora ambos. O mesmo se aplica às duas inclinações de um estore.
+- Lâmpadas: depois de ajustar o brilho na Casa, as alterações feitas a seguir a partir do Jeedom voltam a chegar à Casa. Bastava uma única lâmpada com iluminação adaptativa para as bloquear em todas.
+- O aviso «Nome alterado» já não aparece por engano quando um cenário tem o mesmo número que um equipamento cujo nome mudou.
+
+**Idiomas:**
+
+- A documentação e o changelog existem agora em inglês, alemão, espanhol, italiano e português, e abrem na língua do Jeedom.
+- Traduções do plugin corrigidas nestas cinco línguas. Em italiano, a página de configuração e a janela das divisões voltam a funcionar.
+
 23-12-2026
 ----------
 

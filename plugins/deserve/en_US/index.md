@@ -25,6 +25,17 @@ In **Plugins → Automation → Mérite**, click **Add** and give your Deserving
 - **Reset**: if this box is checked, the counter goes back to 0 as soon as the goal is reached, right after the merit actions are executed. *Is Deserving* then also goes back to 0, **without** running the demerit actions. Each time the goal is reached therefore behaves like a pulse, which suits a step or reward system well.
 - **Where the commands are used**: a list of scenarios, views, designs, etc., that use the commands for this device.
 
+## Regular points
+
+Regular points add or remove points automatically, without a scenario. Each line contains:
+
+- **Merit (+)** or **Demerit (−)**, and the number of points.
+- A **cron**, which sets the frequency. The button to the right of the field opens Jeedom's cron assistant.
+- An optional **condition**. If it is empty, the points are applied in all cases. If it is false or cannot be evaluated, nothing is applied that time.
+- A checkbox to disable the line without deleting it.
+
+Steps, merit and demerit actions and the reset work as they do with a manual Merit or Demerit. With no condition, a regular addition continues past the goal: to stop it, use for example the condition *Is Deserving* == 0.
+
 ## Steps
 
 Steps let you trigger actions **before** the goal is reached, for example to warn that maintenance is coming up.
@@ -44,7 +55,7 @@ Actions only run when the goal is **crossed**. Adding points to a device that is
 
 Actions are grouped into **events**:
 
-- Each event has an optional **condition**. If it is false, the entire event is ignored. If it is left blank, the event always runs.
+- Each event has an optional **condition**. If it is false or cannot be evaluated, the whole event is ignored. If it is left empty, the event always runs.
 - Each event contains one or more **actions**. For each one, you can choose an action command (list button) or a scenario keyword: message, variable, scenario, wait, alert… (keyword button).
 - You can disable an action without deleting it by unchecking its box.
 - Events are executed in the order displayed, and so are the actions for each event. Actions can be reordered using the handle.

@@ -8,6 +8,9 @@ Sofern nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Updat
 
 # Änderungsprotokoll
 
+## 22-12-2026
+- Heimkino eines Apple TV: Es geht nicht mehr verloren, während das Apple TV Musik per AirPlay von einem iPhone oder Mac empfängt. Bisher tauchten die zugehörigen HomePods während der Wiedergabe wieder auf (Widgets, Audioausgänge, Lautstärke)
+
 ## 18-12-2026
 - homepTalk-Ankündigungen: Am Ende einer Ankündigung wird nur die zuvor abgespielte Musik (oder das Video) wieder fortgesetzt. Eine Ankündigung oder ein Ton, der unmittelbar zuvor abgespielt wurde (z. B. von einem anderen Jeedom gesendet oder eine Benachrichtigung von wenigen Sekunden), führt nicht dazu, dass die Musik vom HomePod erneut gestartet wird.
 - Mehrere Jeedom-Geräte auf denselben HomePods: Eine Ansage, die durch den Ton eines anderen Jeedom-Geräts (oder eines iPhones, eines Macs…) unterbrochen wird, wird von vorne abgespielt, sobald der HomePod wieder frei ist, und zwar für maximal 30 Sekunden. Was vor der Ansage lief, wird fortgesetzt, sobald die andere Ansage beendet ist, ohne dass sie unterbrochen wird. Ein Radiosender, der durch eine Ansage eines anderen Jeedom-Geräts unterbrochen wurde, läuft anschließend weiter

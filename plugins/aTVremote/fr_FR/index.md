@@ -182,6 +182,7 @@ Avec le plugin **homepTalk**, ses annonces sur les HomePod (commande **Parle**, 
 - Après l'annonce, le volume revient et **ce qui jouait reprend** : musique, radio, son envoyé par une Apple TV, film du Home Cinéma. Un HomePod qui faisait partie d'un groupe multiroom y est remis.
 - **Paire stéréo** : l'annonce sort du HomePod qui mène la paire. **Home Cinéma** : elle sort d'un HomePod de l'avant, et son volume s'applique à tout le Home Cinéma le temps de l'annonce ; le film se met en pause puis reprend.
 - **Plusieurs annonces à la suite** sont jouées l'une après l'autre, et ce qui jouait avant la première reprend après la dernière (une musique en pause reste en pause).
+- **Plusieurs Jeedom sur les mêmes HomePod** : une annonce coupée par un autre Jeedom (ou par un iPhone, un Mac…) est rejouée depuis le début dès que le HomePod est libre, pendant 30 secondes au plus. Quand c'est un autre Jeedom qui joue, son nom s'affiche dans le widget : donnez un nom différent à chacun (**Réglages → Système → Configuration**, « Nom de votre Jeedom »).
 - **Pause** ou **Bouton Stop** arrêtent l'annonce.
 - Annonce sur le seul HomePod qui mène un groupe multiroom pendant de la musique Apple Music : la musique peut reprendre sur une autre chanson.
 
@@ -207,7 +208,7 @@ Infos
 - **Statut** : état en clair : Lecture en cours, En pause, Stoppé, Chargement en cours, Avance / Recul rapide, Inactif, Aucun Media.
 - **Lecture en cours** : binaire, 1 si l'appareil joue.
 - **Hors Veille** (Apple TV 4 et plus) : binaire, 1 si l'Apple TV est allumée.
-- **Titre**, **Artiste**, **Album**, **Genre**, **Type Media** : informations sur la lecture en cours, si disponibles. **Type Media** vaut « Musique », « Vidéo » ou « TV ».
+- **Titre**, **Artiste**, **Album**, **Genre**, **Type Media** : informations sur la lecture en cours, si disponibles. **Type Media** vaut « Musique », « Vidéo », « TV » ou « Annonce ».
 - **Position** : position et durée, par exemple `5s/03:50 (2%)`.
 - **URL Artwork** : chemin de la pochette.
 - **Répétition** / **Répétition Humain**, **Aléatoire** / **Aléatoire Humain** : état des modes.

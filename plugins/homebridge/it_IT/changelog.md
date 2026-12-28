@@ -9,6 +9,31 @@ Se non è indicato nulla, si tratta probabilmente di un piccolo aggiornamento di
 Registro delle modifiche
 =========
 
+28-12-2026
+----------
+
+**Novità:**
+
+- A ogni avvio, una cronologia conserva ciò che è cambiato e può influire su Homebridge: accessori aggiunti, rimossi o ricreati in Casa, tipi generici, impostazioni, configurazione e versioni. Si trova in DebugInfo e nel log *homebridge_historique*.
+
+**Correzioni:**
+
+- Un dispositivo che provoca un errore all'avvio non impedisce più agli altri di funzionare. Viene lasciato da parte e il suo errore è mostrato in rosso nella finestra della sua stanza. Se era già in Casa, vi resta con «Nessuna risposta» fino alla correzione: mantiene la sua stanza e le sue automazioni.
+- Tapparelle con uno stato binario (aperta / chiusa): Casa segue di nuovo la posizione quando la tapparella viene mossa da Jeedom.
+- Interruttori programmabili: le pressioni doppie e lunghe non vengono più scambiate per pressioni singole. Un pulsante «Multivalore» mai impostato usa i valori predefiniti (0 singola, 1 doppia, 2 lunga).
+- Campanello: non suona più una seconda volta quando il suo stato torna a 0.
+- Valvole: la durata impostata in Casa viene ora inviata a Jeedom (*Action/Valvola generica Durata*).
+- Altoparlanti: il muto segue lo stato di Jeedom, e togliere l'audio non agisce più sul volume quando esiste un comando apposito.
+- Termostati HC: quando una scena imposta i due setpoint contemporaneamente, Jeedom ora li riceve entrambi.
+- Lampade: quando una scena imposta contemporaneamente la luminosità e la temperatura del colore, Jeedom ora le riceve entrambe. Lo stesso vale per le due inclinazioni di una tapparella.
+- Lampade: dopo una regolazione della luminosità in Casa, le modifiche fatte in seguito da Jeedom arrivano di nuovo in Casa. Bastava una sola lampada con l'illuminazione adattiva per bloccarle su tutte.
+- L'avviso «Nome cambiato» non appare più per errore quando uno scenario ha lo stesso numero di un dispositivo rinominato.
+
+**Lingue:**
+
+- La documentazione e il changelog esistono ora in inglese, tedesco, spagnolo, italiano e portoghese, e si aprono nella lingua di Jeedom.
+- Traduzioni del plugin corrette in queste cinque lingue. In italiano, la pagina di configurazione e la finestra delle stanze funzionano di nuovo.
+
 23-12-2026
 ----------
 

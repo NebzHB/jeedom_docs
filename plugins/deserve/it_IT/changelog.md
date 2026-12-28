@@ -8,7 +8,10 @@ Se non è specificato nulla, probabilmente si tratta di un piccolo aggiornamento
 
 # Registro delle modifiche
 
-## Beta
+## 28-12-2026
+- Aggiunto un cron di incremento o decremento con condizione.
+
+## Stato iniziale
 - Esecuzione delle azioni di merito (obiettivo raggiunto) e di demerito (obiettivo perso), in ordine, con una condizione facoltativa per evento
 - Salvataggio degli eventi e riprogettazione del layout delle apparecchiature
 - Opzione «Reset» per dispositivo, senza eseguire le azioni di demerito
@@ -16,4 +19,5 @@ Se non è specificato nulla, probabilmente si tratta di un piccolo aggiornamento
 - Selettore di parole chiave dello scenario per le azioni (messaggio, variabile, scenario…)
 - Nuovi comandi «Percentuale dell'obiettivo» e «Mancante»
 - Livelli configurabili in percentuale dell'obiettivo
+- Punti regolari: aggiunta o rimozione di punti secondo un cron, con una condizione facoltativa
 - Riorganizzazione del codice e versione minima di Jeedom 4.3

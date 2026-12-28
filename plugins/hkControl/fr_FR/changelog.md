@@ -9,6 +9,13 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+28-12-2026
+--------
+**Maison (via Homebridge) : éclairage adaptatif**
+* Les lampes avec luminosité et température de couleur peuvent proposer l'éclairage adaptatif dans Maison : il s'active ensuite sur la lampe dans l'app, et Homebridge fait évoluer sa température de couleur au fil de la journée. (Nécessite un controleur Homekit)
+* Réglage **Éclairage adaptatif** dans l'encart Maison (via Homebridge) de l'équipement, aussi pour une lampe derrière un pont. Coché par défaut pour une lampe qui le gère nativement. Décoché pour les autres : une lampe qui ne supporte pas qu'on change sa température de couleur sans l'allumer risque de s'allumer d'elle-même. Appliqué sans redémarrage.
+* homebridge-hkcontrol est mis à jour tout seul (relance automatique des dépendances) pour en profiter.
+
 18-12-2026
 --------
 **Nouveau : widget selon le type d'accessoire (BETA)**

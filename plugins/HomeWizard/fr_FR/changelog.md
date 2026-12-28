@@ -6,7 +6,7 @@ description: Changelog du plugin HomeWizard Energy
 ---
 Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'orthographe, de librairie ou pour la compatibilité Jeedom V4
 
-# Beta
+# 28-12-2026
 - Energy Socket : l'état (verrouillage, marche/arrêt) pouvait rester figé après une courte coupure wifi de la prise, jusqu'au redémarrage du démon (les mesures continuaient). Il se met de nouveau à jour dès que la prise répond
 
 # 13-12-2026
