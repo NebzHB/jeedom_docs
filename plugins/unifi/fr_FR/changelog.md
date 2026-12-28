@@ -8,7 +8,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
-## En Beta
+## 28-12-2026
 
 * **Sécurité** : le démon n'accepte plus que les demandes de Jeedom, depuis la même machine (127.0.0.1) et avec la clé API du plugin. La clé API était déjà exigée depuis la version du 04-12-2026 ; le démon n'est maintenant plus du tout joignable depuis le réseau. 
 * Si la clé API du plugin est régénérée dans Jeedom, redémarrez le démon (un message l'indique dans le log).
