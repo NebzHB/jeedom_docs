@@ -82,6 +82,8 @@ Onglet Equipement
 
 -   **Hauteur du widget** : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
 
+-   **Délai avant absence (min)** (En Beta, Clients uniquement) : 0 par défaut, le client passe Absent dès sa déconnexion. Avec un délai, il ne passe Absent que s'il n'est pas revenu au bout de ce temps : s'il se reconnecte avant, il reste Présent et rien n'apparaît dans l'historique. L'absence est confirmée par le relevé régulier, donc au plus une minute environ après la fin du délai. Utile pour les téléphones qui coupent leur Wi-Fi en veille, par exemple 5 ou 6 minutes.
+
 -   **Catégorie** : catégorie (couleur) de l'équipement sur le dashboard
 
 -   **Commentaire** : permet d'écrire un commentaire sur l'équipement.
@@ -290,6 +292,10 @@ Jeedom n'accepte pas deux équipements du même nom dans une même pièce. Si de
 Ce cas, peut être également rencontré lorsque vous avez un équipement qui peut etre connecté de plusieurs façons différentes à votre réseau.
 Par exemple avec un PC portable a généralement une inerface réseau filaire (ethernet) et une autre sans-fil (wifi). Par défaut, ce dernier peut apparaitre avec le même nom dans le controleur Unifi et causer l'erreur décrite ci-dessus dans Jeedom.
 Dans le controleur Unifi, ajoutez un suffixe afin de les différencier (ex: ethernet ou wifi) et relancer un scan coté Jeedom.
+
+**Un téléphone passe Absent puis Présent alors qu'il n'a pas quitté la maison ?** (En Beta)
+
+En veille, beaucoup de téléphones coupent leur Wi-Fi quelques minutes : le contrôleur les voit se déconnecter puis revenir. Réglez un **Délai avant absence** sur l'équipement du téléphone (par exemple 6 minutes) : il ne passera Absent que s'il n'est pas revenu au bout de ce délai, sans scénario à faire.
 
 **La présence d'un téléphone ne fonctionne pas (toujours absent, ou un nouveau Client apparaît) ?**
 
