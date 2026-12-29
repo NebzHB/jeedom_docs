@@ -8,6 +8,10 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
+## En Beta
+
+* **Présence des clients** : nouveau réglage **Délai avant absence (min)** sur un client. Avec un délai, il ne passe Absent que s'il n'est pas revenu au bout de ce temps, ce qui évite les fausses absences des téléphones qui coupent leur Wi-Fi en veille. 0 par défaut : rien ne change si vous ne le réglez pas.
+
 ## 28-12-2026
 
 * **Sécurité** : le démon n'accepte plus que les demandes de Jeedom, depuis la même machine (127.0.0.1) et avec la clé API du plugin. La clé API était déjà exigée depuis la version du 04-12-2026 ; le démon n'est maintenant plus du tout joignable depuis le réseau. 
