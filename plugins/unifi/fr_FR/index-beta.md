@@ -90,7 +90,7 @@ Onglet Equipement
 
 -   **Commentaire** : permet d'écrire un commentaire sur l'équipement.
 
--   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan. Pour un Client Thread (En Beta) : fabricant, produit, numéro de série et firmware, réseau Thread, types d'appareil (capteur de température, d'humidité...) et **Fabrics** (les écosystèmes Matter où il est appairé : Apple Maison, Home Assistant...).
+-   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan. Pour un Client Thread (En Beta) : fabricant, produit, numéro de série (si l'appareil le fournit) et firmware, adresse IPv6 joignable depuis le réseau local (un appareil Thread n'a pas d'IPv4), réseau Thread, types d'appareil (capteur de température, d'humidité...) et **Fabrics** (les écosystèmes Matter où il est appairé : Apple Maison, Home Assistant...).
 
 
 Onglet Commandes
