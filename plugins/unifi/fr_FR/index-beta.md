@@ -58,6 +58,8 @@ plugins puis Monitoring. Vous retrouvez ici :
     -   A coté de chaque titre de catégories, vous pouvez lancer le scan sur ce type uniquement
     -   A coté du titre des Clients, vous pouvez cliquer sur la poubelle pour supprimer les Clients (uniquement dans jeedom) qui sont en non-actif (où la case Actif n'est pas cochée) et les ignorer lors des prochains scans (pour ne plus les ignorer, Configuration du plugin > Bouton "Gérer les clients ignorés")
 
+> **Clients Thread** (En Beta) : les appareils Matter sur Thread (capteurs, prises...) n'ont pas d'adresse MAC et n'apparaissent pas dans les Clients. Ils ont leur propre partie **Mes Clients Thread**, avec son scan et sa poubelle comme les Clients. Il faut UniFi Network 11 sur une Cloud Gateway, et que l'appareil soit visible dans UniFi (Matter Devices, connexion Thread) : sans cela la partie n'apparaît pas. Comme les clients, ils sont créés désactivés et invisibles. Les appareils Matter en Wi-Fi restent des Clients normaux.
+
 > **Image des clients** : lors d'un scan (et de celui fait automatiquement chaque nuit), chaque client prend l'icône qu'il a dans le contrôleur : l'image personnalisée que vous avez envoyée dans UniFi, sinon l'icône que vous y avez choisie, sinon celle détectée par UniFi. Elle est téléchargée chez UniFi, il faut donc un accès internet ; sinon le client garde l'image générique filaire ou Wi-Fi. Si vous changez l'icône d'un client dans UniFi, relancez un scan des Clients pour la voir dans Jeedom. Les images qui ne servent plus (image remplacée, client supprimé) sont effacées à ce même scan.
 
 
@@ -88,7 +90,7 @@ Onglet Equipement
 
 -   **Commentaire** : permet d'écrire un commentaire sur l'équipement.
 
--   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan.
+-   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan. Pour un Client Thread (En Beta) : fabricant, produit, numéro de série et firmware, réseau Thread, types d'appareil (capteur de température, d'humidité...) et **Fabrics** (les écosystèmes Matter où il est appairé : Apple Maison, Home Assistant...).
 
 
 Onglet Commandes
@@ -106,6 +108,8 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec un widget du plu
 -   **Site** : contrôleur à jour ou mise à jour disponible, nombre d'équipements UniFi en ligne et de clients présents (parmi ceux créés dans Jeedom), bouton **LED** du site et **Rescan Clients**.
 
 -   **Client** : présent ou absent, adresse IP (avec la mention **fixe** si elle est réservée dans UniFi), réseau Wi-Fi, signal, satisfaction, canal, débits en réception et en envoi, boutons **Bloquer** et **Reconnecter**. Un client filaire n'a pas les informations Wi-Fi.
+
+-   **Client Thread** (En Beta) : disponible ou indisponible, fabricant et types d'appareil, batterie, signal, **routeur de bordure** (par exemple un HomePod) et **parent** (l'appareil du maillage Thread par lequel il passe). La batterie est aussi celle de l'équipement dans Jeedom (page Batteries) et elle est historisée par défaut. Un client Thread passe Indisponible quand il n'est plus dans la liste du contrôleur au relevé régulier.
 
 -   **WLAN** : activé ou désactivé, bande, réseau invités, et un interrupteur pour l'activer ou le désactiver.
 
@@ -296,6 +300,10 @@ Dans le controleur Unifi, ajoutez un suffixe afin de les différencier (ex: ethe
 **Un téléphone passe Absent puis Présent alors qu'il n'a pas quitté la maison ?** (En Beta)
 
 En veille, beaucoup de téléphones coupent leur Wi-Fi quelques minutes : le contrôleur les voit se déconnecter puis revenir. Réglez un **Délai avant absence** sur l'équipement du téléphone (par exemple 6 minutes) : il ne passera Absent que s'il n'est pas revenu au bout de ce délai, sans scénario à faire.
+
+**Mon capteur Thread (Matter) n'apparaît pas ?** (En Beta)
+
+Lancez le scan de **Mes Clients Thread** (ou le scan complet). Le capteur doit être connecté et visible dans UniFi, dans les appareils Matter avec une connexion Thread : il faut UniFi Network 11 sur une Cloud Gateway. Seuls les appareils connectés au moment du scan sont trouvés. Sur un contrôleur plus ancien, le plugin ignore cette partie sans erreur.
 
 **La présence d'un téléphone ne fonctionne pas (toujours absent, ou un nouveau Client apparaît) ?**
 

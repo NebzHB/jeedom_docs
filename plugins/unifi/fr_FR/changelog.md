@@ -10,6 +10,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 ## En Beta
 
+* **Clients Thread** : nouvelle partie **Mes Clients Thread** pour les appareils Matter sur Thread (capteurs, prises...), qui n'ont pas d'adresse MAC et n'apparaissaient pas dans les Clients. Ils ont un widget : disponibilité, batterie (aussi dans la page Batteries de Jeedom), signal, routeur de bordure et parent. Il faut UniFi Network 11 sur une Cloud Gateway.
 * **Présence des clients** : nouveau réglage **Délai avant absence (min)** sur un client. Avec un délai, il ne passe Absent que s'il n'est pas revenu au bout de ce temps, ce qui évite les fausses absences des téléphones qui coupent leur Wi-Fi en veille. 0 par défaut : rien ne change si vous ne le réglez pas.
 
 ## 28-12-2026
