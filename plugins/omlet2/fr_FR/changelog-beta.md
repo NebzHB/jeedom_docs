@@ -9,6 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
+- Porte ouverte : affichage inversé (option Inverser) pour les widgets de Jeedom, qui montrent maintenant la porte fermée en vert et la porte ouverte en rouge. La valeur ne change pas (1 = ouverte) : scénarios, historique et widget du plugin restent les mêmes. Appliqué aux portes existantes à la mise à jour, sauf si un autre widget a été choisi pour la commande
 - Porte : alerte immédiate quand elle signale un défaut (bloquée, anti-écrasement, câblage), et alerte si l'horloge du boîtier est fausse
 - Après une panne du cloud ou un arrêt de Jeedom, les mouvements manqués de la porte sont relus en un seul appel (log et historique)
 - Fuseau horaire de l'équipement donné sous forme de décalage : l'heure d'été est prise en compte
