@@ -21,6 +21,8 @@ En beta
 
 - Habitaciones en vista de lista: las advertencias y los errores del último inicio vuelven a verse.
 - El número de dispositivos y escenarios enviados, por habitación, ya no cuenta los que están desactivados en Jeedom.
+- **Escenarios: los de una habitación deshabilitada para Homebridge ya no se envían**, igual que los dispositivos. Por lo tanto, desaparecen de Casa, junto con sus automatizaciones. Para conservarlos, habilite su habitación antes de actualizar.
+- Un dispositivo añadido mientras está fuera de línea ya no muestra valores falsos (batería al 0 %, por ejemplo): empieza con los últimos valores conocidos por Jeedom.
 
 28-12-2026
 ----------
