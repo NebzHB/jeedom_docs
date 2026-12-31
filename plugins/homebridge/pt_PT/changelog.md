@@ -9,6 +9,17 @@ Se nada for indicado, trata-se provavelmente de uma pequena atualização de ort
 Registo de alterações
 =========
 
+Em beta
+----------
+
+**Novidades:**
+
+- Divisões na vista em lista: uma linha por divisão, com o número de equipamentos e cenários enviados, os equipamentos com erros ou a verificar, e filtros (a verificar, ativadas, desativadas).
+
+**Correções:**
+
+- Divisões na vista em lista: os avisos e os erros do último arranque voltam a estar visíveis.
+
 28-12-2026
 ----------
 

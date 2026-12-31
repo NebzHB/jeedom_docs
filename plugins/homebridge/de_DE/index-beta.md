@@ -270,6 +270,8 @@ Die Geräte müssen manuell hinzugefügt werden: Klicken Sie auf der Plugin-Seit
 
 Eine Plakette auf dem Symbol eines Raums weist auf Geräte hin, die nach dem letzten Start des Daemons zu prüfen sind: **rot** bei einem Fehler, **orange**, wenn es nur Warnungen gibt. Beim Überfahren des Raums sehen Sie, wie viele Geräte betroffen sind; die Details stehen im Raum. Während der Daemon startet, erscheint neben dem Titel „Daemon startet…“, die Plaketten folgen am Ende.
 
+Die Schaltfläche rechts neben der Suche wechselt zur Listenansicht: eine Zeile pro Raum, mit der Anzahl der gesendeten Geräte und Szenarien. Geräte mit Fehlern oder zum Überprüfen stehen direkt in der Zeile, und der Filter *Zu überprüfen* zeigt nur diese Räume an.
+
 Oben im Fenster muss der Schalter **Raum an Homebridge gesendet** aktiviert sein. Daneben zeigt eine Übersicht die Anzahl der Geräte, die an Homebridge gesendeten, die mit Warnungen und die ohne generischen Typ. Das Suchfeld (Gerätename, Pseudonym oder Befehlsname) und der Filter (*Alle*, *Gesendet*, *Nicht gesendet*, *Mit Warnmeldungen*, *Ohne generischen Typ*) helfen, sich in einem großen Raum zurechtzufinden.
 
 Jedes Gerät hat seine eigene Karte. Eingeklappt zeigt sie das Wesentliche:

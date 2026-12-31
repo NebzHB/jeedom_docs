@@ -270,6 +270,8 @@ I dispositivi vanno aggiunti manualmente: cliccate su una stanza nella pagina de
 
 Un contrassegno sull'icona di una stanza segnala dei dispositivi da verificare in base all'ultimo avvio del demone: **rosso** se c'è un errore, **arancione** se ci sono solo avvisi. Passando il mouse sulla stanza si vede quanti dispositivi sono interessati, e i dettagli sono nella stanza. Durante un avvio del demone, accanto al titolo appare «Avvio del demone in corso…» e i contrassegni compaiono alla fine.
 
+Il pulsante a destra della ricerca passa alla vista a elenco: una riga per stanza, con il numero di dispositivi e scenari inviati. I dispositivi in errore o da verificare sono scritti direttamente sulla riga, e il filtro *Da verificare* mostra solo queste stanze.
+
 In cima alla finestra, l'interruttore **Stanza inviata a Homebridge** deve essere attivo. Accanto, un riepilogo indica il numero di dispositivi, quelli inviati a Homebridge, quelli con avvisi e quelli senza tipo generico. Il campo di ricerca (nome del dispositivo, nickname o nome di un comando) e il filtro (*Tutti*, *Inviati*, *Non inviati*, *Con avvisi*, *Senza tipo generico*) aiutano a orientarsi in una stanza grande.
 
 Ogni dispositivo ha la sua scheda. Chiusa, mostra l'essenziale:

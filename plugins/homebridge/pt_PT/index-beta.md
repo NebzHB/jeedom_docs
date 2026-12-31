@@ -270,6 +270,8 @@ Os equipamentos têm de ser adicionados manualmente: clique numa divisão na pá
 
 Um distintivo no ícone de uma divisão assinala equipamentos a verificar segundo o último arranque do daemon: **vermelho** se houver um erro, **laranja** se só houver avisos. Ao passar o rato pela divisão vê-se quantos equipamentos são afetados, e o detalhe está na divisão. Durante um arranque do daemon, aparece «Arranque do daemon em curso…» ao lado do título e os distintivos surgem no fim.
 
+O botão à direita da pesquisa muda para a vista em lista: uma linha por divisão, com o número de equipamentos e cenários enviados. Os equipamentos com erros ou a verificar são escritos diretamente na linha, e o filtro *A verificar* mostra apenas essas divisões.
+
 No topo da janela, o interruptor **Divisão enviada para o Homebridge** tem de estar ativado. Ao lado, um resumo indica o número de equipamentos, os enviados para o Homebridge, os que têm avisos e os que não têm tipo genérico. O campo de pesquisa (nome do equipamento, pseudónimo ou nome de um comando) e o filtro (*Todos*, *Enviados*, *Não enviados*, *Com alertas*, *Sem tipo genérico*) ajudam a orientar-se numa divisão grande.
 
 Cada equipamento tem a sua ficha. Recolhida, mostra o essencial:
