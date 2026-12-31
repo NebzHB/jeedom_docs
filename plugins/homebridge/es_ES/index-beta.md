@@ -268,7 +268,7 @@ Añadir accesorios y escenarios a Homebridge
 
 Los dispositivos deben añadirse manualmente: haga clic en una habitación en la página del complemento.
 
-En cada habitación, la página indica el número de dispositivos y escenarios **enviados** a Homebridge, no el número total de la habitación. Lo que está desactivado en Jeedom no se envía, así que no se cuenta. Una habitación deshabilitada está en gris y no envía ningún dispositivo, pero sus escenarios marcados sí se envían. Los filtros situados encima de las habitaciones muestran solo las que están por comprobar, habilitadas o deshabilitadas.
+En cada habitación, la página indica el número de dispositivos y escenarios **enviados** a Homebridge, no el número total de la habitación. Lo que está desactivado en Jeedom no se envía, así que no se cuenta. Una habitación deshabilitada está en gris y no envía nada, ni dispositivos ni escenarios. Los filtros situados encima de las habitaciones muestran solo las que están por comprobar, habilitadas o deshabilitadas.
 
 Las insignias de una habitación indican cuántos dispositivos están afectados en el último inicio del demonio: en **rojo** los que tienen errores, en **naranja** los que están por comprobar. El detalle está en la habitación. Mientras el demonio se inicia, se muestra un aviso junto al título y las insignias aparecen al final.
 

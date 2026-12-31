@@ -21,6 +21,8 @@ In der Beta
 
 - Räume in der Listenansicht: Die Warnungen und Fehler des letzten Starts sind wieder sichtbar.
 - Die Anzahl der gesendeten Geräte und Szenarien pro Raum zählt die in Jeedom deaktivierten nicht mehr mit.
+- **Szenarien: Die eines für Homebridge deaktivierten Raums werden nicht mehr gesendet**, genau wie die Geräte. Sie verschwinden also aus „Home“, zusammen mit ihren Automationen. Um sie zu behalten, aktivieren Sie ihren Raum vor der Aktualisierung.
+- Ein Gerät, das hinzugefügt wird, während es offline ist, zeigt keine falschen Werte mehr an (zum Beispiel Batterie bei 0 %): Es startet mit den letzten in Jeedom bekannten Werten.
 
 28-12-2026
 ----------

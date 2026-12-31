@@ -281,7 +281,7 @@ Adding accessories and scenarios to Homebridge
 
 Devices have to be added manually: click a room on the plugin page.
 
-For each room, the page shows the number of devices and scenarios **sent** to Homebridge, not the total number in the room. Anything disabled in Jeedom is not sent, so it is not counted. A disabled room is greyed out and sends no devices, but its ticked scenarios are sent. The filters above the rooms show only those to check, enabled or disabled.
+For each room, the page shows the number of devices and scenarios **sent** to Homebridge, not the total number in the room. Anything disabled in Jeedom is not sent, so it is not counted. A disabled room is greyed out and sends nothing, neither devices nor scenarios. The filters above the rooms show only those to check, enabled or disabled.
 
 The badges of a room show how many devices are concerned at the last daemon startup: in **red** those with errors, in **orange** those to check. The details are in the room. While the daemon is starting, the message "Daemon starting…" is shown next to the title and the badges appear at the end.
 

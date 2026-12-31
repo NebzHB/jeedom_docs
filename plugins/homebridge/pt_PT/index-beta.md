@@ -268,7 +268,7 @@ Adicionar acessórios e cenários ao Homebridge
 
 Os equipamentos têm de ser adicionados manualmente: clique numa divisão na página do plugin.
 
-Em cada divisão, a página indica o número de equipamentos e cenários **enviados** para o Homebridge, não o número total na divisão. O que está desativado no Jeedom não é enviado, por isso não é contado. Uma divisão desativada está a cinzento e não envia nenhum equipamento, mas os seus cenários selecionados são enviados. Os filtros por cima das divisões mostram apenas as que estão a verificar, ativadas ou desativadas.
+Em cada divisão, a página indica o número de equipamentos e cenários **enviados** para o Homebridge, não o número total na divisão. O que está desativado no Jeedom não é enviado, por isso não é contado. Uma divisão desativada está a cinzento e não envia nada, nem equipamentos nem cenários. Os filtros por cima das divisões mostram apenas as que estão a verificar, ativadas ou desativadas.
 
 Os distintivos de uma divisão indicam quantos equipamentos estão em causa no último arranque do daemon: a **vermelho** os que têm erros, a **laranja** os que estão a verificar. O detalhe está na divisão. Durante um arranque do daemon, é mostrado um aviso ao lado do título e os distintivos aparecem no fim.
 

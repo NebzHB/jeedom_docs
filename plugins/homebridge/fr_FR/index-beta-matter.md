@@ -281,7 +281,7 @@ Ajout des accessoires et scénarios dans Homebridge
 
 Les équipements seront à ajouter manuellement : cliquez sur une pièce dans la page du plugin.
 
-Sur chaque pièce, la page indique le nombre d'équipements et de scénarios **envoyés** à Homebridge, pas le nombre total dans la pièce. Ce qui est désactivé dans Jeedom n'est pas envoyé, donc pas compté. Une pièce désactivée est en gris et n'envoie aucun équipement, mais ses scénarios cochés sont envoyés. Les filtres au-dessus des pièces affichent seulement celles à vérifier, activées ou désactivées.
+Sur chaque pièce, la page indique le nombre d'équipements et de scénarios **envoyés** à Homebridge, pas le nombre total dans la pièce. Ce qui est désactivé dans Jeedom n'est pas envoyé, donc pas compté. Une pièce désactivée est en gris et n'envoie rien, ni équipement ni scénario. Les filtres au-dessus des pièces affichent seulement celles à vérifier, activées ou désactivées.
 
 Les pastilles d'une pièce indiquent combien d'équipements sont concernés au dernier démarrage du démon : en **rouge** ceux en erreur, en **orange** ceux à vérifier. Le détail est dans la pièce. Pendant un démarrage du démon, la mention « Démarrage du démon en cours… » s'affiche à côté du titre et les pastilles apparaissent à la fin.
 

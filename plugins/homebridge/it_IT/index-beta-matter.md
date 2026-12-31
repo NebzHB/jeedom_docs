@@ -281,7 +281,7 @@ Aggiungere accessori e scenari a Homebridge
 
 I dispositivi vanno aggiunti manualmente: cliccate su una stanza nella pagina del plugin.
 
-Per ogni stanza, la pagina indica il numero di dispositivi e scenari **inviati** a Homebridge, non il numero totale nella stanza. Ciò che è disattivato in Jeedom non viene inviato, quindi non è contato. Una stanza disabilitata è in grigio e non invia alcun dispositivo, ma i suoi scenari selezionati vengono inviati. I filtri sopra le stanze mostrano solo quelle da verificare, abilitate o disabilitate.
+Per ogni stanza, la pagina indica il numero di dispositivi e scenari **inviati** a Homebridge, non il numero totale nella stanza. Ciò che è disattivato in Jeedom non viene inviato, quindi non è contato. Una stanza disabilitata è in grigio e non invia nulla, né dispositivi né scenari. I filtri sopra le stanze mostrano solo quelle da verificare, abilitate o disabilitate.
 
 I contrassegni di una stanza indicano quanti dispositivi sono interessati all'ultimo avvio del demone: in **rosso** quelli in errore, in **arancione** quelli da verificare. Il dettaglio è nella stanza. Durante l'avvio del demone, un avviso è mostrato accanto al titolo e i contrassegni appaiono alla fine.
 

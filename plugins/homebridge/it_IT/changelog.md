@@ -21,6 +21,8 @@ In beta
 
 - Stanze nella vista a elenco: gli avvisi e gli errori dell'ultimo avvio sono di nuovo visibili.
 - Il numero di dispositivi e scenari inviati, per stanza, non conta più quelli disattivati in Jeedom.
+- **Scenari: quelli di una stanza disabilitata per Homebridge non vengono più inviati**, come i dispositivi. Scompaiono quindi da Casa, insieme alle loro automazioni. Per conservarli, abilitate la loro stanza prima dell'aggiornamento.
+- Un dispositivo aggiunto mentre è offline non mostra più valori falsi (batteria allo 0 %, per esempio): parte con gli ultimi valori noti a Jeedom.
 
 28-12-2026
 ----------

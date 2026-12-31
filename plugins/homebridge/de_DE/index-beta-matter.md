@@ -281,7 +281,7 @@ Zubehör und Szenarien zu Homebridge hinzufügen
 
 Die Geräte müssen manuell hinzugefügt werden: Klicken Sie auf der Plugin-Seite auf einen Raum.
 
-Zu jedem Raum zeigt die Seite die Anzahl der an Homebridge **gesendeten** Geräte und Szenarien, nicht die Gesamtzahl im Raum. Was in Jeedom deaktiviert ist, wird nicht gesendet und daher nicht gezählt. Ein deaktivierter Raum ist grau und sendet keine Geräte, seine angehakten Szenarien werden jedoch gesendet. Die Filter über den Räumen zeigen nur die zu überprüfenden, aktivierten oder deaktivierten an.
+Zu jedem Raum zeigt die Seite die Anzahl der an Homebridge **gesendeten** Geräte und Szenarien, nicht die Gesamtzahl im Raum. Was in Jeedom deaktiviert ist, wird nicht gesendet und daher nicht gezählt. Ein deaktivierter Raum ist grau und sendet nichts, weder Geräte noch Szenarien. Die Filter über den Räumen zeigen nur die zu überprüfenden, aktivierten oder deaktivierten an.
 
 Die Markierungen eines Raums zeigen, wie viele Geräte beim letzten Start des Daemons betroffen waren: in **Rot** die mit Fehlern, in **Orange** die zu überprüfenden. Die Einzelheiten stehen im Raum. Während der Daemon startet, wird neben dem Titel ein Hinweis auf den laufenden Start angezeigt, und die Markierungen erscheinen am Ende.
 
