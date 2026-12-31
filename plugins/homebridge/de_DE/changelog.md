@@ -15,10 +15,12 @@ In der Beta
 **Neu:**
 
 - Räume in der Listenansicht: eine Zeile pro Raum, mit der Anzahl der gesendeten Geräte und Szenarien, den Geräten mit Fehlern oder zum Überprüfen und Filtern (zu überprüfen, aktiviert, deaktiviert).
+- Räume in der Kartenansicht: Die Anzahl der gesendeten Geräte und Szenarien ist ausgeschrieben, die Markierungen zeigen, wie viele Geräte Fehler haben oder zu überprüfen sind, und deaktivierte Räume sind grau. Die Filter gibt es in beiden Ansichten.
 
 **Korrekturen:**
 
 - Räume in der Listenansicht: Die Warnungen und Fehler des letzten Starts sind wieder sichtbar.
+- Die Anzahl der gesendeten Geräte und Szenarien pro Raum zählt die in Jeedom deaktivierten nicht mehr mit.
 
 28-12-2026
 ----------

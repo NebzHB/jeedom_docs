@@ -15,10 +15,12 @@ In Beta
 **New:**
 
 - Rooms in list view: one line per room, with the number of devices and scenarios sent, the devices with errors or to check, and filters (to check, enabled, disabled).
+- Rooms in card view: the number of devices and scenarios sent is written out, the badges show how many devices have errors or need checking, and disabled rooms are greyed out. The filters are available in both views.
 
 **Fixes:**
 
 - Rooms in list view: the warnings and errors from the last startup are visible again.
+- The number of devices and scenarios sent, per room, no longer counts those disabled in Jeedom.
 
 28-12-2026
 ----------

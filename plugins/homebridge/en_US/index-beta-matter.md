@@ -281,9 +281,11 @@ Adding accessories and scenarios to Homebridge
 
 Devices have to be added manually: click a room on the plugin page.
 
-A badge on a room's icon points out devices to check, based on the last daemon start: **red** if there is an error, **orange** if there are only warnings. Hover over the room to see how many devices are concerned; the details are in the room. While the daemon is starting, "Daemon starting…" is shown next to the title and the badges appear at the end.
+For each room, the page shows the number of devices and scenarios **sent** to Homebridge, not the total number in the room. Anything disabled in Jeedom is not sent, so it is not counted. A disabled room is greyed out and sends no devices, but its ticked scenarios are sent. The filters above the rooms show only those to check, enabled or disabled.
 
-The button to the right of the search switches to the list view: one line per room, with the number of devices and scenarios sent. Devices with errors or to check are written directly on the line, and the *To check* filter shows only these rooms.
+The badges of a room show how many devices are concerned at the last daemon startup: in **red** those with errors, in **orange** those to check. The details are in the room. While the daemon is starting, the message "Daemon starting…" is shown next to the title and the badges appear at the end.
+
+The button to the right of the search switches to the list view: one line per room, with the same information in columns.
 
 At the top of the window, the **Room sent to Homebridge** switch must be on. Next to it, a summary gives the number of devices, those sent to Homebridge, those with warnings and those without a generic type. The search field (device name, nickname or command name) and the filter (*All*, *Sent*, *Not sent*, *With alerts*, *No generic type*) help you find your way around a large room.
 

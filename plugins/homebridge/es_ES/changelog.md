@@ -15,10 +15,12 @@ En beta
 **Novedades:**
 
 - Habitaciones en vista de lista: una línea por habitación, con el número de dispositivos y escenarios enviados, los dispositivos con errores o por comprobar, y filtros (por comprobar, habilitadas, deshabilitadas).
+- Habitaciones en vista de tarjetas: el número de dispositivos y escenarios enviados aparece escrito, las insignias indican cuántos dispositivos tienen errores o están por comprobar, y las habitaciones deshabilitadas están en gris. Los filtros están en las dos vistas.
 
 **Correcciones:**
 
 - Habitaciones en vista de lista: las advertencias y los errores del último inicio vuelven a verse.
+- El número de dispositivos y escenarios enviados, por habitación, ya no cuenta los que están desactivados en Jeedom.
 
 28-12-2026
 ----------
