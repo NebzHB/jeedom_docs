@@ -173,7 +173,7 @@ Pour tous les équipements :
 Porte automatique :
 
 -   **Etat porte** (masquée) : le détail, `open`, `closed`, `opening`, `closing`, `openpending`, `closepending`, `calibrating`...
--   **Porte ouverte** (binaire, type générique portail) : garde la dernière position pendant un mouvement
+-   **Porte ouverte** (binaire, type générique portail) : garde la dernière position pendant un mouvement. Vaut 1 quand la porte est ouverte ; seul l'affichage est inversé (option Inverser), pour que les widgets de Jeedom montrent la porte fermée en vert. Avec le plugin Homebridge, gardez le type générique Portail (Etat) pour piloter la porte depuis Maison ; avec le type Porte, vous n'aurez que son état
 -   **Porte en défaut** (binaire) et **Défaut porte** (masquée, le type de défaut : `none`, `blocked`, `crush`, `wiring`)
 -   **Luminosité** (0 à 100, mesurée par le capteur de la porte)
 -   **Dernière ouverture**, **Dernière fermeture**
