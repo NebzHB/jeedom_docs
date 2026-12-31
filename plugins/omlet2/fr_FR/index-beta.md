@@ -158,7 +158,7 @@ Les commandes sont créées selon ce que l'API donne pour chaque équipement.
 
 Pour tous les équipements :
 
--   **En ligne** : 1 si l'équipement est connecté au cloud en ce moment. Sur piles, il dort presque tout le temps : 0 est normal
+-   **En ligne** : 1 si l'équipement est connecté au cloud en ce moment. Sur piles, il dort presque tout le temps : 0 est normal. Ne lui donnez pas le type générique En Ligne : Homebridge afficherait « Sans réponse »
 -   **Dernier contact** : date du dernier signe de vie de l'équipement
 -   **Prochain contact** (masquée) : prochain contact probable d'un équipement sur piles : son réveil annoncé par Omlet, ou sa prochaine ouverture ou fermeture programmée si elle arrive avant (l'équipement contacte aussi le cloud quand il bouge). En mode Luminosité, l'heure est estimée d'après le mouvement de la veille
 -   **Contact manqué** (masquée) : 1 si l'équipement n'a pas contacté le cloud au moment attendu (30 minutes sans connexion sur secteur, 1 heure après le réveil attendu sur piles). C'est la commande à utiliser pour détecter une panne ; le widget est grisé dans ce cas
