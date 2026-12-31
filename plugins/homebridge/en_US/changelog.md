@@ -22,7 +22,7 @@ In Beta
 - Rooms in list view: the warnings and errors from the last startup are visible again.
 - The number of devices and scenarios sent, per room, no longer counts those disabled in Jeedom.
 - **Scenarios: those in a room disabled for Homebridge are no longer sent**, just like devices. They therefore disappear from Home, along with their automations. To keep them, enable their room before updating.
-- A device added while it is offline no longer shows false values (battery at 0%, for example): it starts with the last values known by Jeedom.
+- The battery of an offline device keeps its last known level in Home, instead of showing 0%.
 
 28-12-2026
 ----------
