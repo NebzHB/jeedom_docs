@@ -281,9 +281,11 @@ Zubehör und Szenarien zu Homebridge hinzufügen
 
 Die Geräte müssen manuell hinzugefügt werden: Klicken Sie auf der Plugin-Seite auf einen Raum.
 
-Eine Plakette auf dem Symbol eines Raums weist auf Geräte hin, die nach dem letzten Start des Daemons zu prüfen sind: **rot** bei einem Fehler, **orange**, wenn es nur Warnungen gibt. Beim Überfahren des Raums sehen Sie, wie viele Geräte betroffen sind; die Details stehen im Raum. Während der Daemon startet, erscheint neben dem Titel „Daemon startet…“, die Plaketten folgen am Ende.
+Zu jedem Raum zeigt die Seite die Anzahl der an Homebridge **gesendeten** Geräte und Szenarien, nicht die Gesamtzahl im Raum. Was in Jeedom deaktiviert ist, wird nicht gesendet und daher nicht gezählt. Ein deaktivierter Raum ist grau und sendet keine Geräte, seine angehakten Szenarien werden jedoch gesendet. Die Filter über den Räumen zeigen nur die zu überprüfenden, aktivierten oder deaktivierten an.
 
-Die Schaltfläche rechts neben der Suche wechselt zur Listenansicht: eine Zeile pro Raum, mit der Anzahl der gesendeten Geräte und Szenarien. Geräte mit Fehlern oder zum Überprüfen stehen direkt in der Zeile, und der Filter *Zu überprüfen* zeigt nur diese Räume an.
+Die Markierungen eines Raums zeigen, wie viele Geräte beim letzten Start des Daemons betroffen waren: in **Rot** die mit Fehlern, in **Orange** die zu überprüfenden. Die Einzelheiten stehen im Raum. Während der Daemon startet, wird neben dem Titel ein Hinweis auf den laufenden Start angezeigt, und die Markierungen erscheinen am Ende.
+
+Die Schaltfläche rechts neben der Suche wechselt zur Listenansicht: eine Zeile pro Raum, mit denselben Informationen in Spalten.
 
 Oben im Fenster muss der Schalter **Raum an Homebridge gesendet** aktiviert sein. Daneben zeigt eine Übersicht die Anzahl der Geräte, die an Homebridge gesendeten, die mit Warnungen und die ohne generischen Typ. Das Suchfeld (Gerätename, Pseudonym oder Befehlsname) und der Filter (*Alle*, *Gesendet*, *Nicht gesendet*, *Mit Warnmeldungen*, *Ohne generischen Typ*) helfen, sich in einem großen Raum zurechtzufinden.
 

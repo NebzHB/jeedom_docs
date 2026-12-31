@@ -281,9 +281,11 @@ Añadir accesorios y escenarios a Homebridge
 
 Los dispositivos deben añadirse manualmente: haga clic en una habitación en la página del complemento.
 
-Un distintivo en el icono de una habitación señala dispositivos por comprobar según el último inicio del demonio: **rojo** si hay un error, **naranja** si solo hay avisos. Al pasar el ratón por la habitación se ve cuántos dispositivos están afectados, y el detalle está en la habitación. Durante un inicio del demonio, se muestra «Iniciando el demonio…» junto al título y los distintivos aparecen al final.
+En cada habitación, la página indica el número de dispositivos y escenarios **enviados** a Homebridge, no el número total de la habitación. Lo que está desactivado en Jeedom no se envía, así que no se cuenta. Una habitación deshabilitada está en gris y no envía ningún dispositivo, pero sus escenarios marcados sí se envían. Los filtros situados encima de las habitaciones muestran solo las que están por comprobar, habilitadas o deshabilitadas.
 
-El botón a la derecha de la búsqueda cambia a la vista de lista: una línea por habitación, con el número de dispositivos y escenarios enviados. Los dispositivos con errores o por comprobar aparecen escritos en la propia línea, y el filtro *Por comprobar* muestra solo esas habitaciones.
+Las insignias de una habitación indican cuántos dispositivos están afectados en el último inicio del demonio: en **rojo** los que tienen errores, en **naranja** los que están por comprobar. El detalle está en la habitación. Mientras el demonio se inicia, se muestra un aviso junto al título y las insignias aparecen al final.
+
+El botón a la derecha de la búsqueda cambia a la vista de lista: una línea por habitación, con la misma información en columnas.
 
 En la parte superior de la ventana, el interruptor **Habitación enviada a Homebridge** debe estar activado. Al lado, un resumen indica el número de dispositivos, los enviados a Homebridge, los que tienen avisos y los que no tienen tipo genérico. El campo de búsqueda (nombre del dispositivo, apodo o nombre de un comando) y el filtro (*Todos*, *Enviados*, *No enviados*, *Con alertas*, *Sin tipo genérico*) ayudan a orientarse en una habitación grande.
 

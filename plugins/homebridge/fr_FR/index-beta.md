@@ -268,9 +268,11 @@ Ajout des accessoires et scénarios dans Homebridge
 
 Les équipements seront à ajouter manuellement : cliquez sur une pièce dans la page du plugin.
 
-Une pastille sur l'icône d'une pièce signale des équipements à vérifier d'après le dernier démarrage du démon : **rouge** s'il y a une erreur, **orange** s'il n'y a que des avertissements. Le survol de la pièce indique combien d'équipements sont concernés, et le détail est dans la pièce. Pendant un démarrage du démon, la mention « Démarrage du démon en cours… » s'affiche à côté du titre et les pastilles apparaissent à la fin.
+Sur chaque pièce, la page indique le nombre d'équipements et de scénarios **envoyés** à Homebridge, pas le nombre total dans la pièce. Ce qui est désactivé dans Jeedom n'est pas envoyé, donc pas compté. Une pièce désactivée est en gris et n'envoie aucun équipement, mais ses scénarios cochés sont envoyés. Les filtres au-dessus des pièces affichent seulement celles à vérifier, activées ou désactivées.
 
-Le bouton à droite de la recherche passe à l'affichage en liste : une ligne par pièce, avec le nombre d'équipements et de scénarios envoyés. Les équipements en erreur ou à vérifier y sont écrits directement sur la ligne, et le filtre *À vérifier* n'affiche que ces pièces.
+Les pastilles d'une pièce indiquent combien d'équipements sont concernés au dernier démarrage du démon : en **rouge** ceux en erreur, en **orange** ceux à vérifier. Le détail est dans la pièce. Pendant un démarrage du démon, la mention « Démarrage du démon en cours… » s'affiche à côté du titre et les pastilles apparaissent à la fin.
+
+Le bouton à droite de la recherche passe à l'affichage en liste : une ligne par pièce, avec les mêmes informations en colonnes.
 
 En haut de la fenêtre, l'interrupteur **Pièce envoyée à Homebridge** doit être activé. À côté, un résumé indique le nombre d'équipements, ceux envoyés à Homebridge, ceux avec des avertissements et ceux sans type générique. Le champ de recherche (nom d'équipement, pseudo ou nom de commande) et le filtre (*Tous*, *Envoyés*, *Non envoyés*, *Avec avertissements*, *Sans type générique*) aident à s'y retrouver dans une grande pièce.
 

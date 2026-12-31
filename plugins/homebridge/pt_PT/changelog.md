@@ -15,10 +15,12 @@ Em beta
 **Novidades:**
 
 - Divisões na vista em lista: uma linha por divisão, com o número de equipamentos e cenários enviados, os equipamentos com erros ou a verificar, e filtros (a verificar, ativadas, desativadas).
+- Divisões na vista em cartões: o número de equipamentos e cenários enviados está escrito por extenso, os distintivos indicam quantos equipamentos têm erros ou estão por verificar, e as divisões desativadas estão a cinzento. Os filtros estão nas duas vistas.
 
 **Correções:**
 
 - Divisões na vista em lista: os avisos e os erros do último arranque voltam a estar visíveis.
+- O número de equipamentos e cenários enviados, por divisão, já não conta os que estão desativados no Jeedom.
 
 28-12-2026
 ----------

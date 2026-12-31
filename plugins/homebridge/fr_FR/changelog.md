@@ -15,10 +15,12 @@ En Beta
 **Nouveautés :**
 
 - Pièces en affichage liste : une ligne par pièce, avec le nombre d'équipements et de scénarios envoyés, les équipements en erreur ou à vérifier, et des filtres (à vérifier, activées, désactivées).
+- Pièces en affichage cartes : le nombre d'équipements et de scénarios envoyés est écrit en clair, les pastilles indiquent combien d'équipements sont en erreur ou à vérifier, et les pièces désactivées sont en gris. Les filtres sont dans les deux affichages.
 
 **Corrections :**
 
 - Pièces en affichage liste : les avertissements et les erreurs du dernier démarrage sont à nouveau visibles.
+- Le nombre d'équipements et de scénarios envoyés, par pièce, ne compte plus ceux qui sont désactivés dans Jeedom.
 
 28-12-2026
 ----------

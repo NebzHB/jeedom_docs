@@ -15,10 +15,12 @@ In beta
 **Novità:**
 
 - Stanze nella vista a elenco: una riga per stanza, con il numero di dispositivi e scenari inviati, i dispositivi in errore o da verificare, e dei filtri (da verificare, abilitate, disabilitate).
+- Stanze nella vista a schede: il numero di dispositivi e scenari inviati è scritto per esteso, i contrassegni indicano quanti dispositivi sono in errore o da verificare, e le stanze disabilitate sono in grigio. I filtri sono in entrambe le viste.
 
 **Correzioni:**
 
 - Stanze nella vista a elenco: gli avvisi e gli errori dell'ultimo avvio sono di nuovo visibili.
+- Il numero di dispositivi e scenari inviati, per stanza, non conta più quelli disattivati in Jeedom.
 
 28-12-2026
 ----------
