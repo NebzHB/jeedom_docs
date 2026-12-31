@@ -9,6 +9,17 @@ Si no se indica nada, probablemente se trate de una pequeña actualización de o
 Registro de cambios
 =========
 
+En beta
+----------
+
+**Novedades:**
+
+- Habitaciones en vista de lista: una línea por habitación, con el número de dispositivos y escenarios enviados, los dispositivos con errores o por comprobar, y filtros (por comprobar, habilitadas, deshabilitadas).
+
+**Correcciones:**
+
+- Habitaciones en vista de lista: las advertencias y los errores del último inicio vuelven a verse.
+
 28-12-2026
 ----------
 

@@ -9,6 +9,17 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 Changelog
 =========
 
+En Beta
+----------
+
+**Nouveautés :**
+
+- Pièces en affichage liste : une ligne par pièce, avec le nombre d'équipements et de scénarios envoyés, les équipements en erreur ou à vérifier, et des filtres (à vérifier, activées, désactivées).
+
+**Corrections :**
+
+- Pièces en affichage liste : les avertissements et les erreurs du dernier démarrage sont à nouveau visibles.
+
 28-12-2026
 ----------
 

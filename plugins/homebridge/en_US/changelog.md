@@ -9,6 +9,17 @@ If nothing is mentioned, it is probably a small update for spelling, translation
 Changelog
 =========
 
+In Beta
+----------
+
+**New:**
+
+- Rooms in list view: one line per room, with the number of devices and scenarios sent, the devices with errors or to check, and filters (to check, enabled, disabled).
+
+**Fixes:**
+
+- Rooms in list view: the warnings and errors from the last startup are visible again.
+
 28-12-2026
 ----------
 

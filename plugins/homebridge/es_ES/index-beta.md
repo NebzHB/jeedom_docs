@@ -270,6 +270,8 @@ Los dispositivos deben añadirse manualmente: haga clic en una habitación en la
 
 Un distintivo en el icono de una habitación señala dispositivos por comprobar según el último inicio del demonio: **rojo** si hay un error, **naranja** si solo hay avisos. Al pasar el ratón por la habitación se ve cuántos dispositivos están afectados, y el detalle está en la habitación. Durante un inicio del demonio, se muestra «Iniciando el demonio…» junto al título y los distintivos aparecen al final.
 
+El botón a la derecha de la búsqueda cambia a la vista de lista: una línea por habitación, con el número de dispositivos y escenarios enviados. Los dispositivos con errores o por comprobar aparecen escritos en la propia línea, y el filtro *Por comprobar* muestra solo esas habitaciones.
+
 En la parte superior de la ventana, el interruptor **Habitación enviada a Homebridge** debe estar activado. Al lado, un resumen indica el número de dispositivos, los enviados a Homebridge, los que tienen avisos y los que no tienen tipo genérico. El campo de búsqueda (nombre del dispositivo, apodo o nombre de un comando) y el filtro (*Todos*, *Enviados*, *No enviados*, *Con alertas*, *Sin tipo genérico*) ayudan a orientarse en una habitación grande.
 
 Cada dispositivo tiene su tarjeta. Plegada, muestra lo esencial:

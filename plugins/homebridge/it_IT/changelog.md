@@ -9,6 +9,17 @@ Se non è indicato nulla, si tratta probabilmente di un piccolo aggiornamento di
 Registro delle modifiche
 =========
 
+In beta
+----------
+
+**Novità:**
+
+- Stanze nella vista a elenco: una riga per stanza, con il numero di dispositivi e scenari inviati, i dispositivi in errore o da verificare, e dei filtri (da verificare, abilitate, disabilitate).
+
+**Correzioni:**
+
+- Stanze nella vista a elenco: gli avvisi e gli errori dell'ultimo avvio sono di nuovo visibili.
+
 28-12-2026
 ----------
 

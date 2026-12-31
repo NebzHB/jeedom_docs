@@ -9,6 +9,17 @@ Wenn nichts angegeben ist, handelt es sich wahrscheinlich um ein kleines Update 
 Änderungsprotokoll
 =========
 
+In der Beta
+----------
+
+**Neu:**
+
+- Räume in der Listenansicht: eine Zeile pro Raum, mit der Anzahl der gesendeten Geräte und Szenarien, den Geräten mit Fehlern oder zum Überprüfen und Filtern (zu überprüfen, aktiviert, deaktiviert).
+
+**Korrekturen:**
+
+- Räume in der Listenansicht: Die Warnungen und Fehler des letzten Starts sind wieder sichtbar.
+
 28-12-2026
 ----------
 
