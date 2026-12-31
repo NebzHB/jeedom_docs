@@ -22,7 +22,7 @@ En Beta
 - Pièces en affichage liste : les avertissements et les erreurs du dernier démarrage sont à nouveau visibles.
 - Le nombre d'équipements et de scénarios envoyés, par pièce, ne compte plus ceux qui sont désactivés dans Jeedom.
 - **Scénarios : ceux d'une pièce désactivée pour Homebridge ne sont plus envoyés**, comme les équipements. Ils disparaissent donc de Maison, avec leurs automatisations. Pour les garder, activez leur pièce avant la mise à jour.
-- Un équipement ajouté pendant qu'il est hors ligne n'affiche plus de fausses valeurs (batterie à 0 %, par exemple) : il démarre avec les dernières valeurs connues de Jeedom.
+- La batterie d'un équipement hors ligne garde son dernier niveau connu dans Maison, au lieu d'afficher 0 %.
 
 28-12-2026
 ----------

@@ -22,7 +22,7 @@ Em beta
 - Divisões na vista em lista: os avisos e os erros do último arranque voltam a estar visíveis.
 - O número de equipamentos e cenários enviados, por divisão, já não conta os que estão desativados no Jeedom.
 - **Cenários: os de uma divisão desativada para o Homebridge deixam de ser enviados**, tal como os equipamentos. Desaparecem, por isso, da Casa, juntamente com as suas automatizações. Para os manter, ative a divisão antes da atualização.
-- Um equipamento adicionado enquanto está offline já não mostra valores falsos (bateria a 0 %, por exemplo): começa com os últimos valores conhecidos pelo Jeedom.
+- A bateria de um equipamento offline mantém na Casa o seu último nível conhecido, em vez de mostrar 0 %.
 
 28-12-2026
 ----------
