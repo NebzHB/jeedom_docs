@@ -18,6 +18,7 @@ En Beta
 - Pièces en affichage cartes : le nombre d'équipements et de scénarios envoyés est écrit en clair, les pastilles indiquent combien d'équipements sont en erreur ou à vérifier, et les pièces désactivées sont en gris. Les filtres sont dans les deux affichages.
 - Graphiques dans Eve : un équipement avec plusieurs capteurs (mouvement et luminosité, porte et température, interrupteur et puissance...) affiche tous ses graphiques, et plus seulement celui du premier capteur.
 - Graphiques dans Eve : les portes et fenêtres affichent depuis combien de temps elles sont restées ouvertes et fermées au total.
+- Graphiques dans Eve : les lumières, les interrupteurs et les scénarios affichent depuis combien de temps ils sont allumés ou, s'ils sont éteints, leur dernière utilisation.
 
 **Corrections :**
 
@@ -27,6 +28,7 @@ En Beta
 - La batterie d'un équipement hors ligne garde son dernier niveau connu dans Maison, au lieu d'afficher 0 %.
 - Graphiques dans Eve : la consommation est plus juste, et une valeur manquante, négative ou très élevée ne donne plus de fausse mesure.
 - Graphiques dans Eve : renommer un équipement ne fait plus perdre son historique, et deux équipements du même nom ont chacun le leur. Si plusieurs de vos équipements ont le même nom, leur historique était mélangé : il repart de zéro.
+- Le log n'est plus rempli d'avertissements « Configured Name » au démarrage pour les boutons, les sonnettes et les modes.
 - Homebridge utilise environ 100 Mo de mémoire en moins, et les graphiques dans Eve écrivent beaucoup moins souvent sur le disque. Les dépendances doivent être réinstallées après la mise à jour du plugin.
 
 28-12-2026

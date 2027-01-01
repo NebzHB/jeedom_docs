@@ -18,6 +18,7 @@ In der Beta
 - Räume in der Kartenansicht: Die Anzahl der gesendeten Geräte und Szenarien ist ausgeschrieben, die Markierungen zeigen, wie viele Geräte Fehler haben oder zu überprüfen sind, und deaktivierte Räume sind grau. Die Filter gibt es in beiden Ansichten.
 - Diagramme in Eve: Ein Gerät mit mehreren Sensoren (Bewegung und Helligkeit, Tür und Temperatur, Schalter und Leistung...) zeigt alle seine Diagramme an, und nicht mehr nur das des ersten Sensors.
 - Diagramme in Eve: Türen und Fenster zeigen an, wie lange sie insgesamt geöffnet und geschlossen waren.
+- Diagramme in Eve: Lampen, Schalter und Szenarien zeigen an, wie lange sie schon eingeschaltet sind oder, wenn sie ausgeschaltet sind, wann sie zuletzt verwendet wurden.
 
 **Korrekturen:**
 
@@ -27,6 +28,7 @@ In der Beta
 - Die Batterie eines Geräts, das offline ist, behält in „Home“ ihren letzten bekannten Stand, statt 0 % anzuzeigen.
 - Diagramme in Eve: Der Verbrauch ist genauer, und ein fehlender, negativer oder sehr hoher Wert führt nicht mehr zu einem falschen Messwert.
 - Diagramme in Eve: Beim Umbenennen eines Geräts geht sein Verlauf nicht mehr verloren, und zwei Geräte mit demselben Namen haben jeweils ihren eigenen. Wenn mehrere Ihrer Geräte denselben Namen haben, war ihr Verlauf vermischt: Er beginnt wieder bei null.
+- Das Protokoll wird beim Start nicht mehr mit „Configured Name“-Warnungen für Tasten, Türklingeln und Modi gefüllt.
 - Homebridge benötigt etwa 100 MB weniger Arbeitsspeicher, und die Diagramme in Eve schreiben viel seltener auf die Festplatte. Die Abhängigkeiten müssen nach dem Update des Plugins neu installiert werden.
 
 28-12-2026
