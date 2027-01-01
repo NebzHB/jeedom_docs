@@ -18,6 +18,7 @@ In Beta
 - Rooms in card view: the number of devices and scenarios sent is written out, the badges show how many devices have errors or need checking, and disabled rooms are greyed out. The filters are available in both views.
 - Graphs in Eve: a device with several sensors (motion and brightness, door and temperature, switch and power...) shows all its graphs, and no longer only the one of its first sensor.
 - Graphs in Eve: doors and windows show how long they have been open and closed in total.
+- Graphs in Eve: lights, switches and scenarios show how long they have been on or, if they are off, when they were last used.
 
 **Fixes:**
 
@@ -27,6 +28,7 @@ In Beta
 - The battery of an offline device keeps its last known level in Home, instead of showing 0%.
 - Graphs in Eve: consumption is more accurate, and a missing, negative or very high value no longer gives a false measurement.
 - Graphs in Eve: renaming a device no longer loses its history, and two devices with the same name each have their own. If several of your devices have the same name, their history was mixed up: it starts again from zero.
+- The log is no longer filled with “Configured Name” warnings at startup for buttons, doorbells and modes.
 - Homebridge uses about 100 MB less memory, and the graphs in Eve write to the disk much less often. The dependencies must be reinstalled after updating the plugin.
 
 28-12-2026

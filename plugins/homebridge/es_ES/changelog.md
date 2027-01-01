@@ -18,6 +18,7 @@ En beta
 - Habitaciones en vista de tarjetas: el número de dispositivos y escenarios enviados aparece escrito, las insignias indican cuántos dispositivos tienen errores o están por comprobar, y las habitaciones deshabilitadas están en gris. Los filtros están en las dos vistas.
 - Gráficos en Eve: un equipo con varios sensores (movimiento y luminosidad, puerta y temperatura, interruptor y potencia...) muestra todos sus gráficos, y ya no solo el del primer sensor.
 - Gráficos en Eve: las puertas y ventanas muestran cuánto tiempo han estado abiertas y cerradas en total.
+- Gráficos en Eve: las luces, los interruptores y los escenarios muestran cuánto tiempo llevan encendidos o, si están apagados, su último uso.
 
 **Correcciones:**
 
@@ -27,6 +28,7 @@ En beta
 - La batería de un dispositivo fuera de línea conserva su último nivel conocido en Casa, en lugar de mostrar 0 %.
 - Gráficos en Eve: el consumo es más preciso, y un valor ausente, negativo o muy alto ya no da una medida falsa.
 - Gráficos en Eve: cambiar el nombre de un equipo ya no hace perder su historial, y dos equipos con el mismo nombre tienen cada uno el suyo. Si varios de sus equipos tienen el mismo nombre, su historial estaba mezclado: vuelve a empezar desde cero.
+- El registro ya no se llena de advertencias «Configured Name» al iniciar para los botones, los timbres y los modos.
 - Homebridge utiliza unos 100 MB menos de memoria, y los gráficos en Eve escriben en el disco con mucha menos frecuencia. Las dependencias deben reinstalarse después de actualizar el plugin.
 
 28-12-2026
