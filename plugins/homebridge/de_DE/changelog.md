@@ -19,6 +19,7 @@ In der Beta
 - Diagramme in Eve: Ein Gerät mit mehreren Sensoren (Bewegung und Helligkeit, Tür und Temperatur, Schalter und Leistung...) zeigt alle seine Diagramme an, und nicht mehr nur das des ersten Sensors.
 - Diagramme in Eve: Türen und Fenster zeigen an, wie lange sie insgesamt geöffnet und geschlossen waren.
 - Diagramme in Eve: Lampen, Schalter und Szenarien zeigen an, wie lange sie schon eingeschaltet sind oder, wenn sie ausgeschaltet sind, wann sie zuletzt verwendet wurden.
+- Diagramme in Eve: Einfache Thermostate zeigen an, wann sie in Betrieb sind. Eve nennt das „Ventilposition“: 100 % in Betrieb, 0 % aus.
 
 **Korrekturen:**
 
@@ -27,6 +28,8 @@ In der Beta
 - **Szenarien: Die eines für Homebridge deaktivierten Raums werden nicht mehr gesendet**, genau wie die Geräte. Sie verschwinden also aus „Home“, zusammen mit ihren Automationen. Um sie zu behalten, aktivieren Sie ihren Raum vor der Aktualisierung.
 - Die Batterie eines Geräts, das offline ist, behält in „Home“ ihren letzten bekannten Stand, statt 0 % anzuzeigen.
 - Diagramme in Eve: Der Verbrauch ist genauer, und ein fehlender, negativer oder sehr hoher Wert führt nicht mehr zu einem falschen Messwert.
+- Diagramme in Eve: Die letzte Öffnung und die Anzahl der Öffnungen einer Tür oder eines Fensters ändern sich nicht mehr, wenn der Sensor denselben Zustand erneut sendet. Ein bereits gespeichertes falsches Datum wird korrigiert, wenn Jeedom das richtige kennt, die Anzahl der Öffnungen jedoch nicht.
+- Diagramme in Eve: Der Verlauf ist lesbar, sobald Homebridge startet. Manchmal musste man 10 Minuten warten.
 - Diagramme in Eve: Beim Umbenennen eines Geräts geht sein Verlauf nicht mehr verloren, und zwei Geräte mit demselben Namen haben jeweils ihren eigenen. Wenn mehrere Ihrer Geräte denselben Namen haben, war ihr Verlauf vermischt: Er beginnt wieder bei null.
 - Das Protokoll wird beim Start nicht mehr mit „Configured Name“-Warnungen für Tasten, Türklingeln und Modi gefüllt.
 - Homebridge benötigt etwa 100 MB weniger Arbeitsspeicher, und die Diagramme in Eve schreiben viel seltener auf die Festplatte. Die Abhängigkeiten müssen nach dem Update des Plugins neu installiert werden.

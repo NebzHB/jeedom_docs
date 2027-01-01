@@ -19,6 +19,7 @@ En Beta
 - Graphiques dans Eve : un équipement avec plusieurs capteurs (mouvement et luminosité, porte et température, interrupteur et puissance...) affiche tous ses graphiques, et plus seulement celui du premier capteur.
 - Graphiques dans Eve : les portes et fenêtres affichent depuis combien de temps elles sont restées ouvertes et fermées au total.
 - Graphiques dans Eve : les lumières, les interrupteurs et les scénarios affichent depuis combien de temps ils sont allumés ou, s'ils sont éteints, leur dernière utilisation.
+- Graphiques dans Eve : les thermostats simples affichent quand ils sont en marche. Eve l'appelle « position de la vanne » : 100 % en marche, 0 % à l'arrêt.
 
 **Corrections :**
 
@@ -27,6 +28,8 @@ En Beta
 - **Scénarios : ceux d'une pièce désactivée pour Homebridge ne sont plus envoyés**, comme les équipements. Ils disparaissent donc de Maison, avec leurs automatisations. Pour les garder, activez leur pièce avant la mise à jour.
 - La batterie d'un équipement hors ligne garde son dernier niveau connu dans Maison, au lieu d'afficher 0 %.
 - Graphiques dans Eve : la consommation est plus juste, et une valeur manquante, négative ou très élevée ne donne plus de fausse mesure.
+- Graphiques dans Eve : la dernière ouverture et le nombre d'ouvertures d'une porte ou d'une fenêtre ne changent plus quand le capteur renvoie le même état. Une fausse date déjà enregistrée est corrigée si Jeedom connaît la bonne, mais pas le nombre d'ouvertures.
+- Graphiques dans Eve : l'historique est lisible dès le démarrage de Homebridge. Il fallait parfois attendre 10 minutes.
 - Graphiques dans Eve : renommer un équipement ne fait plus perdre son historique, et deux équipements du même nom ont chacun le leur. Si plusieurs de vos équipements ont le même nom, leur historique était mélangé : il repart de zéro.
 - Le log n'est plus rempli d'avertissements « Configured Name » au démarrage pour les boutons, les sonnettes et les modes.
 - Homebridge utilise environ 100 Mo de mémoire en moins, et les graphiques dans Eve écrivent beaucoup moins souvent sur le disque. Les dépendances doivent être réinstallées après la mise à jour du plugin.
