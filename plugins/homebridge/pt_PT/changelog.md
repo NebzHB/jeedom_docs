@@ -16,6 +16,8 @@ Em beta
 
 - Divisões na vista em lista: uma linha por divisão, com o número de equipamentos e cenários enviados, os equipamentos com erros ou a verificar, e filtros (a verificar, ativadas, desativadas).
 - Divisões na vista em cartões: o número de equipamentos e cenários enviados está escrito por extenso, os distintivos indicam quantos equipamentos têm erros ou estão por verificar, e as divisões desativadas estão a cinzento. Os filtros estão nas duas vistas.
+- Gráficos no Eve: um equipamento com vários sensores (movimento e luminosidade, porta e temperatura, interruptor e potência...) mostra todos os seus gráficos, e já não apenas o do primeiro sensor.
+- Gráficos no Eve: as portas e janelas mostram quanto tempo estiveram abertas e fechadas no total.
 
 **Correções:**
 
@@ -23,6 +25,9 @@ Em beta
 - O número de equipamentos e cenários enviados, por divisão, já não conta os que estão desativados no Jeedom.
 - **Cenários: os de uma divisão desativada para o Homebridge deixam de ser enviados**, tal como os equipamentos. Desaparecem, por isso, da Casa, juntamente com as suas automatizações. Para os manter, ative a divisão antes da atualização.
 - A bateria de um equipamento offline mantém na Casa o seu último nível conhecido, em vez de mostrar 0 %.
+- Gráficos no Eve: o consumo é mais preciso, e um valor em falta, negativo ou muito elevado já não dá uma medida falsa.
+- Gráficos no Eve: mudar o nome de um equipamento já não faz perder o seu histórico, e dois equipamentos com o mesmo nome têm cada um o seu. Se vários dos seus equipamentos tiverem o mesmo nome, o histórico deles estava misturado: recomeça do zero.
+- O Homebridge utiliza cerca de 100 MB de memória a menos, e os gráficos no Eve escrevem no disco com muito menos frequência. As dependências devem ser reinstaladas após a atualização do plugin.
 
 28-12-2026
 ----------

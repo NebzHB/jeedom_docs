@@ -16,6 +16,8 @@ In beta
 
 - Stanze nella vista a elenco: una riga per stanza, con il numero di dispositivi e scenari inviati, i dispositivi in errore o da verificare, e dei filtri (da verificare, abilitate, disabilitate).
 - Stanze nella vista a schede: il numero di dispositivi e scenari inviati è scritto per esteso, i contrassegni indicano quanti dispositivi sono in errore o da verificare, e le stanze disabilitate sono in grigio. I filtri sono in entrambe le viste.
+- Grafici in Eve: un dispositivo con più sensori (movimento e luminosità, porta e temperatura, interruttore e potenza...) mostra tutti i suoi grafici, e non più solo quello del primo sensore.
+- Grafici in Eve: porte e finestre mostrano per quanto tempo sono rimaste aperte e chiuse in totale.
 
 **Correzioni:**
 
@@ -23,6 +25,9 @@ In beta
 - Il numero di dispositivi e scenari inviati, per stanza, non conta più quelli disattivati in Jeedom.
 - **Scenari: quelli di una stanza disabilitata per Homebridge non vengono più inviati**, come i dispositivi. Scompaiono quindi da Casa, insieme alle loro automazioni. Per conservarli, abilitate la loro stanza prima dell'aggiornamento.
 - La batteria di un dispositivo offline mantiene in Casa il suo ultimo livello noto, invece di mostrare 0 %.
+- Grafici in Eve: il consumo è più preciso, e un valore mancante, negativo o molto alto non dà più una misura falsa.
+- Grafici in Eve: rinominare un dispositivo non ne fa più perdere la cronologia, e due dispositivi con lo stesso nome hanno ciascuno la propria. Se più dispositivi hanno lo stesso nome, la loro cronologia era mescolata: riparte da zero.
+- Homebridge utilizza circa 100 MB di memoria in meno, e i grafici in Eve scrivono sul disco molto meno spesso. Le dipendenze devono essere reinstallate dopo l'aggiornamento del plugin.
 
 28-12-2026
 ----------

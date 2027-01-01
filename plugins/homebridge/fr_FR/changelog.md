@@ -16,6 +16,8 @@ En Beta
 
 - Pièces en affichage liste : une ligne par pièce, avec le nombre d'équipements et de scénarios envoyés, les équipements en erreur ou à vérifier, et des filtres (à vérifier, activées, désactivées).
 - Pièces en affichage cartes : le nombre d'équipements et de scénarios envoyés est écrit en clair, les pastilles indiquent combien d'équipements sont en erreur ou à vérifier, et les pièces désactivées sont en gris. Les filtres sont dans les deux affichages.
+- Graphiques dans Eve : un équipement avec plusieurs capteurs (mouvement et luminosité, porte et température, interrupteur et puissance...) affiche tous ses graphiques, et plus seulement celui du premier capteur.
+- Graphiques dans Eve : les portes et fenêtres affichent depuis combien de temps elles sont restées ouvertes et fermées au total.
 
 **Corrections :**
 
@@ -23,6 +25,9 @@ En Beta
 - Le nombre d'équipements et de scénarios envoyés, par pièce, ne compte plus ceux qui sont désactivés dans Jeedom.
 - **Scénarios : ceux d'une pièce désactivée pour Homebridge ne sont plus envoyés**, comme les équipements. Ils disparaissent donc de Maison, avec leurs automatisations. Pour les garder, activez leur pièce avant la mise à jour.
 - La batterie d'un équipement hors ligne garde son dernier niveau connu dans Maison, au lieu d'afficher 0 %.
+- Graphiques dans Eve : la consommation est plus juste, et une valeur manquante, négative ou très élevée ne donne plus de fausse mesure.
+- Graphiques dans Eve : renommer un équipement ne fait plus perdre son historique, et deux équipements du même nom ont chacun le leur. Si plusieurs de vos équipements ont le même nom, leur historique était mélangé : il repart de zéro.
+- Homebridge utilise environ 100 Mo de mémoire en moins, et les graphiques dans Eve écrivent beaucoup moins souvent sur le disque. Les dépendances doivent être réinstallées après la mise à jour du plugin.
 
 28-12-2026
 ----------
