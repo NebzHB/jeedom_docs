@@ -16,6 +16,8 @@ In der Beta
 
 - Räume in der Listenansicht: eine Zeile pro Raum, mit der Anzahl der gesendeten Geräte und Szenarien, den Geräten mit Fehlern oder zum Überprüfen und Filtern (zu überprüfen, aktiviert, deaktiviert).
 - Räume in der Kartenansicht: Die Anzahl der gesendeten Geräte und Szenarien ist ausgeschrieben, die Markierungen zeigen, wie viele Geräte Fehler haben oder zu überprüfen sind, und deaktivierte Räume sind grau. Die Filter gibt es in beiden Ansichten.
+- Diagramme in Eve: Ein Gerät mit mehreren Sensoren (Bewegung und Helligkeit, Tür und Temperatur, Schalter und Leistung...) zeigt alle seine Diagramme an, und nicht mehr nur das des ersten Sensors.
+- Diagramme in Eve: Türen und Fenster zeigen an, wie lange sie insgesamt geöffnet und geschlossen waren.
 
 **Korrekturen:**
 
@@ -23,6 +25,9 @@ In der Beta
 - Die Anzahl der gesendeten Geräte und Szenarien pro Raum zählt die in Jeedom deaktivierten nicht mehr mit.
 - **Szenarien: Die eines für Homebridge deaktivierten Raums werden nicht mehr gesendet**, genau wie die Geräte. Sie verschwinden also aus „Home“, zusammen mit ihren Automationen. Um sie zu behalten, aktivieren Sie ihren Raum vor der Aktualisierung.
 - Die Batterie eines Geräts, das offline ist, behält in „Home“ ihren letzten bekannten Stand, statt 0 % anzuzeigen.
+- Diagramme in Eve: Der Verbrauch ist genauer, und ein fehlender, negativer oder sehr hoher Wert führt nicht mehr zu einem falschen Messwert.
+- Diagramme in Eve: Beim Umbenennen eines Geräts geht sein Verlauf nicht mehr verloren, und zwei Geräte mit demselben Namen haben jeweils ihren eigenen. Wenn mehrere Ihrer Geräte denselben Namen haben, war ihr Verlauf vermischt: Er beginnt wieder bei null.
+- Homebridge benötigt etwa 100 MB weniger Arbeitsspeicher, und die Diagramme in Eve schreiben viel seltener auf die Festplatte. Die Abhängigkeiten müssen nach dem Update des Plugins neu installiert werden.
 
 28-12-2026
 ----------
