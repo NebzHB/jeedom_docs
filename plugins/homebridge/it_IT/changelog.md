@@ -19,6 +19,7 @@ In beta
 - Grafici in Eve: un dispositivo con più sensori (movimento e luminosità, porta e temperatura, interruttore e potenza...) mostra tutti i suoi grafici, e non più solo quello del primo sensore.
 - Grafici in Eve: porte e finestre mostrano per quanto tempo sono rimaste aperte e chiuse in totale.
 - Grafici in Eve: le luci, gli interruttori e gli scenari mostrano da quanto tempo sono accesi oppure, se sono spenti, il loro ultimo utilizzo.
+- Grafici in Eve: i termostati semplici mostrano quando sono in funzione. Eve la chiama «posizione della valvola»: 100 % in funzione, 0 % fermo.
 
 **Correzioni:**
 
@@ -27,6 +28,8 @@ In beta
 - **Scenari: quelli di una stanza disabilitata per Homebridge non vengono più inviati**, come i dispositivi. Scompaiono quindi da Casa, insieme alle loro automazioni. Per conservarli, abilitate la loro stanza prima dell'aggiornamento.
 - La batteria di un dispositivo offline mantiene in Casa il suo ultimo livello noto, invece di mostrare 0 %.
 - Grafici in Eve: il consumo è più preciso, e un valore mancante, negativo o molto alto non dà più una misura falsa.
+- Grafici in Eve: l'ultima apertura e il numero di aperture di una porta o di una finestra non cambiano più quando il sensore invia di nuovo lo stesso stato. Una data errata già salvata viene corretta se Jeedom conosce quella giusta, ma non il numero di aperture.
+- Grafici in Eve: lo storico è leggibile fin dall'avvio di Homebridge. A volte bisognava aspettare 10 minuti.
 - Grafici in Eve: rinominare un dispositivo non ne fa più perdere la cronologia, e due dispositivi con lo stesso nome hanno ciascuno la propria. Se più dispositivi hanno lo stesso nome, la loro cronologia era mescolata: riparte da zero.
 - Il log non si riempie più di avvisi «Configured Name» all'avvio per i pulsanti, i campanelli e le modalità.
 - Homebridge utilizza circa 100 MB di memoria in meno, e i grafici in Eve scrivono sul disco molto meno spesso. Le dipendenze devono essere reinstallate dopo l'aggiornamento del plugin.

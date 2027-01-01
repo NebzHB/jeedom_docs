@@ -19,6 +19,7 @@ En beta
 - Gráficos en Eve: un equipo con varios sensores (movimiento y luminosidad, puerta y temperatura, interruptor y potencia...) muestra todos sus gráficos, y ya no solo el del primer sensor.
 - Gráficos en Eve: las puertas y ventanas muestran cuánto tiempo han estado abiertas y cerradas en total.
 - Gráficos en Eve: las luces, los interruptores y los escenarios muestran cuánto tiempo llevan encendidos o, si están apagados, su último uso.
+- Gráficos en Eve: los termostatos simples muestran cuándo están en marcha. Eve lo llama «posición de la válvula»: 100 % en marcha, 0 % parado.
 
 **Correcciones:**
 
@@ -27,6 +28,8 @@ En beta
 - **Escenarios: los de una habitación deshabilitada para Homebridge ya no se envían**, igual que los dispositivos. Por lo tanto, desaparecen de Casa, junto con sus automatizaciones. Para conservarlos, habilite su habitación antes de actualizar.
 - La batería de un dispositivo fuera de línea conserva su último nivel conocido en Casa, en lugar de mostrar 0 %.
 - Gráficos en Eve: el consumo es más preciso, y un valor ausente, negativo o muy alto ya no da una medida falsa.
+- Gráficos en Eve: la última apertura y el número de aperturas de una puerta o ventana ya no cambian cuando el sensor vuelve a enviar el mismo estado. Una fecha incorrecta ya guardada se corrige si Jeedom conoce la correcta, pero no el número de aperturas.
+- Gráficos en Eve: el historial se puede leer en cuanto arranca Homebridge. A veces había que esperar 10 minutos.
 - Gráficos en Eve: cambiar el nombre de un equipo ya no hace perder su historial, y dos equipos con el mismo nombre tienen cada uno el suyo. Si varios de sus equipos tienen el mismo nombre, su historial estaba mezclado: vuelve a empezar desde cero.
 - El registro ya no se llena de advertencias «Configured Name» al iniciar para los botones, los timbres y los modos.
 - Homebridge utiliza unos 100 MB menos de memoria, y los gráficos en Eve escriben en el disco con mucha menos frecuencia. Las dependencias deben reinstalarse después de actualizar el plugin.

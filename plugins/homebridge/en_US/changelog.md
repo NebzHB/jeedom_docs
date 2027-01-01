@@ -19,6 +19,7 @@ In Beta
 - Graphs in Eve: a device with several sensors (motion and brightness, door and temperature, switch and power...) shows all its graphs, and no longer only the one of its first sensor.
 - Graphs in Eve: doors and windows show how long they have been open and closed in total.
 - Graphs in Eve: lights, switches and scenarios show how long they have been on or, if they are off, when they were last used.
+- Graphs in Eve: simple thermostats show when they are running. Eve calls it “valve position”: 100% when running, 0% when stopped.
 
 **Fixes:**
 
@@ -27,6 +28,8 @@ In Beta
 - **Scenarios: those in a room disabled for Homebridge are no longer sent**, just like devices. They therefore disappear from Home, along with their automations. To keep them, enable their room before updating.
 - The battery of an offline device keeps its last known level in Home, instead of showing 0%.
 - Graphs in Eve: consumption is more accurate, and a missing, negative or very high value no longer gives a false measurement.
+- Graphs in Eve: the last opening and the number of openings of a door or window no longer change when the sensor sends the same state again. A wrong date that was already saved is corrected if Jeedom knows the right one, but the number of openings is not.
+- Graphs in Eve: the history can be read as soon as Homebridge starts. It sometimes took a 10-minute wait.
 - Graphs in Eve: renaming a device no longer loses its history, and two devices with the same name each have their own. If several of your devices have the same name, their history was mixed up: it starts again from zero.
 - The log is no longer filled with “Configured Name” warnings at startup for buttons, doorbells and modes.
 - Homebridge uses about 100 MB less memory, and the graphs in Eve write to the disk much less often. The dependencies must be reinstalled after updating the plugin.

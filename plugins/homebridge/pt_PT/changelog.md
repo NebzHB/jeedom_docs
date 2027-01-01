@@ -19,6 +19,7 @@ Em beta
 - Gráficos no Eve: um equipamento com vários sensores (movimento e luminosidade, porta e temperatura, interruptor e potência...) mostra todos os seus gráficos, e já não apenas o do primeiro sensor.
 - Gráficos no Eve: as portas e janelas mostram quanto tempo estiveram abertas e fechadas no total.
 - Gráficos no Eve: as luzes, os interruptores e os cenários mostram há quanto tempo estão ligados ou, se estiverem desligados, a sua última utilização.
+- Gráficos no Eve: os termóstatos simples mostram quando estão em funcionamento. O Eve chama-lhe «posição da válvula»: 100 % em funcionamento, 0 % parado.
 
 **Correções:**
 
@@ -27,6 +28,8 @@ Em beta
 - **Cenários: os de uma divisão desativada para o Homebridge deixam de ser enviados**, tal como os equipamentos. Desaparecem, por isso, da Casa, juntamente com as suas automatizações. Para os manter, ative a divisão antes da atualização.
 - A bateria de um equipamento offline mantém na Casa o seu último nível conhecido, em vez de mostrar 0 %.
 - Gráficos no Eve: o consumo é mais preciso, e um valor em falta, negativo ou muito elevado já não dá uma medida falsa.
+- Gráficos no Eve: a última abertura e o número de aberturas de uma porta ou janela já não mudam quando o sensor volta a enviar o mesmo estado. Uma data errada já guardada é corrigida se o Jeedom souber a correta, mas não o número de aberturas.
+- Gráficos no Eve: o histórico pode ser lido assim que o Homebridge arranca. Por vezes era preciso esperar 10 minutos.
 - Gráficos no Eve: mudar o nome de um equipamento já não faz perder o seu histórico, e dois equipamentos com o mesmo nome têm cada um o seu. Se vários dos seus equipamentos tiverem o mesmo nome, o histórico deles estava misturado: recomeça do zero.
 - O registo já não se enche de avisos «Configured Name» no arranque para os botões, as campainhas e os modos.
 - O Homebridge utiliza cerca de 100 MB de memória a menos, e os gráficos no Eve escrevem no disco com muito menos frequência. As dependências devem ser reinstaladas após a atualização do plugin.
