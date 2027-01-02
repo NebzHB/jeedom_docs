@@ -13,7 +13,7 @@ En beta
 
 **Nuevo: Matter**
 
-- Sus dispositivos Jeedom se controlan ahora también desde **Google Home**, **Amazon Alexa**, **SmartThings** y cualquier app compatible con **Matter**, además de HomeKit. No hay nada que reconfigurar: son los mismos dispositivos, los mismos tipos genéricos y los mismos ajustes. Todo está explicado en la documentación (capítulo *Añadir Jeedom a Matter*).
+- Sus dispositivos Jeedom se controlan ahora también desde **Google Home**, **Amazon Alexa**, **Samsung SmartThings** y cualquier app compatible con **Matter**, además de HomeKit. No hay nada que reconfigurar: son los mismos dispositivos, los mismos tipos genéricos y los mismos ajustes. Todo está explicado en la documentación (capítulo *Añadir Jeedom a Matter*).
 - HomeKit no cambia. En la app Casa, conserve el puente HomeKit y no añada además el puente Matter: cada dispositivo aparecería duplicado.
 - Matter necesita IPv6 en su red local y un hub compatible (HomePod, Apple TV, Google Nest, Echo, hub SmartThings…).
 

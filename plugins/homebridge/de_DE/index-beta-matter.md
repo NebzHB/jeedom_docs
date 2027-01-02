@@ -16,7 +16,7 @@ Vorstellung von Homebridge
 
 Das Homebridge-Plugin von Jeedom stellt also Jeedom-Geräte bereit, die als mit dem *HomeKit*-Protokoll kompatibles Zubehör erscheinen.
 
-Es kann sie auch in *Matter* bereitstellen, dem gemeinsamen Standard von Apple, Google, Amazon und Samsung: Ihre Jeedom-Geräte lassen sich dann auch über **Google Home**, **Amazon Alexa**, **SmartThings** oder jede andere kompatible App steuern. Siehe [Jeedom zu Matter hinzufügen](#jeedom-zu-matter-hinzufügen).
+Es kann sie auch in *Matter* bereitstellen, dem gemeinsamen Standard von Apple, Google, Amazon und Samsung: Ihre Jeedom-Geräte lassen sich dann auch über **Google Home**, **Amazon Alexa**, **Samsung SmartThings** oder jede andere kompatible App steuern. Siehe [Jeedom zu Matter hinzufügen](#jeedom-zu-matter-hinzufügen).
 
 >Homebridge wird von Apple nicht offiziell unterstützt. Apple kann dieses Protokoll jederzeit sperren.
 
@@ -183,7 +183,7 @@ Um die Bridge zu erstellen, genügen ein Name und ein "PIN"-Code. Die Matter-Bri
 
 ![homekit-appaire](../images/hb2-homekit-appaire.png)
 
-* Der Block **Matter** daneben zeigt den *Code für die manuelle Kopplung* und den *QR-Code* der Matter-Bridge, zur Verwendung in Google Home, Alexa, SmartThings… Diese Codes erstellt Homebridge, sie lassen sich nicht ändern. Das Etikett zeigt, ob die Bridge bereits gekoppelt ist und mit wie vielen Controllern, und Plaketten unter den Codes zeigen, mit welchen. Siehe [Jeedom zu Matter hinzufügen](#jeedom-zu-matter-hinzufügen).
+* Der Block **Matter** daneben zeigt den *Code für die manuelle Kopplung* und den *QR-Code* der Matter-Bridge, zur Verwendung in Google Home, Amazon Alexa, Samsung SmartThings… Diese Codes erstellt Homebridge, sie lassen sich nicht ändern. Das Etikett zeigt, ob die Bridge bereits gekoppelt ist und mit wie vielen Controllern, und Plaketten unter den Codes zeigen, mit welchen. Siehe [Jeedom zu Matter hinzufügen](#jeedom-zu-matter-hinzufügen).
 
 ![matter-appaire](../images/hb2-matter-appaire.png)
 
@@ -695,7 +695,7 @@ Die vollständige Dokumentation der App "Home" von Apple finden Sie unter: [http
 Jeedom zu Matter hinzufügen
 ===========================
 
-Matter ist ein gemeinsamer Smart-Home-Standard von Apple, Google, Amazon, Samsung und anderen. Zusätzlich zur HomeKit-Bridge erstellt das Plugin eine **Matter-Bridge** mit Ihren Jeedom-Geräten: Sie können sie über Google Home, Amazon Alexa, SmartThings, Home Assistant oder jede andere Matter-kompatible App steuern. Alles läuft über Ihr lokales Netzwerk.
+Matter ist ein gemeinsamer Smart-Home-Standard von Apple, Google, Amazon, Samsung und anderen. Zusätzlich zur HomeKit-Bridge erstellt das Plugin eine **Matter-Bridge** mit Ihren Jeedom-Geräten: Sie können sie über Google Home, Amazon Alexa, Samsung SmartThings, Home Assistant oder jede andere Matter-kompatible App steuern. Alles läuft über Ihr lokales Netzwerk.
 
 >Homebridge ist nicht Matter-zertifiziert. Beim Hinzufügen der Bridge weisen die Apps darauf hin, dass das Zubehör nicht zertifiziert ist: Das ist normal.
 
@@ -703,7 +703,7 @@ HomeKit oder Matter?
 -------------------
 
 * **Behalten Sie in der App „Home“ (iPhone, iPad, Mac) HomeKit**: Es zeigt mehr Gerätetypen an (Alarm, Garagen, Tore, Ventile, Kameras…).
-* **Für Google Home, Alexa, SmartThings und die anderen verwenden Sie Matter.**
+* **Für Google Home, Amazon Alexa, Samsung SmartThings und die anderen verwenden Sie Matter.**
 
 Beide Bridges funktionieren gleichzeitig, mit denselben Geräten.
 
@@ -718,10 +718,10 @@ Was Sie brauchen
 
 |App|Steuerzentrale|
 |---------------|----------------|
-|Home (Apple)|HomePod, HomePod mini oder Apple TV 4K<br/>Seit iOS 18 kann die Bridge ohne Steuerzentrale hinzugefügt werden, für die Steuerung von unterwegs ist aber eine nötig|
+|Apple Home|HomePod, HomePod mini oder Apple TV 4K<br/>Seit iOS 18 kann die Bridge ohne Steuerzentrale hinzugefügt werden, für die Steuerung von unterwegs ist aber eine nötig|
 |Google Home|Google-Gerät, das als Matter-Hub dient: Nest-Lautsprecher oder -Display, Google TV Streamer…|
 |Amazon Alexa|Matter-kompatibler Echo|
-|SmartThings|Matter-kompatibler SmartThings Hub|
+|Samsung SmartThings|Matter-kompatibler SmartThings Hub|
 
 >Thread ist nicht nötig: Es betrifft nur kleine Funkgeräte, nicht die Bridge von Jeedom.
 
@@ -771,11 +771,11 @@ Dann in der App Google Home: *Geräte* > *Hinzufügen* > *Matter-fähiges Gerät
 
 In der Alexa-App: *Geräte* > *+* > *Gerät hinzufügen* > *Matter*, und den QR-Code scannen.
 
-### SmartThings
+### Samsung SmartThings
 
 In der App SmartThings: *+* > *Gerät hinzufügen*, und den QR-Code scannen.
 
-### Home (Apple)
+### Apple Home
 
 Nur wenn Sie die HomeKit-Bridge in „Home“ nicht verwenden (sonst ist dort alles doppelt):
 
@@ -811,7 +811,7 @@ Es muss nichts weiter konfiguriert werden: Ein *an Homebridge gesendetes* Gerät
 
 Jede App zeigt die Typen an, die sie kennt:
 
-|In Jeedom|Home|Google Home|Alexa|SmartThings|
+|In Jeedom|Apple Home|Google Home|Amazon Alexa|Samsung SmartThings|
 |---------------|:------:|:------:|:------:|:------:|
 |Leuchten|✔|✔|✔|✔|
 |Steckdosen, Schalter, Szenarien|✔|✔|✔|✔|
