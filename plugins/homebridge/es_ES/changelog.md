@@ -16,6 +16,7 @@ En beta
 
 - Habitaciones en vista de lista: una línea por habitación, con el número de dispositivos y escenarios enviados, los dispositivos con errores o por comprobar, y filtros (por comprobar, habilitadas, deshabilitadas).
 - Habitaciones en vista de tarjetas: el número de dispositivos y escenarios enviados aparece escrito, las insignias indican cuántos dispositivos tienen errores o están por comprobar, y las habitaciones deshabilitadas están en gris. Los filtros están en las dos vistas.
+- Gráficos en Eve: ya son estables, la opción ya no está en alpha.
 - Gráficos en Eve: un equipo con varios sensores (movimiento y luminosidad, puerta y temperatura, interruptor y potencia...) muestra todos sus gráficos, y ya no solo el del primer sensor.
 - Gráficos en Eve: las puertas y ventanas muestran cuánto tiempo han estado abiertas y cerradas en total.
 - Gráficos en Eve: las luces, los interruptores y los escenarios muestran cuánto tiempo llevan encendidos o, si están apagados, su último uso.

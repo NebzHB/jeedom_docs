@@ -16,6 +16,7 @@ In beta
 
 - Stanze nella vista a elenco: una riga per stanza, con il numero di dispositivi e scenari inviati, i dispositivi in errore o da verificare, e dei filtri (da verificare, abilitate, disabilitate).
 - Stanze nella vista a schede: il numero di dispositivi e scenari inviati è scritto per esteso, i contrassegni indicano quanti dispositivi sono in errore o da verificare, e le stanze disabilitate sono in grigio. I filtri sono in entrambe le viste.
+- Grafici in Eve: ora sono stabili, l'opzione non è più in alpha.
 - Grafici in Eve: un dispositivo con più sensori (movimento e luminosità, porta e temperatura, interruttore e potenza...) mostra tutti i suoi grafici, e non più solo quello del primo sensore.
 - Grafici in Eve: porte e finestre mostrano per quanto tempo sono rimaste aperte e chiuse in totale.
 - Grafici in Eve: le luci, gli interruttori e gli scenari mostrano da quanto tempo sono accesi oppure, se sono spenti, il loro ultimo utilizzo.
