@@ -811,7 +811,7 @@ Il n'y a rien de plus à configurer : un équipement *envoyé à Homebridge* va 
 
 Chaque application affiche les types qu'elle connaît :
 
-|Dans Jeedom|Maison|Google Home|Alexa|SmartThings|
+|Dans Jeedom|Maison (Apple)|Google Home|Alexa|SmartThings|
 |---------------|:------:|:------:|:------:|:------:|
 |Lumières|✔|✔|✔|✔|
 |Prises, interrupteurs, scénarios|✔|✔|✔|✔|
