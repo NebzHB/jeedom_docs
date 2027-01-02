@@ -8,7 +8,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 # Changelog
 
-## En Beta
+## 02-01-2027
 
 * **Coupures du contrôleur** : correction des déconnexions fréquentes (plusieurs par heure) constatées sur les consoles UniFi OS. **Les dépendances du plugin doivent être réinstallées** : Jeedom le signale après la mise à jour. S'il reste une coupure, son code est maintenant indiqué dans le log du démon.
 * **Moins de charge sur Jeedom** : le démon n'envoie plus que les mises à jour des clients activés dans Jeedom (auparavant tous les clients du réseau, ignorés ensuite par le plugin). Il ignore aussi des valeurs que le plugin n'utilise pas et qui changent sans arrêt (compteur `wan_usage_bytes` des dernières versions d'UniFi, adresses IPv6 des clients Wi-Fi et filaires). Les évènements du site restent envoyés pour tous les clients.
