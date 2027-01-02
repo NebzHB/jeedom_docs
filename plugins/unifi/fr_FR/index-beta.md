@@ -38,7 +38,7 @@ Après installation du plugin, il vous suffit de l’activer. Il faut ensuite re
 
 -   **Ignorer les évênements Powersave_Enabled sur les Clients** : le controleur envoi régulièrement des mises à jour des clients, surtout pour l'information Powersave_Enabled. En ignorant cette information (si elle n'est pas importante pour vous), vous allégez les mises à jour des équipements clients activés, et donc vous allégez la charge de votre Jeedom. Pas besoin de relancer le démon après ce changement, il est directement pris en compte :)
 
--   **Afficher les évènements bruts du controleur dans un log séparé** (En Beta) : Permet d'envoyer tous les évènements reçus du controleur dans le log unifi_event (excepté les évènements Clients et Devices, il deviendrait illisible !). Cela vous permet de voir les évènements reçus (et connaitre leurs champs) pour les ajouter dans les Automatisation Evènements sur l'équipement Site. Pas besoin de relancer le démon après ce changement, il est directement pris en compte :)
+-   **Afficher les évènements bruts du controleur dans un log séparé** : Permet d'envoyer tous les évènements reçus du controleur dans le log unifi_event (excepté les évènements Clients et Devices, il deviendrait illisible !). Cela vous permet de voir les évènements reçus (et connaitre leurs champs) pour les ajouter dans les Automatisation Evènements sur l'équipement Site. Pas besoin de relancer le démon après ce changement, il est directement pris en compte :)
 
 -   **Bouton Réparation de NodeJS** : Ce bouton permet de réparer NodeJS sur votre système (désinstallation complête et réinstallation propre). Il n'est conseillé de le faire que sur conseil via le forum ou en dernier recours.
 
@@ -58,7 +58,7 @@ plugins puis Monitoring. Vous retrouvez ici :
     -   A coté de chaque titre de catégories, vous pouvez lancer le scan sur ce type uniquement
     -   A coté du titre des Clients, vous pouvez cliquer sur la poubelle pour supprimer les Clients (uniquement dans jeedom) qui sont en non-actif (où la case Actif n'est pas cochée) et les ignorer lors des prochains scans (pour ne plus les ignorer, Configuration du plugin > Bouton "Gérer les clients ignorés")
 
-> **Clients Thread** (En Beta) : les appareils Matter sur Thread (capteurs, prises...) n'ont pas d'adresse MAC et n'apparaissent pas dans les Clients. Ils ont leur propre partie **Mes Clients Thread**, avec son scan et sa poubelle comme les Clients. Il faut UniFi Network 11 sur une Cloud Gateway, et que l'appareil soit visible dans UniFi (Matter Devices, connexion Thread) : sans cela la partie n'apparaît pas. Comme les clients, ils sont créés désactivés et invisibles. Les appareils Matter en Wi-Fi restent des Clients normaux.
+> **Clients Thread** : les appareils Matter sur Thread (capteurs, prises...) n'ont pas d'adresse MAC et n'apparaissent pas dans les Clients. Ils ont leur propre partie **Mes Clients Thread**, avec son scan et sa poubelle comme les Clients. Il faut UniFi Network 11 sur une Cloud Gateway, et que l'appareil soit visible dans UniFi (Matter Devices, connexion Thread) : sans cela la partie n'apparaît pas. Comme les clients, ils sont créés désactivés et invisibles. Les appareils Matter en Wi-Fi restent des Clients normaux.
 
 > **Image des clients** : lors d'un scan (et de celui fait automatiquement chaque nuit), chaque client prend l'icône qu'il a dans le contrôleur : l'image personnalisée que vous avez envoyée dans UniFi, sinon l'icône que vous y avez choisie, sinon celle détectée par UniFi. Elle est téléchargée chez UniFi, il faut donc un accès internet ; sinon le client garde l'image générique filaire ou Wi-Fi. Si vous changez l'icône d'un client dans UniFi, relancez un scan des Clients pour la voir dans Jeedom. Une icône manquante est retéléchargée au scan, même pour un client qui n'est pas connecté. Les images qui ne servent plus (image remplacée, client supprimé) sont effacées à ce même scan.
 
@@ -84,13 +84,13 @@ Onglet Equipement
 
 -   **Hauteur du widget** : par défaut la hauteur du widget suit son contenu. Cochez **Fixe (celle du mode édition)** pour garder la hauteur réglée en mode édition du dashboard.
 
--   **Délai avant absence (min)** (En Beta, Clients uniquement) : 0 par défaut, le client passe Absent dès sa déconnexion. Avec un délai, il ne passe Absent que s'il n'est pas revenu au bout de ce temps : s'il se reconnecte avant, il reste Présent et rien n'apparaît dans l'historique. L'absence est confirmée par le relevé régulier, donc au plus une minute environ après la fin du délai. Utile pour les téléphones qui coupent leur Wi-Fi en veille, par exemple 5 ou 6 minutes.
+-   **Délai avant absence (min)** (Clients uniquement) : 0 par défaut, le client passe Absent dès sa déconnexion. Avec un délai, il ne passe Absent que s'il n'est pas revenu au bout de ce temps : s'il se reconnecte avant, il reste Présent et rien n'apparaît dans l'historique. L'absence est confirmée par le relevé régulier, donc au plus une minute environ après la fin du délai. Utile pour les téléphones qui coupent leur Wi-Fi en veille, par exemple 5 ou 6 minutes.
 
 -   **Catégorie** : catégorie (couleur) de l'équipement sur le dashboard
 
 -   **Commentaire** : permet d'écrire un commentaire sur l'équipement.
 
--   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan. Pour un Client Thread (En Beta) : fabricant, produit, numéro de série (si l'appareil le fournit) et firmware, adresse IPv6 joignable depuis le réseau local (un appareil Thread n'a pas d'IPv4), réseau Thread, types d'appareil (capteur de température, d'humidité...) et **Fabrics** (les écosystèmes Matter où il est appairé : Apple Maison, Home Assistant...).
+-   **Informations diverses** : plusieurs informations sur l'équipement sont affichées. Pour un Client : son **IP fixe** si une adresse lui est réservée dans UniFi (« Non » sinon), reprise à chaque scan. Pour un Client Thread : fabricant, produit, numéro de série (si l'appareil le fournit) et firmware, adresse IPv6 joignable depuis le réseau local (un appareil Thread n'a pas d'IPv4), réseau Thread, types d'appareil (capteur de température, d'humidité...) et **Fabrics** (les écosystèmes Matter où il est appairé : Apple Maison, Home Assistant...).
 
 
 Onglet Commandes
@@ -109,7 +109,7 @@ Chaque équipement s'affiche sur le dashboard et en mobile avec un widget du plu
 
 -   **Client** : présent ou absent, adresse IP (avec la mention **fixe** si elle est réservée dans UniFi), réseau Wi-Fi, signal, satisfaction, canal, débits en réception et en envoi, boutons **Bloquer** et **Reconnecter**. Un client filaire n'a pas les informations Wi-Fi.
 
--   **Client Thread** (En Beta) : disponible ou indisponible, fabricant et types d'appareil, batterie, signal, **routeur de bordure** (par exemple un HomePod) et **parent** (l'appareil du maillage Thread par lequel il passe). La batterie est aussi celle de l'équipement dans Jeedom (page Batteries) et elle est historisée par défaut. Un client Thread passe Indisponible quand il n'est plus dans la liste du contrôleur au relevé régulier.
+-   **Client Thread** : disponible ou indisponible, fabricant et types d'appareil, batterie, signal, **routeur de bordure** (par exemple un HomePod) et **parent** (l'appareil du maillage Thread par lequel il passe). La batterie est aussi celle de l'équipement dans Jeedom (page Batteries) et elle est historisée par défaut. Un client Thread passe Indisponible quand il n'est plus dans la liste du contrôleur au relevé régulier.
 
 -   **WLAN** : activé ou désactivé, bande, réseau invités, et un interrupteur pour l'activer ou le désactiver.
 
@@ -168,7 +168,7 @@ Après la mise à jour
 
 La largeur des tuiles que vous aviez réglée pour l'ancien affichage est conservée : si une tuile est trop large ou trop étroite pour le nouveau widget, redimensionnez-la une fois en mode édition du dashboard. La hauteur, elle, suit le contenu du widget, sauf si vous cochez **Hauteur du widget : Fixe**.
 
-Automatisations Évènements (En Beta)
+Automatisations Évènements
 ====================================
 Il s'agit d'une nouvelle fonctionnalité qui vous permet de traiter vous-même les évènements bruts reçus du controleur.
 Il faut vous rendre dans l'équipement Site, onglet *Automatisations Évènements*.
@@ -270,7 +270,9 @@ Astuces & FAQ
     -   « Identifiants refusés par le contrôleur » : l'utilisateur ou le mot de passe de la configuration du plugin est refusé par le contrôleur (mot de passe changé, compte bloqué, utilisateur non local…). Le démon s'arrête immédiatement pour ne pas faire bloquer le compte.
     -   « Contrôleur injoignable depuis 5 min » : le contrôleur ne répondait plus (éteint, en redémarrage, mauvaise IP ou mauvais port). Le démon réessaie pendant 5 minutes, au démarrage comme en cours de fonctionnement, avant de s'arrêter ; Jeedom le relance ensuite.
 
--   **« Le démon refuse la clé API : redémarrez-le » dans le log ?** (En Beta) Le démon n'accepte que les demandes de Jeedom, depuis la même machine (127.0.0.1) et avec la clé API du plugin reçue à son lancement. Si cette clé a été régénérée depuis dans Jeedom (Réglages > Système > Configuration > API), redémarrez le démon.
+-   **« ctrl.close - Connexion au contrôleur fermée » dans le log du démon ?** Le contrôleur a fermé la connexion, le démon se reconnecte tout seul en une seconde environ. Une fois de temps en temps, c'est normal (mise à jour ou redémarrage du contrôleur, par exemple). Si la ligne revient plusieurs fois par heure, vérifiez que les dépendances du plugin ont bien été réinstallées depuis la version du 02-01-2027, qui corrige des coupures fréquentes sur les consoles UniFi OS. Le code indiqué entre parenthèses aide à trouver la cause.
+
+-   **« Le démon refuse la clé API : redémarrez-le » dans le log ?** Le démon n'accepte que les demandes de Jeedom, depuis la même machine (127.0.0.1) et avec la clé API du plugin reçue à son lancement. Si cette clé a été régénérée depuis dans Jeedom (Réglages > Système > Configuration > API), redémarrez le démon.
 
 -   Pour la gestion des présences, assurez vous d'avoir coché ceci dans le contrôleur :
 
@@ -297,11 +299,11 @@ Ce cas, peut être également rencontré lorsque vous avez un équipement qui pe
 Par exemple avec un PC portable a généralement une inerface réseau filaire (ethernet) et une autre sans-fil (wifi). Par défaut, ce dernier peut apparaitre avec le même nom dans le controleur Unifi et causer l'erreur décrite ci-dessus dans Jeedom.
 Dans le controleur Unifi, ajoutez un suffixe afin de les différencier (ex: ethernet ou wifi) et relancer un scan coté Jeedom.
 
-**Un téléphone passe Absent puis Présent alors qu'il n'a pas quitté la maison ?** (En Beta)
+**Un téléphone passe Absent puis Présent alors qu'il n'a pas quitté la maison ?**
 
 En veille, beaucoup de téléphones coupent leur Wi-Fi quelques minutes : le contrôleur les voit se déconnecter puis revenir. Réglez un **Délai avant absence** sur l'équipement du téléphone (par exemple 6 minutes) : il ne passera Absent que s'il n'est pas revenu au bout de ce délai, sans scénario à faire.
 
-**Mon capteur Thread (Matter) n'apparaît pas ?** (En Beta)
+**Mon capteur Thread (Matter) n'apparaît pas ?**
 
 Lancez le scan de **Mes Clients Thread** (ou le scan complet). Le capteur doit être connecté et visible dans UniFi, dans les appareils Matter avec une connexion Thread : il faut UniFi Network 11 sur une Cloud Gateway. Seuls les appareils connectés au moment du scan sont trouvés. Sur un contrôleur plus ancien, le plugin ignore cette partie sans erreur.
 
