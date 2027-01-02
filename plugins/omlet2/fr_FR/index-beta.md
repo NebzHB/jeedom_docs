@@ -151,6 +151,23 @@ Dans l'onglet **Equipement** de la porte, cochez **Suivre le soleil** : le plugi
 
 **Changements d'heure** : les heures du lendemain sont calculées dans la nouvelle heure. Le dimanche du passage à l'heure d'hiver, la porte peut fermer une heure plus tard que prévu : l'inverse risquerait de la fermer trop tôt le samedi, avec des poules dehors.
 
+**Piles** (équipement sur piles)
+--------------------------------
+
+Le bloc **Piles** de l'onglet **Equipement** n'apparaît que si l'équipement est sur piles.
+
+-   **Changement prévu** : date estimée, refaite à chaque relevé d'après la baisse des 7 derniers jours (30 jours si elle est trop faible pour être mesurée). Le plugin retient le niveau le plus haut de chaque jour, car la lampe et le moteur font chuter la mesure pendant qu'ils marchent. Il faut au moins 3 jours de relevés ; les niveaux déjà dans l'historique de la commande **Batterie** sont repris
+-   **Piles en place depuis le** : remplie toute seule quand un changement est détecté. **Piles changées à cette date** indique un changement que le plugin n'a pas vu, **Corriger la date** rectifie seulement la date de pose des piles en place
+-   **Durée des précédentes** : connue au premier changement qui suit une date de pose connue
+-   **Changer les piles à** : niveau auquel il faut changer les piles, 20 % par défaut. Omlet n'indique pas le niveau auquel l'équipement s'arrête : gardez une marge
+-   **Alerte** : nombre de jours avant la date estimée, 7 par défaut, 0 pour ne pas être prévenu. Un message est créé dans Jeedom, et envoyé à la commande de notification choisie dans la configuration du plugin
+
+**Comment un changement est-il détecté ?** Le niveau doit remonter d'au moins 30 points par rapport aux derniers jours. Si l'équipement a aussi redémarré (on a enlevé ses piles), le changement est noté aussitôt ; sinon, il l'est le lendemain si le niveau s'est maintenu. Des piles changées alors qu'elles étaient encore bien chargées, ou remplacées par des piles déjà entamées, peuvent passer inaperçues : indiquez-le dans ce bloc, ou avec le bouton de remplacement des piles de la **Configuration avancée** de Jeedom.
+
+**Juste après un changement**, la baisse n'est pas encore mesurable. L'estimation reprend alors la durée des piles précédentes, si elles étaient neuves à leur pose (80 % ou plus). Sinon, elle arrive dès que la baisse se voit.
+
+L'estimation reste approximative : le froid, la lampe et l'âge des piles changent leur rythme, et la date peut bouger de plusieurs jours. Ce suivi est lié à l'identifiant Omlet : il est conservé si vous supprimez l'équipement de Jeedom puis le découvrez à nouveau.
+
 **Onglet Commandes**
 --------------------
 
@@ -166,6 +183,7 @@ Pour tous les équipements :
 -   **Vérification des commandes** (minutes, masquée) : intervalle entre deux réveils de l'équipement sur piles, selon son mode d'alimentation dans l'application Omlet : 10 en **Notifications et contrôle**, 1440 (une fois par jour) en **Notifications uniquement**
 -   **Rafraichir** : relit l'équipement. Un relevé de moins de 5 minutes est repris tel quel, sauf après une action
 -   **Batterie** (%) : niveau de batterie. Il n'alimente l'état de batterie de Jeedom que si l'équipement est sur batterie
+-   **Jours restants des piles** (historisée), **Changement de piles prévu le** (`AAAA-MM-JJ`), **Piles changées le** et **Durée des dernières piles** (jours) : masquées, seulement sur piles, voir **Piles** plus haut. **Jours restants des piles** vaut 365 quand aucun changement n'est en vue ou que l'estimation n'est pas encore possible après un changement : un scénario du type « inférieur à 7 » ne se déclenche donc pas à tort
 -   **Alimentation** (`Batterie` ou `Secteur`) et **Sur secteur** (binaire)
 -   **Signal wifi** (dBm), **Réseau wifi**, **Temps de fonctionnement** (secondes depuis le dernier redémarrage du boîtier) (masquées par défaut)
 -   Les actions de maintenance proposées par l'API (**Redémarrer**, calibration, recherche de mise à jour, réinitialisation...) sont créées masquées, avec le nom donné par Omlet
@@ -193,7 +211,7 @@ Lumière du poulailler :
 
 Mangeoire : **Etat mangeoire**, **Mangeoire ouverte**, **Niveau nourriture**, **Luminosité**, **Défaut mangeoire**, **Mode mangeoire**, **Ouvrir mangeoire**, **Fermer mangeoire**, **Mangeoire en défaut** et **Nourriture basse** (binaires, niveau sous 25 %). Réglages masqués : mode, seuils de luminosité et les 4 heures d'ouverture et de fermeture, avec les commandes **Choisir** correspondantes.
 
-**Widget** : sur piles, il affiche le prochain contact probable (« Prochain contact vers 17:30 »). Il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
+**Widget** : sur piles, il affiche le prochain contact probable (« Prochain contact vers 17:30 »), le détail des piles au survol du niveau de batterie, et « Piles à changer dans environ 5 jours » dans les 14 derniers jours. Il affiche aussi les heures de lever et de coucher du soleil (tags `#sunrise#` et `#sunset#` de Jeedom), pratiques pour choisir les heures d'ouverture et de fermeture. Si elles n'apparaissent pas, renseignez la latitude et la longitude dans la configuration de Jeedom.
 
 Une action proposée par l'API mais pas encore connue du plugin est aussi créée (masquée), avec le nom donné par Omlet.
 

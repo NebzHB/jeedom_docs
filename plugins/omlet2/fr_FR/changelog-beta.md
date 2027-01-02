@@ -9,6 +9,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 # Changelog
 
 ## Beta
+- Équipements sur piles : estimation de la date de changement des piles, détection des piles neuves et durée des précédentes. Nouvelles commandes **Jours restants des piles**, **Changement de piles prévu le**, **Piles changées le** et **Durée des dernières piles** (masquées), bloc **Piles** sur la page de l'équipement, rappel sur le widget dans les 14 derniers jours et alerte 7 jours avant (réglable)
 - Porte ouverte : affichage inversé (option Inverser) pour les widgets de Jeedom, qui montrent maintenant la porte fermée en vert et la porte ouverte en rouge. La valeur ne change pas (1 = ouverte) : scénarios, historique et widget du plugin restent les mêmes. Appliqué aux portes existantes à la mise à jour, sauf si un autre widget a été choisi pour la commande (avec le type générique Porte ou Fenêtre, toujours appliqué)
 - Case Inverser dans la liste des commandes, pour les commandes binaires
 - En ligne n'a plus de type générique : sur piles la porte dort presque tout le temps, et Homebridge affichait « Sans réponse »
