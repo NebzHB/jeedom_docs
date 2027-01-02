@@ -10,6 +10,7 @@ Si rien n'est indiqué, il s'agit probablement d'une petite mise à jour d'ortho
 
 ## En Beta
 
+* **Coupures du contrôleur** : correction des déconnexions fréquentes (plusieurs par heure) constatées sur les consoles UniFi OS. **Les dépendances du plugin doivent être réinstallées** : Jeedom le signale après la mise à jour. S'il reste une coupure, son code est maintenant indiqué dans le log du démon.
 * **Moins de charge sur Jeedom** : le démon n'envoie plus que les mises à jour des clients activés dans Jeedom (auparavant tous les clients du réseau, ignorés ensuite par le plugin). Il ignore aussi des valeurs que le plugin n'utilise pas et qui changent sans arrêt (compteur `wan_usage_bytes` des dernières versions d'UniFi, adresses IPv6 des clients Wi-Fi et filaires). Les évènements du site restent envoyés pour tous les clients.
 * **Automatisations du Site** : l'évènement « Client Activé dans Jeedom : Mis à jour » ne se déclenche plus que pour les clients activés dans Jeedom, comme son nom l'indique (il se déclenchait pour tous). Si une automatisation vise un client désactivé ou absent de Jeedom, utilisez « Client : Mis à jour (! CHARGE !) ».
 * **Image des clients** : les icônes téléchargées disparaissaient à chaque mise à jour du plugin (le core Jeedom efface les fichiers ajoutés depuis plus de 7 jours). Elles sont maintenant rangées à part et déplacées à la mise à jour ; celles déjà effacées sont retéléchargées au scan suivant, même pour un client qui n'est pas connecté.
