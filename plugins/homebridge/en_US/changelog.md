@@ -16,6 +16,7 @@ In Beta
 
 - Rooms in list view: one line per room, with the number of devices and scenarios sent, the devices with errors or to check, and filters (to check, enabled, disabled).
 - Rooms in card view: the number of devices and scenarios sent is written out, the badges show how many devices have errors or need checking, and disabled rooms are greyed out. The filters are available in both views.
+- Graphs in Eve: they are now stable, the option is no longer in alpha.
 - Graphs in Eve: a device with several sensors (motion and brightness, door and temperature, switch and power...) shows all its graphs, and no longer only the one of its first sensor.
 - Graphs in Eve: doors and windows show how long they have been open and closed in total.
 - Graphs in Eve: lights, switches and scenarios show how long they have been on or, if they are off, when they were last used.

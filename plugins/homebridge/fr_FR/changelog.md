@@ -16,6 +16,7 @@ En Beta
 
 - Pièces en affichage liste : une ligne par pièce, avec le nombre d'équipements et de scénarios envoyés, les équipements en erreur ou à vérifier, et des filtres (à vérifier, activées, désactivées).
 - Pièces en affichage cartes : le nombre d'équipements et de scénarios envoyés est écrit en clair, les pastilles indiquent combien d'équipements sont en erreur ou à vérifier, et les pièces désactivées sont en gris. Les filtres sont dans les deux affichages.
+- Graphiques dans Eve : ils sont stabilisés, l'option n'est plus en alpha.
 - Graphiques dans Eve : un équipement avec plusieurs capteurs (mouvement et luminosité, porte et température, interrupteur et puissance...) affiche tous ses graphiques, et plus seulement celui du premier capteur.
 - Graphiques dans Eve : les portes et fenêtres affichent depuis combien de temps elles sont restées ouvertes et fermées au total.
 - Graphiques dans Eve : les lumières, les interrupteurs et les scénarios affichent depuis combien de temps ils sont allumés ou, s'ils sont éteints, leur dernière utilisation.

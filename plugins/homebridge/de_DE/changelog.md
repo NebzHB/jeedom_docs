@@ -16,6 +16,7 @@ In der Beta
 
 - Räume in der Listenansicht: eine Zeile pro Raum, mit der Anzahl der gesendeten Geräte und Szenarien, den Geräten mit Fehlern oder zum Überprüfen und Filtern (zu überprüfen, aktiviert, deaktiviert).
 - Räume in der Kartenansicht: Die Anzahl der gesendeten Geräte und Szenarien ist ausgeschrieben, die Markierungen zeigen, wie viele Geräte Fehler haben oder zu überprüfen sind, und deaktivierte Räume sind grau. Die Filter gibt es in beiden Ansichten.
+- Diagramme in Eve: Sie sind jetzt stabil, die Option ist nicht mehr im Alpha-Stadium.
 - Diagramme in Eve: Ein Gerät mit mehreren Sensoren (Bewegung und Helligkeit, Tür und Temperatur, Schalter und Leistung...) zeigt alle seine Diagramme an, und nicht mehr nur das des ersten Sensors.
 - Diagramme in Eve: Türen und Fenster zeigen an, wie lange sie insgesamt geöffnet und geschlossen waren.
 - Diagramme in Eve: Lampen, Schalter und Szenarien zeigen an, wie lange sie schon eingeschaltet sind oder, wenn sie ausgeschaltet sind, wann sie zuletzt verwendet wurden.

@@ -16,6 +16,7 @@ Em beta
 
 - Divisões na vista em lista: uma linha por divisão, com o número de equipamentos e cenários enviados, os equipamentos com erros ou a verificar, e filtros (a verificar, ativadas, desativadas).
 - Divisões na vista em cartões: o número de equipamentos e cenários enviados está escrito por extenso, os distintivos indicam quantos equipamentos têm erros ou estão por verificar, e as divisões desativadas estão a cinzento. Os filtros estão nas duas vistas.
+- Gráficos no Eve: já estão estáveis, a opção já não está em alpha.
 - Gráficos no Eve: um equipamento com vários sensores (movimento e luminosidade, porta e temperatura, interruptor e potência...) mostra todos os seus gráficos, e já não apenas o do primeiro sensor.
 - Gráficos no Eve: as portas e janelas mostram quanto tempo estiveram abertas e fechadas no total.
 - Gráficos no Eve: as luzes, os interruptores e os cenários mostram há quanto tempo estão ligados ou, se estiverem desligados, a sua última utilização.
